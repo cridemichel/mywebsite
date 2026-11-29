@@ -768,9 +768,9 @@ Cristiano De Michele
 <span id="cb1-6"><a aria-label="6"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="soluzione-del-laboratorio-07-task-4-e-5" class="slide level2 smaller">
-<h2>Soluzione del Laboratorio 07, Task 4 e 5</h2>
-<p><strong>Il task.</strong> Misurare il tempo di 10 000 forward della rete, senza AddressSanitizer, con <code>-O0</code>, <code>-O1</code>, <code>-O2</code> e <code>-O3</code>.</p>
+<section id="soluzione-del-laboratorio-07-task-5" class="slide level2 smaller">
+<h2>Soluzione del Laboratorio 07, Task 5</h2>
+<p><strong>Il task.</strong> Il tempo di 10 000 forward della rete, misurato con <code>misura_tempo</code> del Task 4, senza AddressSanitizer, con <code>-O0</code>, <code>-O1</code>, <code>-O2</code> e <code>-O3</code>.</p>
 <p>Il <code>CMakeLists.txt</code> resta con <code>-O3 -Wall</code>. Rispetto a <code>-O0</code> il tempo cala di circa 40 volte, e quasi tutto il guadagno arriva già con <code>-O1</code>: il compilatore sostituisce le chiamate alle funzioni piccole di Eigen con il loro corpo (<em>inlining</em>) e ne ricava cicli semplici.</p>
 </section>
 <section id="obiettivo-di-oggi" class="slide level2 smaller scrollable">

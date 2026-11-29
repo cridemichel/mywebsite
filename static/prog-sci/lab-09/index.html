@@ -1257,8 +1257,8 @@ tanh:     -0.964028         0  0.964028</code></pre>
 <p>Lo scarto fra le due reti è dell’ordine di <span class="math inline">\(10^{-7}\)</span>: le uscite servono a scegliere una cifra, e l’addestramento cambia i pesi di quantità molto più grandi. Per la rete la differenza non conta.</p>
 <p>In cambio un <code>float</code> occupa metà della memoria, e le istruzioni SIMD ne elaborano il doppio alla volta («Perché <code>float</code>»). Per questo il framework usa <code>float</code>.</p>
 </section>
-<section id="task-7-facoltativo-il-tempo-in-float-e-in-double" class="slide level2 smaller">
-<h2>Task 7 (facoltativo): il tempo in <code>float</code> e in <code>double</code></h2>
+<section id="task-7-facoltativo-il-tempo" class="slide level2 smaller">
+<h2>Task 7 (facoltativo): il tempo</h2>
 <p><strong>Scopo:</strong> misurare quanto è più veloce la rete del Task 6 in <code>float</code> che in <code>double</code>, con una sola funzione template usata per i due tipi (Lezione 16).</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb20-1"><a aria-label="1"></a><span class="kw">template</span> <span class="op">&lt;</span><span class="kw">typename</span> ntype<span class="op">&gt;</span></span>
 <span id="cb20-2"><a aria-label="2"></a><span class="dt">double</span> tempo_forward<span class="op">(</span><span class="dt">int</span> n<span class="op">)</span> <span class="op">{</span></span>
