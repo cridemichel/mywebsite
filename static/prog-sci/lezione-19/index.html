@@ -812,12 +812,24 @@ Cristiano De Michele
   slide, "Ripasso: le eccezioni della Lezione 10" e "Ripasso: try, catch e il RAII": distruttore, Errore: indice non
   valido, distruttore. codice_ritorno.cpp (con #include, righe 5, 10, 15): errore; senza l'if della riga 10 stampa
   livello1: fine (prova nel secondo limite). costruttore.cpp in due slide, "Il costruttore non restituisce niente" e
-  "Un costruttore che lancia": Errore: dimensioni non positive, nessun distruttore; con Matrix m(2, 3): matrice
+  "Un'eccezione dal costruttore": Errore: dimensioni non positive, nessun distruttore; con Matrix m(2, 3): matrice
   creata, distruttore. Prove della propagazione e dello srotolamento con le righe da scrivere al posto della riga 11
   (o 15), e righe 18-22 per la prova senza catch. Tutto verificato con g++ -Wall -Wextra e ASan e con clang/libc++.
   Nessun blocco di codice piu' largo del suo riquadro (misurato a 1050x700). 31 slide.
   Slide 3 (Cristiano: dire che i programmi non catturano equivale a dire che la propagazione nel framework non c'e'):
   la propagazione nel Laboratorio 11, create_layer -> load_model -> catch del main (SOLUZIONI_LAB/lab-11/main.cpp).
+  Tolto il terzo limite del codice di ritorno, "il valore restituito e' occupato" (Cristiano: una media si puo'
+  restituire con un puntatore e lasciare il valore restituito all'errore).
+  "Il costruttore non restituisce niente": senza eccezioni, terminare il programma dal costruttore o creare un
+  oggetto non valido da controllare dopo, come std::ifstream con is_open() (Cristiano: "senza eccezioni saremmo
+  costretti a terminare il programma").
+  Slide del main di costruttore.cpp: titolo "Un'eccezione dal costruttore" (Cristiano: "Un costruttore che lancia"
+  inaccettabile); il leak solo perche' lancia il costruttore, un'eccezione dopo la creazione distrugge l'oggetto
+  (Cristiano); "Provate: il costruttore" (slide nuova): 1. m(2, 3) -> matrice creata, distruttore; 2. new prima della
+  riga 10 e m(-2, -3) -> Direct leak of 48 byte(s) (g++ 13 e ASan). 32 slide (Cristiano: "la lezione e' di 1h").
+  Alleggerita (scelte di Cristiano): tolta "Lo stack durante la propagazione" (la dicono gia' "Lo stack e lo
+  srotolamento" e "Ripasso: le eccezioni e la memoria"); "Quanto costa un'eccezione" -> "Approfondimento: quanto
+  costa", da saltare in aula se manca il tempo. 31 slide.
 -->
 <ul>
 <li><strong>Ripasso</strong>: <code>throw</code>, <code>try</code> e <code>catch</code> dalla Lezione 10</li>
@@ -992,12 +1004,12 @@ distruttore</code></pre>
 <ol type="1">
 <li><strong>L’errore va passato a mano</strong>: ogni funzione fra quella che lo trova e quella che lo gestisce deve controllarlo e restituirlo, come <code>livello1</code>.</li>
 <li><strong>Il controllo si può dimenticare</strong>: provate a scrivere alla riga 10 solo <code>livello2(x);</code>, senza l’<code>if</code>. Il programma stampa <code>livello1: fine</code> e non <code>errore</code>: <code>livello1</code> prosegue come se niente fosse, restituisce <code>0</code>, e l’errore si perde.</li>
-<li><strong>Il valore restituito è occupato</strong>: una funzione che restituisce una media di tipo <code>double</code> non ha valori liberi per l’errore: anche <code>-1</code> può essere una media.</li>
 </ol>
 <p>Con un’eccezione, <code>livello2</code> la lancia e <code>livello1</code> non scrive niente: l’eccezione arriva da sola al <code>catch</code> del <code>main</code>. È la propagazione, nella slide «L’eccezione risale le chiamate». E non si può ignorare: se nessun <code>catch</code> la riceve, il programma termina.</p>
 </section>
 <section id="il-costruttore-non-restituisce-niente" class="slide level2 smaller">
 <h2>Il costruttore non restituisce niente</h2>
+<p>La <code>Matrix</code> del Laboratorio 05, ridotta al costruttore e al distruttore, che stampa <code>distruttore</code>; copia e assegnamento sono omessi: qui l’oggetto non si copia.</p>
 <div class="columns">
 <div class="column" style="width:50%;">
 <div class="code-with-filename">
@@ -1027,14 +1039,13 @@ distruttore</code></pre>
 </div>
 </div><div class="column" style="width:49%;">
 <ul>
-<li>La <code>Matrix</code> del Laboratorio 05, ridotta al costruttore e al distruttore, che stampa <code>distruttore</code>; senza copia e assegnamento: qui l’oggetto non si copia.</li>
-<li>Un costruttore non restituisce niente: un codice di ritorno non si può usare.</li>
-<li>Righe 10-13: con dimensioni non positive il costruttore lancia un <code>std::invalid_argument</code>. Senza il <code>throw</code>, <code>Matrix m(0, 3);</code> creerebbe una matrice con dimensioni senza senso.</li>
+<li>Righe 10-13: con dimensioni non positive il costruttore lancia un <code>std::invalid_argument</code>.</li>
+<li>Un costruttore non restituisce niente: un codice di ritorno non si può usare. Senza eccezioni resterebbero due strade: terminare il programma dal costruttore, o creare comunque una <code>Matrix m(0, 3);</code> senza senso e controllarla dopo, come <code>is_open()</code> per un <code>std::ifstream</code>.</li>
 </ul>
 </div></div>
 </section>
-<section id="un-costruttore-che-lancia" class="slide level2 smaller">
-<h2>Un costruttore che lancia</h2>
+<section id="uneccezione-dal-costruttore" class="slide level2 smaller">
+<h2>Un’eccezione dal costruttore</h2>
 <div class="columns">
 <div class="column" style="width:56%;">
 <div class="code-with-filename">
@@ -1056,11 +1067,19 @@ distruttore</code></pre>
 </div><div class="column" style="width:43%;">
 <ul>
 <li>Riga 23: il costruttore lancia l’eccezione e l’oggetto non viene creato; la riga 24 è saltata e il <code>catch</code> riceve l’eccezione.</li>
-<li><code>distruttore</code> non compare: il distruttore di un oggetto mai creato non viene chiamato. Per questo il <code>throw</code> sta prima del <code>new</code>: un array allocato prima del <code>throw</code> non verrebbe più liberato.</li>
+<li><code>distruttore</code> non compare: il distruttore di un oggetto mai creato non viene chiamato.</li>
 </ul>
 </div></div>
-<p><strong>Provate</strong>: alla riga 23 scrivete <code>Matrix m(2, 3);</code>. Cosa stampa?<br>
-<span class="fragment"><code>matrice creata</code>, poi <code>distruttore</code>: l’oggetto è stato creato, e uscendo dal <code>try</code> viene distrutto.</span></p>
+<p>Per questo il <code>throw</code> sta prima del <code>new</code>: se il costruttore lanciasse dopo il <code>new</code>, l’array non lo libererebbe nessuno. Un’eccezione lanciata dopo la creazione, invece, distrugge l’oggetto uscendo dal <code>try</code>, e il distruttore libera l’array, come per <code>a</code> nel ripasso.</p>
+</section>
+<section id="provate-il-costruttore" class="slide level2 smaller">
+<h2>Provate: il costruttore</h2>
+<ol type="1">
+<li>In <code>costruttore.cpp</code>, alla riga 23 scrivete <code>Matrix m(2, 3);</code>. Cosa stampa?<br>
+<span class="fragment"><code>matrice creata</code>, poi <code>distruttore</code>: l’oggetto è stato creato, e uscendo dal <code>try</code> viene distrutto.</span></li>
+<li>Alla riga 23 scrivete <code>Matrix m(-2, -3);</code>, poi spostate la riga 14, il <code>new</code>, prima della riga 10. Cosa stampa?<br>
+<span class="fragment"><code>Errore: dimensioni non positive</code>, poi l’AddressSanitizer: <em><code>Direct leak of 48 byte(s)</code></em>. Il <code>new</code> ha allocato 6 <code>double</code>, perché (-2) × (-3) = 6, e il distruttore, che li libererebbe, non viene chiamato.</span></li>
+</ol>
 </section>
 <section id="leccezione-risale-le-chiamate" class="slide level2 smaller">
 <h2>L’eccezione risale le chiamate</h2>
@@ -1105,12 +1124,6 @@ main: errore nel livello 2</code></pre>
 </ul>
 </div></div>
 <p>L’eccezione <strong>risale</strong> le chiamate fino al primo <code>catch</code> del tipo giusto: è la <strong>propagazione</strong>. Chi lancia non deve sapere chi gestirà l’errore.</p>
-</section>
-<section id="lo-stack-durante-la-propagazione" class="slide level2 smaller">
-<h2>Lo stack durante la propagazione</h2>
-<p>In <code>propagazione.cpp</code> l’eccezione esce da <code>livello2</code> e poi da <code>livello1</code>, prima che arrivino alla fine. Uscendo da ogni funzione, ne distrugge le variabili locali, come quando una funzione finisce normalmente: lo vediamo nella slide «Lo srotolamento dello stack».</p>
-<p>Così, se un <code>catch</code> riceve l’eccezione, il programma prosegue da lì con lo stack in ordine, e senza leak se la memoria è gestita da oggetti come <code>std::unique_ptr</code>, che la liberano nel distruttore. La memoria presa con <code>new</code> e tenuta in un puntatore normale, invece, resta allocata: lo vediamo nella slide «Ripasso: le eccezioni e la memoria».</p>
-<p>Se nessun <code>catch</code> riceve l’eccezione, viene chiamata <code>std::terminate</code>: il programma termina subito, e le variabili locali non vengono distrutte.</p>
 </section>
 <section id="provate-la-propagazione" class="slide level2 smaller">
 <h2>Provate: la propagazione</h2>
@@ -1333,8 +1346,8 @@ Errore: riga 2: impossibile convertire 'sette'</code></pre>
 <span class="fragment"><code>Errore: riga 2: impossibile convertire '99999999999'</code>. Il <code>catch</code> di <code>std::exception</code> riceve tutte e due le eccezioni di <code>std::stoi</code>. Il framework, leggendo il CSV di MNIST, fa così.</span></li>
 </ol>
 </section>
-<section id="quanto-costa-uneccezione" class="slide level2 smaller">
-<h2>Quanto costa un’eccezione</h2>
+<section id="approfondimento-quanto-costa" class="slide level2 smaller">
+<h2>Approfondimento: quanto costa</h2>
 <p>Un <code>try</code> nel ciclo di addestramento lo rallenta? Misurato con <code>g++ -O2</code> su un PC:</p>
 <table class="caption-top">
 <colgroup>
