@@ -806,6 +806,18 @@ Cristiano De Michele
   "Ripasso: le eccezioni della Lezione 10" con DynamicArray b(3) fuori dal try e l'output distruttore, Errore:
   indice non valido, distruttore (prima a, poi b alla fine del main; verificato con g++ e ASan e con clang/libc++,
   con la classe di eccezioni.cpp della Lezione 10), colonne 50/49.
+  30/11/2026 (Cristiano: nelle slide 6, 7 e 9 "non c'e' un main", "evitare di mettere snippet che non possono essere
+  provati"; nella prova della propagazione "non si capisce cosa debbano fare gli studenti"): programmi completi con il
+  nome del file e la loro riga add_executable. ripasso.cpp (DynamicArray della Lezione 10 con b fuori dal try) in due
+  slide, "Ripasso: le eccezioni della Lezione 10" e "Ripasso: try, catch e il RAII": distruttore, Errore: indice non
+  valido, distruttore. codice_ritorno.cpp (con #include, righe 5, 10, 15): errore; senza l'if della riga 10 stampa
+  livello1: fine (prova nel secondo limite). costruttore.cpp in due slide, "Il costruttore non restituisce niente" e
+  "Un costruttore che lancia": Errore: dimensioni non positive, nessun distruttore; con Matrix m(2, 3): matrice
+  creata, distruttore. Prove della propagazione e dello srotolamento con le righe da scrivere al posto della riga 11
+  (o 15), e righe 18-22 per la prova senza catch. Tutto verificato con g++ -Wall -Wextra e ASan e con clang/libc++.
+  Nessun blocco di codice piu' largo del suo riquadro (misurato a 1050x700). 31 slide.
+  Slide 3 (Cristiano: dire che i programmi non catturano equivale a dire che la propagazione nel framework non c'e'):
+  la propagazione nel Laboratorio 11, create_layer -> load_model -> catch del main (SOLUZIONI_LAB/lab-11/main.cpp).
 -->
 <ul>
 <li><strong>Ripasso</strong>: <code>throw</code>, <code>try</code> e <code>catch</code> dalla Lezione 10</li>
@@ -821,7 +833,7 @@ Cristiano De Michele
 <h2>Gli argomenti di oggi nel framework</h2>
 <ul>
 <li><strong>Il <code>throw</code>.</strong> Nel Laboratorio 09 il <code>forward</code> di <code>DenseLayer</code> lancia un <code>std::runtime_error</code> se l’ingresso non ha le righe giuste, e <code>Sequential</code> se la rete non ha layer.</li>
-<li><strong>La propagazione.</strong> I programmi del framework non le catturano: segnalano un errore nel codice, da correggere. Il programma termina con un messaggio come <em><code>what():  [DenseLayer] l'ingresso ha 100 righe, ne servono 784</code></em>.</li>
+<li><strong>La propagazione.</strong> Nel Laboratorio 11, per un tipo di layer sconosciuto, <code>create_layer</code> lancia un’eccezione che risale attraverso <code>load_model</code> fino al <code>catch</code> del <code>main</code>.</li>
 <li><strong>Un’eccezione più chiara.</strong> Nel Laboratorio 12, leggendo il CSV di MNIST, l’eccezione di <code>std::stoi</code> diventa un <code>std::runtime_error</code> che indica il file e la riga.</li>
 <li><strong>La memoria.</strong> Nel Laboratorio 11 ogni layer letto da file va subito in un <code>std::unique_ptr</code>, che lo distrugge se arriva un’eccezione.</li>
 </ul>
@@ -858,11 +870,14 @@ Cristiano De Michele
 <section id="un-eseguibile-per-esempio" class="slide level2 smaller">
 <h2>Un eseguibile per esempio</h2>
 <p>Sopra ogni esempio c’è il nome del suo file. Quando lo incontrate, create il file, copiatevi il codice e aggiungete al <code>CMakeLists.txt</code> la sua riga:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource cmake number-lines code-with-copy"><code class="sourceCode cmake"><span id="cb2-1"><a aria-label="1"></a><span class="kw">add_executable</span>(<span class="bn">propagazione</span> propagazione.cpp)</span>
-<span id="cb2-2"><a aria-label="2"></a><span class="kw">add_executable</span>(<span class="bn">srotolamento</span> srotolamento.cpp)</span>
-<span id="cb2-3"><a aria-label="3"></a><span class="kw">add_executable</span>(<span class="bn">classe_base</span> classe_base.cpp)</span>
-<span id="cb2-4"><a aria-label="4"></a><span class="kw">add_executable</span>(<span class="bn">rilancio</span> rilancio.cpp)</span>
-<span id="cb2-5"><a aria-label="5"></a><span class="kw">add_executable</span>(<span class="bn">esercizio_etichetta</span> esercizio_etichetta.cpp)    <span class="co"># esercizio</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource cmake number-lines code-with-copy"><code class="sourceCode cmake"><span id="cb2-1"><a aria-label="1"></a><span class="kw">add_executable</span>(<span class="bn">ripasso</span> ripasso.cpp)</span>
+<span id="cb2-2"><a aria-label="2"></a><span class="kw">add_executable</span>(<span class="bn">codice_ritorno</span> codice_ritorno.cpp)</span>
+<span id="cb2-3"><a aria-label="3"></a><span class="kw">add_executable</span>(<span class="bn">costruttore</span> costruttore.cpp)</span>
+<span id="cb2-4"><a aria-label="4"></a><span class="kw">add_executable</span>(<span class="bn">propagazione</span> propagazione.cpp)</span>
+<span id="cb2-5"><a aria-label="5"></a><span class="kw">add_executable</span>(<span class="bn">srotolamento</span> srotolamento.cpp)</span>
+<span id="cb2-6"><a aria-label="6"></a><span class="kw">add_executable</span>(<span class="bn">classe_base</span> classe_base.cpp)</span>
+<span id="cb2-7"><a aria-label="7"></a><span class="kw">add_executable</span>(<span class="bn">rilancio</span> rilancio.cpp)</span>
+<span id="cb2-8"><a aria-label="8"></a><span class="kw">add_executable</span>(<span class="bn">esercizio_etichetta</span> esercizio_etichetta.cpp)    <span class="co"># esercizio</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Poi, dalla cartella <code>LEZIONE_19</code>, compilate ed eseguite solo l’esempio che vi serve:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a aria-label="1"></a><span class="fu">cmake</span> <span class="at">-B</span> build <span class="kw">&amp;&amp;</span> <span class="fu">cmake</span> <span class="at">--build</span> build <span class="at">--target</span> propagazione <span class="kw">&amp;&amp;</span> <span class="ex">./build/propagazione</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>I messaggi citati sono quelli di g++ su Linux; con clang (macOS) il testo cambia, il significato no.</p>
@@ -870,28 +885,69 @@ Cristiano De Michele
 <section id="ripasso-le-eccezioni-della-lezione-10" class="slide level2 smaller">
 <h2>Ripasso: le eccezioni della Lezione 10</h2>
 <div class="columns">
-<div class="column" style="width:50%;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb4-1"><a aria-label="1"></a><span class="co">// in leggi, metodo di DynamicArray</span></span>
-<span id="cb4-2"><a aria-label="2"></a><span class="cf">if</span> <span class="op">(</span>indice <span class="op">&lt;</span> <span class="dv">0</span> <span class="op">||</span> indice <span class="op">&gt;=</span> <span class="va">size_</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb4-3"><a aria-label="3"></a>    <span class="cf">throw</span> <span class="bu">std::</span>out_of_range<span class="op">(</span><span class="st">"indice non valido"</span><span class="op">);</span></span>
-<span id="cb4-4"><a aria-label="4"></a><span class="op">}</span></span>
-<span id="cb4-5"><a aria-label="5"></a>DynamicArray b<span class="op">(</span><span class="dv">3</span><span class="op">);</span>   <span class="co">// nel main, fuori dal try</span></span>
-<span id="cb4-6"><a aria-label="6"></a><span class="cf">try</span> <span class="op">{</span></span>
-<span id="cb4-7"><a aria-label="7"></a>    DynamicArray a<span class="op">(</span><span class="dv">5</span><span class="op">);</span></span>
-<span id="cb4-8"><a aria-label="8"></a>    <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> a<span class="op">.</span>leggi<span class="op">(</span><span class="dv">7</span><span class="op">)</span> <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
-<span id="cb4-9"><a aria-label="9"></a><span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span><span class="at">const</span> <span class="bu">std::</span>out_of_range<span class="op">&amp;</span> e<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb4-10"><a aria-label="10"></a>    <span class="bu">std::</span>cerr <span class="op">&lt;&lt;</span> <span class="st">"Errore: "</span> <span class="op">&lt;&lt;</span> e<span class="op">.</span>what<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
-<span id="cb4-11"><a aria-label="11"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Output (il distruttore stampa <code>distruttore</code>: prima per <code>a</code>, poi per <code>b</code>):</p>
+<div class="column" style="width:61%;">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>ripasso.cpp</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-filename="ripasso.cpp"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb4-1"><a aria-label="1"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
+<span id="cb4-2"><a aria-label="2"></a><span class="pp">#include </span><span class="im">&lt;stdexcept&gt;</span></span>
+<span id="cb4-3"><a aria-label="3"></a></span>
+<span id="cb4-4"><a aria-label="4"></a><span class="kw">class</span> DynamicArray <span class="op">{</span></span>
+<span id="cb4-5"><a aria-label="5"></a><span class="kw">private</span><span class="op">:</span></span>
+<span id="cb4-6"><a aria-label="6"></a>    <span class="dt">int</span> <span class="va">size_</span><span class="op">;</span></span>
+<span id="cb4-7"><a aria-label="7"></a>    <span class="dt">double</span><span class="op">*</span> <span class="va">data_</span><span class="op">;</span></span>
+<span id="cb4-8"><a aria-label="8"></a><span class="kw">public</span><span class="op">:</span></span>
+<span id="cb4-9"><a aria-label="9"></a>    DynamicArray<span class="op">(</span><span class="dt">int</span> size<span class="op">)</span></span>
+<span id="cb4-10"><a aria-label="10"></a>        <span class="op">:</span> <span class="va">size_</span><span class="op">(</span>size<span class="op">),</span> <span class="va">data_</span><span class="op">(</span><span class="kw">new</span> <span class="dt">double</span><span class="op">[</span>size<span class="op">])</span> <span class="op">{}</span></span>
+<span id="cb4-11"><a aria-label="11"></a>    <span class="op">~</span>DynamicArray<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb4-12"><a aria-label="12"></a>        <span class="kw">delete</span><span class="op">[]</span> <span class="va">data_</span><span class="op">;</span></span>
+<span id="cb4-13"><a aria-label="13"></a>        <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"distruttore</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
+<span id="cb4-14"><a aria-label="14"></a>    <span class="op">}</span></span>
+<span id="cb4-15"><a aria-label="15"></a>    <span class="dt">double</span> leggi<span class="op">(</span><span class="dt">int</span> indice<span class="op">)</span> <span class="at">const</span> <span class="op">{</span></span>
+<span id="cb4-16"><a aria-label="16"></a>        <span class="cf">if</span> <span class="op">(</span>indice <span class="op">&lt;</span> <span class="dv">0</span> <span class="op">||</span> indice <span class="op">&gt;=</span> <span class="va">size_</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-17"><a aria-label="17"></a>            <span class="cf">throw</span> <span class="bu">std::</span>out_of_range<span class="op">(</span><span class="st">"indice non valido"</span><span class="op">);</span></span>
+<span id="cb4-18"><a aria-label="18"></a>        <span class="op">}</span></span>
+<span id="cb4-19"><a aria-label="19"></a>        <span class="cf">return</span> <span class="va">data_</span><span class="op">[</span>indice<span class="op">];</span></span>
+<span id="cb4-20"><a aria-label="20"></a>    <span class="op">}</span></span>
+<span id="cb4-21"><a aria-label="21"></a><span class="op">};</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div><div class="column" style="width:38%;">
+<ul>
+<li>È la <code>DynamicArray</code> della Lezione 10, senza copia e assegnamento (qui l’oggetto non si copia). Il distruttore stampa <code>distruttore</code>, così si vede quando viene chiamato.</li>
+<li>Riga 17: <code>throw</code> interrompe la funzione e lancia un oggetto, l’<strong>eccezione</strong>: qui un <code>std::out_of_range</code>, da <code>&lt;stdexcept&gt;</code>.</li>
+</ul>
+</div></div>
+</section>
+<section id="ripasso-try-catch-e-il-raii" class="slide level2 smaller">
+<h2>Ripasso: <code>try</code>, <code>catch</code> e il RAII</h2>
+<div class="columns">
+<div class="column" style="width:56%;">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>ripasso.cpp</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-filename="ripasso.cpp" data-startfrom="22"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp" style="counter-reset: source-line 21;"><span id="cb5-22"><a aria-label="22"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb5-23"><a aria-label="23"></a>    DynamicArray b<span class="op">(</span><span class="dv">3</span><span class="op">);</span>   <span class="co">// fuori dal try</span></span>
+<span id="cb5-24"><a aria-label="24"></a>    <span class="cf">try</span> <span class="op">{</span></span>
+<span id="cb5-25"><a aria-label="25"></a>        DynamicArray a<span class="op">(</span><span class="dv">5</span><span class="op">);</span></span>
+<span id="cb5-26"><a aria-label="26"></a>        <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> a<span class="op">.</span>leggi<span class="op">(</span><span class="dv">7</span><span class="op">)</span> <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
+<span id="cb5-27"><a aria-label="27"></a>    <span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span><span class="at">const</span> <span class="bu">std::</span>out_of_range<span class="op">&amp;</span> e<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-28"><a aria-label="28"></a>        <span class="bu">std::</span>cerr <span class="op">&lt;&lt;</span> <span class="st">"Errore: "</span> <span class="op">&lt;&lt;</span> e<span class="op">.</span>what<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
+<span id="cb5-29"><a aria-label="29"></a>    <span class="op">}</span></span>
+<span id="cb5-30"><a aria-label="30"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb5-31"><a aria-label="31"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Output:</p>
 <pre><code>distruttore
 Errore: indice non valido
 distruttore</code></pre>
-</div><div class="column" style="width:49%;">
+<p>Un’eccezione che nessun <code>catch</code> riceve termina il programma.</p>
+</div><div class="column" style="width:43%;">
 <ul>
-<li><code>throw</code> interrompe la funzione e lancia un oggetto, l’<strong>eccezione</strong>: qui un <code>std::out_of_range</code>, da <code>&lt;stdexcept&gt;</code>.</li>
-<li>Il <code>catch</code> riceve solo il tipo che indica; <code>e.what()</code> restituisce il messaggio.</li>
-<li>Uscendo dal <code>try</code>, le sue variabili locali vengono distrutte (il RAII): <code>a</code> sì, non <code>b</code>, dichiarata fuori.</li>
-<li>Un’eccezione che nessun <code>catch</code> riceve termina il programma.</li>
+<li>Riga 26: <code>leggi</code> lancia l’eccezione, e il resto del <code>try</code> è saltato. Il <code>catch</code> riceve solo il tipo che indica; <code>e.what()</code> restituisce il messaggio.</li>
+<li>Uscendo dal <code>try</code>, le sue variabili locali vengono distrutte (il RAII): il primo <code>distruttore</code> è di <code>a</code>, prima del <code>catch</code>.</li>
+<li><code>b</code>, dichiarata fuori dal <code>try</code>, resta: il secondo <code>distruttore</code> è il suo, alla fine del <code>main</code>.</li>
 </ul>
 </div></div>
 </section>
@@ -900,24 +956,33 @@ distruttore</code></pre>
 <p>In C un errore si segnala con il valore restituito, come il <code>NULL</code> di <code>malloc</code>. Due funzioni, una che chiama l’altra, con <code>-1</code> per l’errore:</p>
 <div class="columns">
 <div class="column" style="width:56%;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb6-1"><a aria-label="1"></a><span class="dt">int</span> livello2<span class="op">(</span><span class="dt">double</span> x<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb6-2"><a aria-label="2"></a>    <span class="cf">if</span> <span class="op">(</span>x <span class="op">&lt;</span> <span class="dv">0</span><span class="op">)</span> <span class="cf">return</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span>              <span class="co">// l'errore</span></span>
-<span id="cb6-3"><a aria-label="3"></a>    <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="bu">std::</span>sqrt<span class="op">(</span>x<span class="op">)</span> <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
-<span id="cb6-4"><a aria-label="4"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb6-5"><a aria-label="5"></a><span class="op">}</span></span>
-<span id="cb6-6"><a aria-label="6"></a><span class="dt">int</span> livello1<span class="op">(</span><span class="dt">double</span> x<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb6-7"><a aria-label="7"></a>    <span class="cf">if</span> <span class="op">(</span>livello2<span class="op">(</span>x<span class="op">)</span> <span class="op">&lt;</span> <span class="dv">0</span><span class="op">)</span> <span class="cf">return</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span>    <span class="co">// lo passa su</span></span>
-<span id="cb6-8"><a aria-label="8"></a>    <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"livello1: fine</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
-<span id="cb6-9"><a aria-label="9"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb6-10"><a aria-label="10"></a><span class="op">}</span></span>
-<span id="cb6-11"><a aria-label="11"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb6-12"><a aria-label="12"></a>    <span class="cf">if</span> <span class="op">(</span>livello1<span class="op">(-</span><span class="fl">4.0</span><span class="op">)</span> <span class="op">&lt;</span> <span class="dv">0</span><span class="op">)</span> <span class="bu">std::</span>cerr <span class="op">&lt;&lt;</span> <span class="st">"errore</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
-<span id="cb6-13"><a aria-label="13"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>codice_ritorno.cpp</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-filename="codice_ritorno.cpp"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb7-1"><a aria-label="1"></a><span class="pp">#include </span><span class="im">&lt;cmath&gt;</span></span>
+<span id="cb7-2"><a aria-label="2"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
+<span id="cb7-3"><a aria-label="3"></a></span>
+<span id="cb7-4"><a aria-label="4"></a><span class="dt">int</span> livello2<span class="op">(</span><span class="dt">double</span> x<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-5"><a aria-label="5"></a>    <span class="cf">if</span> <span class="op">(</span>x <span class="op">&lt;</span> <span class="dv">0</span><span class="op">)</span> <span class="cf">return</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span>              <span class="co">// l'errore</span></span>
+<span id="cb7-6"><a aria-label="6"></a>    <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="bu">std::</span>sqrt<span class="op">(</span>x<span class="op">)</span> <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
+<span id="cb7-7"><a aria-label="7"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb7-8"><a aria-label="8"></a><span class="op">}</span></span>
+<span id="cb7-9"><a aria-label="9"></a><span class="dt">int</span> livello1<span class="op">(</span><span class="dt">double</span> x<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-10"><a aria-label="10"></a>    <span class="cf">if</span> <span class="op">(</span>livello2<span class="op">(</span>x<span class="op">)</span> <span class="op">&lt;</span> <span class="dv">0</span><span class="op">)</span> <span class="cf">return</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span>    <span class="co">// lo passa su</span></span>
+<span id="cb7-11"><a aria-label="11"></a>    <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"livello1: fine</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
+<span id="cb7-12"><a aria-label="12"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb7-13"><a aria-label="13"></a><span class="op">}</span></span>
+<span id="cb7-14"><a aria-label="14"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb7-15"><a aria-label="15"></a>    <span class="cf">if</span> <span class="op">(</span>livello1<span class="op">(-</span><span class="fl">4.0</span><span class="op">)</span> <span class="op">&lt;</span> <span class="dv">0</span><span class="op">)</span> <span class="bu">std::</span>cerr <span class="op">&lt;&lt;</span> <span class="st">"errore</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
+<span id="cb7-16"><a aria-label="16"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb7-17"><a aria-label="17"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 </div><div class="column" style="width:43%;">
 <ul>
-<li>Riga 2: <code>livello2</code> segnala l’errore restituendo <code>-1</code>.</li>
-<li>Riga 7: <code>livello1</code> non sa che fare dell’errore; lo controlla e lo restituisce a sua volta.</li>
-<li>Riga 12: il <code>main</code> lo riceve e lo gestisce: stampa <code>errore</code>.</li>
+<li>Riga 5: <code>livello2</code> segnala l’errore restituendo <code>-1</code>.</li>
+<li>Riga 10: <code>livello1</code> non sa che fare dell’errore; lo controlla e lo restituisce a sua volta.</li>
+<li>Riga 15: il <code>main</code> lo riceve e lo gestisce: stampa <code>errore</code>.</li>
 </ul>
 <p>Con più livelli, lo stesso <code>if</code> va scritto in ogni funzione intermedia: l’errore si <strong>passa a mano</strong>.</p>
 </div></div>
@@ -926,7 +991,7 @@ distruttore</code></pre>
 <h2>I limiti del codice di ritorno</h2>
 <ol type="1">
 <li><strong>L’errore va passato a mano</strong>: ogni funzione fra quella che lo trova e quella che lo gestisce deve controllarlo e restituirlo, come <code>livello1</code>.</li>
-<li><strong>Il controllo si può dimenticare</strong>: senza l’<code>if</code> della riga 7, <code>livello1</code> prosegue come se niente fosse, restituisce <code>0</code>, e l’errore si perde.</li>
+<li><strong>Il controllo si può dimenticare</strong>: provate a scrivere alla riga 10 solo <code>livello2(x);</code>, senza l’<code>if</code>. Il programma stampa <code>livello1: fine</code> e non <code>errore</code>: <code>livello1</code> prosegue come se niente fosse, restituisce <code>0</code>, e l’errore si perde.</li>
 <li><strong>Il valore restituito è occupato</strong>: una funzione che restituisce una media di tipo <code>double</code> non ha valori liberi per l’errore: anche <code>-1</code> può essere una media.</li>
 </ol>
 <p>Con un’eccezione, <code>livello2</code> la lancia e <code>livello1</code> non scrive niente: l’eccezione arriva da sola al <code>catch</code> del <code>main</code>. È la propagazione, nella slide «L’eccezione risale le chiamate». E non si può ignorare: se nessun <code>catch</code> la riceve, il programma termina.</p>
@@ -934,26 +999,68 @@ distruttore</code></pre>
 <section id="il-costruttore-non-restituisce-niente" class="slide level2 smaller">
 <h2>Il costruttore non restituisce niente</h2>
 <div class="columns">
-<div class="column" style="width:55%;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb7-1"><a aria-label="1"></a><span class="co">// il costruttore di Matrix (Laboratorio 05)</span></span>
-<span id="cb7-2"><a aria-label="2"></a>Matrix<span class="op">::</span>Matrix<span class="op">(</span><span class="dt">int</span> r<span class="op">,</span> <span class="dt">int</span> c<span class="op">)</span> <span class="op">:</span> rows<span class="op">(</span>r<span class="op">),</span> cols<span class="op">(</span>c<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb7-3"><a aria-label="3"></a>    <span class="cf">if</span> <span class="op">(</span>r <span class="op">&lt;=</span> <span class="dv">0</span> <span class="op">||</span> c <span class="op">&lt;=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb7-4"><a aria-label="4"></a>        <span class="cf">throw</span> <span class="bu">std::</span>invalid_argument<span class="op">(</span></span>
-<span id="cb7-5"><a aria-label="5"></a>            <span class="st">"Matrix: dimensioni non positive"</span><span class="op">);</span></span>
-<span id="cb7-6"><a aria-label="6"></a>    <span class="op">}</span></span>
-<span id="cb7-7"><a aria-label="7"></a>    data <span class="op">=</span> <span class="kw">new</span> <span class="dt">double</span><span class="op">[</span>rows <span class="op">*</span> cols<span class="op">];</span></span>
-<span id="cb7-8"><a aria-label="8"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> rows <span class="op">*</span> cols<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb7-9"><a aria-label="9"></a>        data<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
-<span id="cb7-10"><a aria-label="10"></a>    <span class="op">}</span></span>
-<span id="cb7-11"><a aria-label="11"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-</div><div class="column" style="width:45%;">
+<div class="column" style="width:50%;">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>costruttore.cpp</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" data-filename="costruttore.cpp"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb8-1"><a aria-label="1"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
+<span id="cb8-2"><a aria-label="2"></a><span class="pp">#include </span><span class="im">&lt;stdexcept&gt;</span></span>
+<span id="cb8-3"><a aria-label="3"></a></span>
+<span id="cb8-4"><a aria-label="4"></a><span class="kw">class</span> Matrix <span class="op">{</span></span>
+<span id="cb8-5"><a aria-label="5"></a><span class="kw">private</span><span class="op">:</span></span>
+<span id="cb8-6"><a aria-label="6"></a>    <span class="dt">int</span> rows<span class="op">,</span> cols<span class="op">;</span></span>
+<span id="cb8-7"><a aria-label="7"></a>    <span class="dt">double</span><span class="op">*</span> data<span class="op">;</span></span>
+<span id="cb8-8"><a aria-label="8"></a><span class="kw">public</span><span class="op">:</span></span>
+<span id="cb8-9"><a aria-label="9"></a>    Matrix<span class="op">(</span><span class="dt">int</span> r<span class="op">,</span> <span class="dt">int</span> c<span class="op">)</span> <span class="op">:</span> rows<span class="op">(</span>r<span class="op">),</span> cols<span class="op">(</span>c<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb8-10"><a aria-label="10"></a>        <span class="cf">if</span> <span class="op">(</span>r <span class="op">&lt;=</span> <span class="dv">0</span> <span class="op">||</span> c <span class="op">&lt;=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb8-11"><a aria-label="11"></a>            <span class="cf">throw</span> <span class="bu">std::</span>invalid_argument<span class="op">(</span></span>
+<span id="cb8-12"><a aria-label="12"></a>                <span class="st">"dimensioni non positive"</span><span class="op">);</span></span>
+<span id="cb8-13"><a aria-label="13"></a>        <span class="op">}</span></span>
+<span id="cb8-14"><a aria-label="14"></a>        data <span class="op">=</span> <span class="kw">new</span> <span class="dt">double</span><span class="op">[</span>rows <span class="op">*</span> cols<span class="op">];</span></span>
+<span id="cb8-15"><a aria-label="15"></a>    <span class="op">}</span></span>
+<span id="cb8-16"><a aria-label="16"></a>    <span class="op">~</span>Matrix<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb8-17"><a aria-label="17"></a>        <span class="kw">delete</span><span class="op">[]</span> data<span class="op">;</span></span>
+<span id="cb8-18"><a aria-label="18"></a>        <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"distruttore</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
+<span id="cb8-19"><a aria-label="19"></a>    <span class="op">}</span></span>
+<span id="cb8-20"><a aria-label="20"></a><span class="op">};</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div><div class="column" style="width:49%;">
 <ul>
-<li>Un costruttore non ha un valore restituito: un codice di ritorno non si può usare.</li>
-<li>Senza eccezioni, <code>Matrix m(0, 3);</code> creerebbe una matrice con dimensioni senza senso.</li>
-<li>Con il <code>throw</code> l’oggetto non viene creato: l’eccezione arriva a un <code>catch</code>, o il programma termina.</li>
-<li>Il distruttore di un oggetto mai creato non viene chiamato: per questo il <code>throw</code> sta prima del <code>new</code>.</li>
+<li>La <code>Matrix</code> del Laboratorio 05, ridotta al costruttore e al distruttore, che stampa <code>distruttore</code>; senza copia e assegnamento: qui l’oggetto non si copia.</li>
+<li>Un costruttore non restituisce niente: un codice di ritorno non si può usare.</li>
+<li>Righe 10-13: con dimensioni non positive il costruttore lancia un <code>std::invalid_argument</code>. Senza il <code>throw</code>, <code>Matrix m(0, 3);</code> creerebbe una matrice con dimensioni senza senso.</li>
 </ul>
 </div></div>
+</section>
+<section id="un-costruttore-che-lancia" class="slide level2 smaller">
+<h2>Un costruttore che lancia</h2>
+<div class="columns">
+<div class="column" style="width:56%;">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>costruttore.cpp</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" data-filename="costruttore.cpp" data-startfrom="21"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp" style="counter-reset: source-line 20;"><span id="cb9-21"><a aria-label="21"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb9-22"><a aria-label="22"></a>    <span class="cf">try</span> <span class="op">{</span></span>
+<span id="cb9-23"><a aria-label="23"></a>        Matrix m<span class="op">(</span><span class="dv">0</span><span class="op">,</span> <span class="dv">3</span><span class="op">);</span></span>
+<span id="cb9-24"><a aria-label="24"></a>        <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"matrice creata</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
+<span id="cb9-25"><a aria-label="25"></a>    <span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span><span class="at">const</span> <span class="bu">std::</span>invalid_argument<span class="op">&amp;</span> e<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb9-26"><a aria-label="26"></a>        <span class="bu">std::</span>cerr <span class="op">&lt;&lt;</span> <span class="st">"Errore: "</span> <span class="op">&lt;&lt;</span> e<span class="op">.</span>what<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
+<span id="cb9-27"><a aria-label="27"></a>    <span class="op">}</span></span>
+<span id="cb9-28"><a aria-label="28"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb9-29"><a aria-label="29"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Output:</p>
+<pre><code>Errore: dimensioni non positive</code></pre>
+</div><div class="column" style="width:43%;">
+<ul>
+<li>Riga 23: il costruttore lancia l’eccezione e l’oggetto non viene creato; la riga 24 è saltata e il <code>catch</code> riceve l’eccezione.</li>
+<li><code>distruttore</code> non compare: il distruttore di un oggetto mai creato non viene chiamato. Per questo il <code>throw</code> sta prima del <code>new</code>: un array allocato prima del <code>throw</code> non verrebbe più liberato.</li>
+</ul>
+</div></div>
+<p><strong>Provate</strong>: alla riga 23 scrivete <code>Matrix m(2, 3);</code>. Cosa stampa?<br>
+<span class="fragment"><code>matrice creata</code>, poi <code>distruttore</code>: l’oggetto è stato creato, e uscendo dal <code>try</code> viene distrutto.</span></p>
 </section>
 <section id="leccezione-risale-le-chiamate" class="slide level2 smaller">
 <h2>L’eccezione risale le chiamate</h2>
@@ -963,28 +1070,28 @@ distruttore</code></pre>
 <div class="code-with-filename-file">
 <pre><strong>propagazione.cpp</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" data-filename="propagazione.cpp" data-code-line-numbers="|6|11|16|18-19"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb8-1"><a aria-label="1"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
-<span id="cb8-2"><a aria-label="2"></a><span class="pp">#include </span><span class="im">&lt;stdexcept&gt;</span></span>
-<span id="cb8-3"><a aria-label="3"></a></span>
-<span id="cb8-4"><a aria-label="4"></a><span class="dt">void</span> livello2<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb8-5"><a aria-label="5"></a>    <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"livello2: inizio</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
-<span id="cb8-6"><a aria-label="6"></a>    <span class="cf">throw</span> <span class="bu">std::</span>runtime_error<span class="op">(</span><span class="st">"errore nel livello 2"</span><span class="op">);</span></span>
-<span id="cb8-7"><a aria-label="7"></a>    <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"livello2: fine</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
-<span id="cb8-8"><a aria-label="8"></a><span class="op">}</span></span>
-<span id="cb8-9"><a aria-label="9"></a><span class="dt">void</span> livello1<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb8-10"><a aria-label="10"></a>    <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"livello1: inizio</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
-<span id="cb8-11"><a aria-label="11"></a>    livello2<span class="op">();</span></span>
-<span id="cb8-12"><a aria-label="12"></a>    <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"livello1: fine</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
-<span id="cb8-13"><a aria-label="13"></a><span class="op">}</span></span>
-<span id="cb8-14"><a aria-label="14"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb8-15"><a aria-label="15"></a>    <span class="cf">try</span> <span class="op">{</span></span>
-<span id="cb8-16"><a aria-label="16"></a>        livello1<span class="op">();</span></span>
-<span id="cb8-17"><a aria-label="17"></a>        <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"main: dopo livello1</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
-<span id="cb8-18"><a aria-label="18"></a>    <span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span><span class="at">const</span> <span class="bu">std::</span>runtime_error<span class="op">&amp;</span> e<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb8-19"><a aria-label="19"></a>        <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"main: "</span> <span class="op">&lt;&lt;</span> e<span class="op">.</span>what<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
-<span id="cb8-20"><a aria-label="20"></a>    <span class="op">}</span></span>
-<span id="cb8-21"><a aria-label="21"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb8-22"><a aria-label="22"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11" data-filename="propagazione.cpp" data-code-line-numbers="|6|11|16|18-19"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb11-1"><a aria-label="1"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
+<span id="cb11-2"><a aria-label="2"></a><span class="pp">#include </span><span class="im">&lt;stdexcept&gt;</span></span>
+<span id="cb11-3"><a aria-label="3"></a></span>
+<span id="cb11-4"><a aria-label="4"></a><span class="dt">void</span> livello2<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb11-5"><a aria-label="5"></a>    <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"livello2: inizio</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
+<span id="cb11-6"><a aria-label="6"></a>    <span class="cf">throw</span> <span class="bu">std::</span>runtime_error<span class="op">(</span><span class="st">"errore nel livello 2"</span><span class="op">);</span></span>
+<span id="cb11-7"><a aria-label="7"></a>    <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"livello2: fine</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
+<span id="cb11-8"><a aria-label="8"></a><span class="op">}</span></span>
+<span id="cb11-9"><a aria-label="9"></a><span class="dt">void</span> livello1<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb11-10"><a aria-label="10"></a>    <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"livello1: inizio</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
+<span id="cb11-11"><a aria-label="11"></a>    livello2<span class="op">();</span></span>
+<span id="cb11-12"><a aria-label="12"></a>    <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"livello1: fine</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
+<span id="cb11-13"><a aria-label="13"></a><span class="op">}</span></span>
+<span id="cb11-14"><a aria-label="14"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb11-15"><a aria-label="15"></a>    <span class="cf">try</span> <span class="op">{</span></span>
+<span id="cb11-16"><a aria-label="16"></a>        livello1<span class="op">();</span></span>
+<span id="cb11-17"><a aria-label="17"></a>        <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"main: dopo livello1</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
+<span id="cb11-18"><a aria-label="18"></a>    <span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span><span class="at">const</span> <span class="bu">std::</span>runtime_error<span class="op">&amp;</span> e<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb11-19"><a aria-label="19"></a>        <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"main: "</span> <span class="op">&lt;&lt;</span> e<span class="op">.</span>what<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
+<span id="cb11-20"><a aria-label="20"></a>    <span class="op">}</span></span>
+<span id="cb11-21"><a aria-label="21"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb11-22"><a aria-label="22"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div><div class="column" style="width:43%;">
 <p>Output:</p>
@@ -1008,10 +1115,16 @@ main: errore nel livello 2</code></pre>
 <section id="provate-la-propagazione" class="slide level2 smaller">
 <h2>Provate: la propagazione</h2>
 <ol type="1">
-<li>In <code>propagazione.cpp</code>, racchiudete <code>livello2();</code> della riga 11 in un <code>try</code>, con un <code>catch (const std::runtime_error&amp; e)</code> che stampa <code>"livello1: "</code> e <code>e.what()</code>. Cosa stampa?<br>
-<span class="fragment"><code>livello1: inizio</code>, <code>livello2: inizio</code>, <code>livello1: errore nel livello 2</code>, <code>livello1: fine</code>, <code>main: dopo livello1</code>. L’eccezione si ferma al primo <code>catch</code> del tipo giusto, e da lì il programma prosegue normalmente: il <code>catch</code> del <code>main</code> non viene eseguito.</span></li>
-<li>Nel <code>catch</code> che avete aggiunto, scrivete <code>std::invalid_argument</code> al posto di <code>std::runtime_error</code>. Cosa stampa?<br>
-<span class="fragment">Come all’inizio: <code>livello1: inizio</code>, <code>livello2: inizio</code>, <code>main: errore nel livello 2</code>. Il <code>catch</code> di <code>livello1</code> non riceve un <code>std::runtime_error</code>, e l’eccezione continua a risalire fino al <code>catch</code> del <code>main</code>.</span></li>
+<li><p>In <code>propagazione.cpp</code>, al posto della riga 11, <code>livello2();</code>, scrivete:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb13-1"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span> <span class="op">{</span></span>
+<span id="cb13-2"><a aria-hidden="true" tabindex="-1"></a>        livello2<span class="op">();</span></span>
+<span id="cb13-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span><span class="at">const</span> <span class="bu">std::</span>runtime_error<span class="op">&amp;</span> e<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb13-4"><a aria-hidden="true" tabindex="-1"></a>        <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"livello1: "</span> <span class="op">&lt;&lt;</span> e<span class="op">.</span>what<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
+<span id="cb13-5"><a aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Cosa stampa?<br>
+<span class="fragment"><code>livello1: inizio</code>, <code>livello2: inizio</code>, <code>livello1: errore nel livello 2</code>, <code>livello1: fine</code>, <code>main: dopo livello1</code>. L’eccezione si ferma al primo <code>catch</code> del tipo giusto: il <code>catch</code> del <code>main</code> non viene eseguito.</span></p></li>
+<li><p>Nel <code>catch</code> che avete aggiunto, scrivete <code>std::invalid_argument</code> al posto di <code>std::runtime_error</code>. Cosa stampa?<br>
+<span class="fragment">Come all’inizio, con <code>main: errore nel livello 2</code>: il <code>catch</code> di <code>livello1</code> non riceve un <code>std::runtime_error</code>, e l’eccezione risale fino al <code>catch</code> del <code>main</code>.</span></p></li>
 </ol>
 </section>
 <section id="lo-srotolamento-dello-stack" class="slide level2 smaller">
@@ -1022,30 +1135,30 @@ main: errore nel livello 2</code></pre>
 <div class="code-with-filename-file">
 <pre><strong>srotolamento.cpp</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" data-filename="srotolamento.cpp"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb10-1"><a aria-label="1"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
-<span id="cb10-2"><a aria-label="2"></a><span class="pp">#include </span><span class="im">&lt;stdexcept&gt;</span></span>
-<span id="cb10-3"><a aria-label="3"></a></span>
-<span id="cb10-4"><a aria-label="4"></a><span class="kw">struct</span> Traccia <span class="op">{</span></span>
-<span id="cb10-5"><a aria-label="5"></a>    <span class="dt">int</span> n<span class="op">;</span></span>
-<span id="cb10-6"><a aria-label="6"></a>    Traccia<span class="op">(</span><span class="dt">int</span> i<span class="op">)</span> <span class="op">:</span> n<span class="op">(</span>i<span class="op">)</span> <span class="op">{</span> <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"creo "</span> <span class="op">&lt;&lt;</span> n <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span> <span class="op">}</span></span>
-<span id="cb10-7"><a aria-label="7"></a>    <span class="op">~</span>Traccia<span class="op">()</span> <span class="op">{</span> <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"distruggo "</span> <span class="op">&lt;&lt;</span> n <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span> <span class="op">}</span></span>
-<span id="cb10-8"><a aria-label="8"></a><span class="op">};</span></span>
-<span id="cb10-9"><a aria-label="9"></a><span class="dt">void</span> livello2<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb10-10"><a aria-label="10"></a>    Traccia t<span class="op">(</span><span class="dv">2</span><span class="op">);</span></span>
-<span id="cb10-11"><a aria-label="11"></a>    <span class="cf">throw</span> <span class="bu">std::</span>runtime_error<span class="op">(</span><span class="st">"errore nel livello 2"</span><span class="op">);</span></span>
-<span id="cb10-12"><a aria-label="12"></a><span class="op">}</span></span>
-<span id="cb10-13"><a aria-label="13"></a><span class="dt">void</span> livello1<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb10-14"><a aria-label="14"></a>    Traccia t<span class="op">(</span><span class="dv">1</span><span class="op">);</span></span>
-<span id="cb10-15"><a aria-label="15"></a>    livello2<span class="op">();</span></span>
-<span id="cb10-16"><a aria-label="16"></a><span class="op">}</span></span>
-<span id="cb10-17"><a aria-label="17"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb10-18"><a aria-label="18"></a>    <span class="cf">try</span> <span class="op">{</span></span>
-<span id="cb10-19"><a aria-label="19"></a>        livello1<span class="op">();</span></span>
-<span id="cb10-20"><a aria-label="20"></a>    <span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span><span class="at">const</span> <span class="bu">std::</span>runtime_error<span class="op">&amp;</span> e<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb10-21"><a aria-label="21"></a>        <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"ricevuto: "</span> <span class="op">&lt;&lt;</span> e<span class="op">.</span>what<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
-<span id="cb10-22"><a aria-label="22"></a>    <span class="op">}</span></span>
-<span id="cb10-23"><a aria-label="23"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb10-24"><a aria-label="24"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14" data-filename="srotolamento.cpp"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb14-1"><a aria-label="1"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
+<span id="cb14-2"><a aria-label="2"></a><span class="pp">#include </span><span class="im">&lt;stdexcept&gt;</span></span>
+<span id="cb14-3"><a aria-label="3"></a></span>
+<span id="cb14-4"><a aria-label="4"></a><span class="kw">struct</span> Traccia <span class="op">{</span></span>
+<span id="cb14-5"><a aria-label="5"></a>    <span class="dt">int</span> n<span class="op">;</span></span>
+<span id="cb14-6"><a aria-label="6"></a>    Traccia<span class="op">(</span><span class="dt">int</span> i<span class="op">)</span> <span class="op">:</span> n<span class="op">(</span>i<span class="op">)</span> <span class="op">{</span> <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"creo "</span> <span class="op">&lt;&lt;</span> n <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span> <span class="op">}</span></span>
+<span id="cb14-7"><a aria-label="7"></a>    <span class="op">~</span>Traccia<span class="op">()</span> <span class="op">{</span> <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"distruggo "</span> <span class="op">&lt;&lt;</span> n <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span> <span class="op">}</span></span>
+<span id="cb14-8"><a aria-label="8"></a><span class="op">};</span></span>
+<span id="cb14-9"><a aria-label="9"></a><span class="dt">void</span> livello2<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb14-10"><a aria-label="10"></a>    Traccia t<span class="op">(</span><span class="dv">2</span><span class="op">);</span></span>
+<span id="cb14-11"><a aria-label="11"></a>    <span class="cf">throw</span> <span class="bu">std::</span>runtime_error<span class="op">(</span><span class="st">"errore nel livello 2"</span><span class="op">);</span></span>
+<span id="cb14-12"><a aria-label="12"></a><span class="op">}</span></span>
+<span id="cb14-13"><a aria-label="13"></a><span class="dt">void</span> livello1<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb14-14"><a aria-label="14"></a>    Traccia t<span class="op">(</span><span class="dv">1</span><span class="op">);</span></span>
+<span id="cb14-15"><a aria-label="15"></a>    livello2<span class="op">();</span></span>
+<span id="cb14-16"><a aria-label="16"></a><span class="op">}</span></span>
+<span id="cb14-17"><a aria-label="17"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb14-18"><a aria-label="18"></a>    <span class="cf">try</span> <span class="op">{</span></span>
+<span id="cb14-19"><a aria-label="19"></a>        livello1<span class="op">();</span></span>
+<span id="cb14-20"><a aria-label="20"></a>    <span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span><span class="at">const</span> <span class="bu">std::</span>runtime_error<span class="op">&amp;</span> e<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb14-21"><a aria-label="21"></a>        <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"ricevuto: "</span> <span class="op">&lt;&lt;</span> e<span class="op">.</span>what<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
+<span id="cb14-22"><a aria-label="22"></a>    <span class="op">}</span></span>
+<span id="cb14-23"><a aria-label="23"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb14-24"><a aria-label="24"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div><div class="column" style="width:33%;">
 <p>Output:</p>
@@ -1072,27 +1185,27 @@ ricevuto: errore nel livello 2</code></pre>
 <ol type="1">
 <li>In <code>srotolamento.cpp</code> scambiate le righe 10 e 11: prima il <code>throw</code>, poi <code>Traccia t(2);</code>. Cosa stampa?<br>
 <span class="fragment"><code>creo 1</code>, <code>distruggo 1</code>, <code>ricevuto: errore nel livello 2</code>. La <code>Traccia</code> 2 non è mai stata creata, e non viene distrutta: lo srotolamento distrugge solo le variabili già create.</span></li>
-<li>Rimettete le righe in ordine. In <code>livello1</code>, racchiudete <code>livello2();</code> in un <code>try</code>, con un <code>catch (const std::runtime_error&amp; e)</code> che stampa <code>"livello1: "</code> e <code>e.what()</code>. Cosa stampa?<br>
+<li>Rimettete le righe in ordine. In <code>livello1</code>, al posto della riga 15, <code>livello2();</code>, scrivete le stesse righe della prova 1 di «Provate: la propagazione». Cosa stampa?<br>
 <span class="fragment"><code>creo 1</code>, <code>creo 2</code>, <code>distruggo 2</code>, <code>livello1: errore nel livello 2</code>, <code>distruggo 1</code>. Lo srotolamento si ferma al <code>catch</code> di <code>livello1</code>; la <code>t</code> di <code>livello1</code> viene distrutta dopo, quando <code>livello1</code> finisce normalmente.</span></li>
-<li>Tornate al file originale e togliete dal <code>main</code> il <code>try</code> e il <code>catch</code>. Cosa stampa?<br>
+<li>Tornate al file originale e, nel <code>main</code>, scrivete solo <code>livello1();</code> al posto delle righe dalla 18 alla 22. Cosa stampa?<br>
 <span class="fragment"><code>creo 1</code>, <code>creo 2</code>, poi il messaggio di <code>std::terminate</code>: nessun <code>distruggo</code>.</span></li>
 </ol>
 </section>
 <section id="ripasso-le-eccezioni-e-la-memoria" class="slide level2 smaller">
 <h2>Ripasso: le eccezioni e la memoria</h2>
 <p>Nella Lezione 17 un <code>return</code> anticipato saltava il <code>delete</code>; un’eccezione è un’altra uscita anticipata:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb12-1"><a aria-label="1"></a><span class="dt">void</span> costruisci<span class="op">(</span><span class="dt">bool</span> errore<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb12-2"><a aria-label="2"></a>    DenseLayer<span class="op">*</span> d <span class="op">=</span> <span class="kw">new</span> DenseLayer<span class="op">(</span><span class="dv">128</span><span class="op">,</span> <span class="dv">784</span><span class="op">);</span></span>
-<span id="cb12-3"><a aria-label="3"></a>    <span class="cf">if</span> <span class="op">(</span>errore<span class="op">)</span> <span class="cf">throw</span> <span class="bu">std::</span>runtime_error<span class="op">(</span><span class="st">"errore"</span><span class="op">);</span></span>
-<span id="cb12-4"><a aria-label="4"></a>    <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> d<span class="op">-&gt;</span>numero_pesi<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="st">" pesi</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
-<span id="cb12-5"><a aria-label="5"></a>    <span class="kw">delete</span> d<span class="op">;</span></span>
-<span id="cb12-6"><a aria-label="6"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb16-1"><a aria-label="1"></a><span class="dt">void</span> costruisci<span class="op">(</span><span class="dt">bool</span> errore<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb16-2"><a aria-label="2"></a>    DenseLayer<span class="op">*</span> d <span class="op">=</span> <span class="kw">new</span> DenseLayer<span class="op">(</span><span class="dv">128</span><span class="op">,</span> <span class="dv">784</span><span class="op">);</span></span>
+<span id="cb16-3"><a aria-label="3"></a>    <span class="cf">if</span> <span class="op">(</span>errore<span class="op">)</span> <span class="cf">throw</span> <span class="bu">std::</span>runtime_error<span class="op">(</span><span class="st">"errore"</span><span class="op">);</span></span>
+<span id="cb16-4"><a aria-label="4"></a>    <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> d<span class="op">-&gt;</span>numero_pesi<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="st">" pesi</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
+<span id="cb16-5"><a aria-label="5"></a>    <span class="kw">delete</span> d<span class="op">;</span></span>
+<span id="cb16-6"><a aria-label="6"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Il <code>throw</code> salta il <code>delete</code>: anche se il <code>main</code> riceve l’eccezione, l’AddressSanitizer segnala un leak. Con un <code>std::unique_ptr</code>, come in <code>unico.cpp</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb13-1"><a aria-label="1"></a><span class="dt">void</span> costruisci<span class="op">(</span><span class="dt">bool</span> errore<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb13-2"><a aria-label="2"></a>    <span class="bu">std::</span>unique_ptr<span class="op">&lt;</span>DenseLayer<span class="op">&gt;</span> d <span class="op">=</span> <span class="bu">std::</span>make_unique<span class="op">&lt;</span>DenseLayer<span class="op">&gt;(</span><span class="dv">128</span><span class="op">,</span> <span class="dv">784</span><span class="op">);</span></span>
-<span id="cb13-3"><a aria-label="3"></a>    <span class="cf">if</span> <span class="op">(</span>errore<span class="op">)</span> <span class="cf">throw</span> <span class="bu">std::</span>runtime_error<span class="op">(</span><span class="st">"errore"</span><span class="op">);</span></span>
-<span id="cb13-4"><a aria-label="4"></a>    <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> d<span class="op">-&gt;</span>numero_pesi<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="st">" pesi</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
-<span id="cb13-5"><a aria-label="5"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb17-1"><a aria-label="1"></a><span class="dt">void</span> costruisci<span class="op">(</span><span class="dt">bool</span> errore<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb17-2"><a aria-label="2"></a>    <span class="bu">std::</span>unique_ptr<span class="op">&lt;</span>DenseLayer<span class="op">&gt;</span> d <span class="op">=</span> <span class="bu">std::</span>make_unique<span class="op">&lt;</span>DenseLayer<span class="op">&gt;(</span><span class="dv">128</span><span class="op">,</span> <span class="dv">784</span><span class="op">);</span></span>
+<span id="cb17-3"><a aria-label="3"></a>    <span class="cf">if</span> <span class="op">(</span>errore<span class="op">)</span> <span class="cf">throw</span> <span class="bu">std::</span>runtime_error<span class="op">(</span><span class="st">"errore"</span><span class="op">);</span></span>
+<span id="cb17-4"><a aria-label="4"></a>    <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> d<span class="op">-&gt;</span>numero_pesi<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="st">" pesi</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
+<span id="cb17-5"><a aria-label="5"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>lo srotolamento distrugge <code>d</code>, e il distruttore di <code>d</code> fa il <code>delete</code> del <code>DenseLayer</code>: nessun leak. Per questo il framework, caricando una rete da un file (Laboratorio 11), mette subito ogni layer in un <code>std::unique_ptr</code>.</p>
 </section>
 <section id="la-classe-base-stdexception" class="slide level2 smaller">
@@ -1118,26 +1231,26 @@ ricevuto: errore nel livello 2</code></pre>
 <div class="code-with-filename-file">
 <pre><strong>classe_base.cpp</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15" data-filename="classe_base.cpp"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb15-1"><a aria-label="1"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
-<span id="cb15-2"><a aria-label="2"></a><span class="pp">#include </span><span class="im">&lt;stdexcept&gt;</span></span>
-<span id="cb15-3"><a aria-label="3"></a></span>
-<span id="cb15-4"><a aria-label="4"></a><span class="dt">void</span> prova<span class="op">(</span><span class="dt">int</span> caso<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb15-5"><a aria-label="5"></a>    <span class="cf">if</span> <span class="op">(</span>caso <span class="op">==</span> <span class="dv">1</span><span class="op">)</span> <span class="cf">throw</span> <span class="bu">std::</span>invalid_argument<span class="op">(</span><span class="st">"caso 1"</span><span class="op">);</span></span>
-<span id="cb15-6"><a aria-label="6"></a>    <span class="cf">if</span> <span class="op">(</span>caso <span class="op">==</span> <span class="dv">2</span><span class="op">)</span> <span class="cf">throw</span> <span class="bu">std::</span>out_of_range<span class="op">(</span><span class="st">"caso 2"</span><span class="op">);</span></span>
-<span id="cb15-7"><a aria-label="7"></a>    <span class="cf">if</span> <span class="op">(</span>caso <span class="op">==</span> <span class="dv">3</span><span class="op">)</span> <span class="cf">throw</span> <span class="bu">std::</span>runtime_error<span class="op">(</span><span class="st">"caso 3"</span><span class="op">);</span></span>
-<span id="cb15-8"><a aria-label="8"></a><span class="op">}</span></span>
-<span id="cb15-9"><a aria-label="9"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb15-10"><a aria-label="10"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> caso <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> caso <span class="op">&lt;=</span> <span class="dv">3</span><span class="op">;</span> caso<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb15-11"><a aria-label="11"></a>        <span class="cf">try</span> <span class="op">{</span></span>
-<span id="cb15-12"><a aria-label="12"></a>            prova<span class="op">(</span>caso<span class="op">);</span></span>
-<span id="cb15-13"><a aria-label="13"></a>        <span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span><span class="at">const</span> <span class="bu">std::</span>invalid_argument<span class="op">&amp;</span> e<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb15-14"><a aria-label="14"></a>            <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"invalid_argument: "</span> <span class="op">&lt;&lt;</span> e<span class="op">.</span>what<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
-<span id="cb15-15"><a aria-label="15"></a>        <span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span><span class="at">const</span> <span class="bu">std::</span>exception<span class="op">&amp;</span> e<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb15-16"><a aria-label="16"></a>            <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"exception: "</span> <span class="op">&lt;&lt;</span> e<span class="op">.</span>what<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
-<span id="cb15-17"><a aria-label="17"></a>        <span class="op">}</span></span>
-<span id="cb15-18"><a aria-label="18"></a>    <span class="op">}</span></span>
-<span id="cb15-19"><a aria-label="19"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb15-20"><a aria-label="20"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19" data-filename="classe_base.cpp"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb19-1"><a aria-label="1"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
+<span id="cb19-2"><a aria-label="2"></a><span class="pp">#include </span><span class="im">&lt;stdexcept&gt;</span></span>
+<span id="cb19-3"><a aria-label="3"></a></span>
+<span id="cb19-4"><a aria-label="4"></a><span class="dt">void</span> prova<span class="op">(</span><span class="dt">int</span> caso<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb19-5"><a aria-label="5"></a>    <span class="cf">if</span> <span class="op">(</span>caso <span class="op">==</span> <span class="dv">1</span><span class="op">)</span> <span class="cf">throw</span> <span class="bu">std::</span>invalid_argument<span class="op">(</span><span class="st">"caso 1"</span><span class="op">);</span></span>
+<span id="cb19-6"><a aria-label="6"></a>    <span class="cf">if</span> <span class="op">(</span>caso <span class="op">==</span> <span class="dv">2</span><span class="op">)</span> <span class="cf">throw</span> <span class="bu">std::</span>out_of_range<span class="op">(</span><span class="st">"caso 2"</span><span class="op">);</span></span>
+<span id="cb19-7"><a aria-label="7"></a>    <span class="cf">if</span> <span class="op">(</span>caso <span class="op">==</span> <span class="dv">3</span><span class="op">)</span> <span class="cf">throw</span> <span class="bu">std::</span>runtime_error<span class="op">(</span><span class="st">"caso 3"</span><span class="op">);</span></span>
+<span id="cb19-8"><a aria-label="8"></a><span class="op">}</span></span>
+<span id="cb19-9"><a aria-label="9"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb19-10"><a aria-label="10"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> caso <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> caso <span class="op">&lt;=</span> <span class="dv">3</span><span class="op">;</span> caso<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb19-11"><a aria-label="11"></a>        <span class="cf">try</span> <span class="op">{</span></span>
+<span id="cb19-12"><a aria-label="12"></a>            prova<span class="op">(</span>caso<span class="op">);</span></span>
+<span id="cb19-13"><a aria-label="13"></a>        <span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span><span class="at">const</span> <span class="bu">std::</span>invalid_argument<span class="op">&amp;</span> e<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb19-14"><a aria-label="14"></a>            <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"invalid_argument: "</span> <span class="op">&lt;&lt;</span> e<span class="op">.</span>what<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
+<span id="cb19-15"><a aria-label="15"></a>        <span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span><span class="at">const</span> <span class="bu">std::</span>exception<span class="op">&amp;</span> e<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb19-16"><a aria-label="16"></a>            <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"exception: "</span> <span class="op">&lt;&lt;</span> e<span class="op">.</span>what<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
+<span id="cb19-17"><a aria-label="17"></a>        <span class="op">}</span></span>
+<span id="cb19-18"><a aria-label="18"></a>    <span class="op">}</span></span>
+<span id="cb19-19"><a aria-label="19"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb19-20"><a aria-label="20"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <pre><code>invalid_argument: caso 1
 exception: caso 2
@@ -1153,8 +1266,8 @@ exception: caso 3</code></pre>
 <section id="si-può-lanciare-qualunque-tipo" class="slide level2 smaller">
 <h2>Si può lanciare qualunque tipo</h2>
 <p><code>throw</code> accetta un valore di qualunque tipo, non solo le classi derivate da <code>std::exception</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb17-1"><a aria-label="1"></a><span class="cf">throw</span> <span class="dv">42</span><span class="op">;</span>                    <span class="co">// un int</span></span>
-<span id="cb17-2"><a aria-label="2"></a><span class="cf">throw</span> <span class="st">"file non trovato"</span><span class="op">;</span>    <span class="co">// un const char*</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb21-1"><a aria-label="1"></a><span class="cf">throw</span> <span class="dv">42</span><span class="op">;</span>                    <span class="co">// un int</span></span>
+<span id="cb21-2"><a aria-label="2"></a><span class="cf">throw</span> <span class="st">"file non trovato"</span><span class="op">;</span>    <span class="co">// un const char*</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Il <code>catch</code> deve indicare proprio quel tipo: <code>catch (int n)</code>, <code>catch (const char* s)</code>.</li>
 <li>Non c’è <code>what()</code>, e <code>catch (const std::exception&amp; e)</code> non li riceve: senza un <code>catch</code> del tipo giusto il programma termina, con <em><code>terminate called after throwing an instance of 'char const*'</code></em>.</li>
@@ -1179,27 +1292,27 @@ exception: caso 3</code></pre>
 <div class="code-with-filename-file">
 <pre><strong>rilancio.cpp</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18" data-filename="rilancio.cpp"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb18-1"><a aria-label="1"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
-<span id="cb18-2"><a aria-label="2"></a><span class="pp">#include </span><span class="im">&lt;stdexcept&gt;</span></span>
-<span id="cb18-3"><a aria-label="3"></a><span class="pp">#include </span><span class="im">&lt;string&gt;</span></span>
-<span id="cb18-4"><a aria-label="4"></a></span>
-<span id="cb18-5"><a aria-label="5"></a><span class="dt">int</span> leggi_intero<span class="op">(</span><span class="at">const</span> <span class="bu">std::</span>string<span class="op">&amp;</span> testo<span class="op">,</span> <span class="dt">int</span> riga<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb18-6"><a aria-label="6"></a>    <span class="cf">try</span> <span class="op">{</span></span>
-<span id="cb18-7"><a aria-label="7"></a>        <span class="cf">return</span> <span class="bu">std::</span>stoi<span class="op">(</span>testo<span class="op">);</span></span>
-<span id="cb18-8"><a aria-label="8"></a>    <span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span><span class="at">const</span> <span class="bu">std::</span>invalid_argument<span class="op">&amp;)</span> <span class="op">{</span></span>
-<span id="cb18-9"><a aria-label="9"></a>        <span class="cf">throw</span> <span class="bu">std::</span>runtime_error<span class="op">(</span><span class="st">"riga "</span> <span class="op">+</span> <span class="bu">std::</span>to_string<span class="op">(</span>riga<span class="op">)</span></span>
-<span id="cb18-10"><a aria-label="10"></a>            <span class="op">+</span> <span class="st">": impossibile convertire '"</span> <span class="op">+</span> testo <span class="op">+</span> <span class="st">"'"</span><span class="op">);</span></span>
-<span id="cb18-11"><a aria-label="11"></a>    <span class="op">}</span></span>
-<span id="cb18-12"><a aria-label="12"></a><span class="op">}</span></span>
-<span id="cb18-13"><a aria-label="13"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb18-14"><a aria-label="14"></a>    <span class="cf">try</span> <span class="op">{</span></span>
-<span id="cb18-15"><a aria-label="15"></a>        <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> leggi_intero<span class="op">(</span><span class="st">"784"</span><span class="op">,</span> <span class="dv">1</span><span class="op">)</span> <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
-<span id="cb18-16"><a aria-label="16"></a>        <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> leggi_intero<span class="op">(</span><span class="st">"sette"</span><span class="op">,</span> <span class="dv">2</span><span class="op">)</span> <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
-<span id="cb18-17"><a aria-label="17"></a>    <span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span><span class="at">const</span> <span class="bu">std::</span>runtime_error<span class="op">&amp;</span> e<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb18-18"><a aria-label="18"></a>        <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"Errore: "</span> <span class="op">&lt;&lt;</span> e<span class="op">.</span>what<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
-<span id="cb18-19"><a aria-label="19"></a>    <span class="op">}</span></span>
-<span id="cb18-20"><a aria-label="20"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb18-21"><a aria-label="21"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22" data-filename="rilancio.cpp"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb22-1"><a aria-label="1"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
+<span id="cb22-2"><a aria-label="2"></a><span class="pp">#include </span><span class="im">&lt;stdexcept&gt;</span></span>
+<span id="cb22-3"><a aria-label="3"></a><span class="pp">#include </span><span class="im">&lt;string&gt;</span></span>
+<span id="cb22-4"><a aria-label="4"></a></span>
+<span id="cb22-5"><a aria-label="5"></a><span class="dt">int</span> leggi_intero<span class="op">(</span><span class="at">const</span> <span class="bu">std::</span>string<span class="op">&amp;</span> testo<span class="op">,</span> <span class="dt">int</span> riga<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb22-6"><a aria-label="6"></a>    <span class="cf">try</span> <span class="op">{</span></span>
+<span id="cb22-7"><a aria-label="7"></a>        <span class="cf">return</span> <span class="bu">std::</span>stoi<span class="op">(</span>testo<span class="op">);</span></span>
+<span id="cb22-8"><a aria-label="8"></a>    <span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span><span class="at">const</span> <span class="bu">std::</span>invalid_argument<span class="op">&amp;)</span> <span class="op">{</span></span>
+<span id="cb22-9"><a aria-label="9"></a>        <span class="cf">throw</span> <span class="bu">std::</span>runtime_error<span class="op">(</span><span class="st">"riga "</span> <span class="op">+</span> <span class="bu">std::</span>to_string<span class="op">(</span>riga<span class="op">)</span></span>
+<span id="cb22-10"><a aria-label="10"></a>            <span class="op">+</span> <span class="st">": impossibile convertire '"</span> <span class="op">+</span> testo <span class="op">+</span> <span class="st">"'"</span><span class="op">);</span></span>
+<span id="cb22-11"><a aria-label="11"></a>    <span class="op">}</span></span>
+<span id="cb22-12"><a aria-label="12"></a><span class="op">}</span></span>
+<span id="cb22-13"><a aria-label="13"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb22-14"><a aria-label="14"></a>    <span class="cf">try</span> <span class="op">{</span></span>
+<span id="cb22-15"><a aria-label="15"></a>        <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> leggi_intero<span class="op">(</span><span class="st">"784"</span><span class="op">,</span> <span class="dv">1</span><span class="op">)</span> <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
+<span id="cb22-16"><a aria-label="16"></a>        <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> leggi_intero<span class="op">(</span><span class="st">"sette"</span><span class="op">,</span> <span class="dv">2</span><span class="op">)</span> <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
+<span id="cb22-17"><a aria-label="17"></a>    <span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span><span class="at">const</span> <span class="bu">std::</span>runtime_error<span class="op">&amp;</span> e<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb22-18"><a aria-label="18"></a>        <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"Errore: "</span> <span class="op">&lt;&lt;</span> e<span class="op">.</span>what<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
+<span id="cb22-19"><a aria-label="19"></a>    <span class="op">}</span></span>
+<span id="cb22-20"><a aria-label="20"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb22-21"><a aria-label="21"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <pre><code>784
 Errore: riga 2: impossibile convertire 'sette'</code></pre>
@@ -1258,7 +1371,7 @@ Errore: riga 2: impossibile convertire 'sette'</code></pre>
 <ol type="1">
 <li><p>In <code>esercizio_etichetta.cpp</code> (slide seguente) completate <code>leggi_etichetta</code> e il ciclo del <code>main</code>, come descritto nei commenti. Le righe sono quelle di un piccolo CSV: la riga 1 del file è l’intestazione, quindi <code>righe[0]</code> è la riga 2.</p></li>
 <li><p>Compilate ed eseguite:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a aria-label="1"></a><span class="fu">cmake</span> <span class="at">-B</span> build <span class="kw">&amp;&amp;</span> <span class="fu">cmake</span> <span class="at">--build</span> build <span class="at">--target</span> esercizio_etichetta <span class="kw">&amp;&amp;</span> <span class="ex">./build/esercizio_etichetta</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb24-1"><a aria-label="1"></a><span class="fu">cmake</span> <span class="at">-B</span> build <span class="kw">&amp;&amp;</span> <span class="fu">cmake</span> <span class="at">--build</span> build <span class="at">--target</span> esercizio_etichetta <span class="kw">&amp;&amp;</span> <span class="ex">./build/esercizio_etichetta</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>Spostate il <code>try</code> fuori dal <code>for</code>, intorno a tutto il ciclo. Cosa cambia?</p></li>
 </ol>
 </section>
@@ -1268,31 +1381,31 @@ Errore: riga 2: impossibile convertire 'sette'</code></pre>
 <div class="code-with-filename-file">
 <pre><strong>esercizio_etichetta.cpp</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21" data-filename="esercizio_etichetta.cpp"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb21-1"><a aria-label="1"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
-<span id="cb21-2"><a aria-label="2"></a><span class="pp">#include </span><span class="im">&lt;sstream&gt;</span></span>
-<span id="cb21-3"><a aria-label="3"></a><span class="pp">#include </span><span class="im">&lt;stdexcept&gt;</span></span>
-<span id="cb21-4"><a aria-label="4"></a><span class="pp">#include </span><span class="im">&lt;string&gt;</span></span>
-<span id="cb21-5"><a aria-label="5"></a><span class="pp">#include </span><span class="im">&lt;vector&gt;</span></span>
-<span id="cb21-6"><a aria-label="6"></a></span>
-<span id="cb21-7"><a aria-label="7"></a><span class="co">// da completare: l'etichetta di una riga del CSV di MNIST, cioe' il primo campo.</span></span>
-<span id="cb21-8"><a aria-label="8"></a><span class="co">// - estraete il primo campo con std::getline e la virgola come separatore (Lezione 11);</span></span>
-<span id="cb21-9"><a aria-label="9"></a><span class="co">// - convertitelo con std::stoi; se std::stoi lancia un'eccezione, qualunque sia,</span></span>
-<span id="cb21-10"><a aria-label="10"></a><span class="co">//   lanciate un std::runtime_error "riga N: etichetta non numerica 'campo'";</span></span>
-<span id="cb21-11"><a aria-label="11"></a><span class="co">// - se il numero non e' fra 0 e 9, lanciate un std::runtime_error</span></span>
-<span id="cb21-12"><a aria-label="12"></a><span class="co">//   "riga N: etichetta fuori da 0-9: campo" (N e' numero, campo il testo letto)</span></span>
-<span id="cb21-13"><a aria-label="13"></a><span class="dt">int</span> leggi_etichetta<span class="op">(</span><span class="at">const</span> <span class="bu">std::</span>string<span class="op">&amp;</span> riga<span class="op">,</span> <span class="dt">int</span> numero<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb21-14"><a aria-label="14"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb21-15"><a aria-label="15"></a><span class="op">}</span></span>
-<span id="cb21-16"><a aria-label="16"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb21-17"><a aria-label="17"></a>    <span class="bu">std::</span>vector<span class="op">&lt;</span><span class="bu">std::</span>string<span class="op">&gt;</span> righe <span class="op">=</span> <span class="op">{</span><span class="st">"7,0,0,128"</span><span class="op">,</span> <span class="st">"2,0,255,0"</span><span class="op">,</span> <span class="st">"x,0,0,0"</span><span class="op">,</span> <span class="st">"12,0,0,0"</span><span class="op">,</span> <span class="st">"1,0,64,0"</span><span class="op">};</span></span>
-<span id="cb21-18"><a aria-label="18"></a>    <span class="dt">int</span> lette <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb21-19"><a aria-label="19"></a>    <span class="cf">for</span> <span class="op">(</span><span class="bu">std::</span>size_t i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> righe<span class="op">.</span>size<span class="op">();</span> i<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb21-20"><a aria-label="20"></a>        <span class="co">// da completare: in un try chiamate leggi_etichetta(righe[i], i + 2), stampate</span></span>
-<span id="cb21-21"><a aria-label="21"></a>        <span class="co">// "riga N: etichetta E" e aumentate lette; nel catch stampate "saltata: " e il messaggio</span></span>
-<span id="cb21-22"><a aria-label="22"></a>    <span class="op">}</span></span>
-<span id="cb21-23"><a aria-label="23"></a>    <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> lette <span class="op">&lt;&lt;</span> <span class="st">" righe lette su "</span> <span class="op">&lt;&lt;</span> righe<span class="op">.</span>size<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
-<span id="cb21-24"><a aria-label="24"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb21-25"><a aria-label="25"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25" data-filename="esercizio_etichetta.cpp"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb25-1"><a aria-label="1"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
+<span id="cb25-2"><a aria-label="2"></a><span class="pp">#include </span><span class="im">&lt;sstream&gt;</span></span>
+<span id="cb25-3"><a aria-label="3"></a><span class="pp">#include </span><span class="im">&lt;stdexcept&gt;</span></span>
+<span id="cb25-4"><a aria-label="4"></a><span class="pp">#include </span><span class="im">&lt;string&gt;</span></span>
+<span id="cb25-5"><a aria-label="5"></a><span class="pp">#include </span><span class="im">&lt;vector&gt;</span></span>
+<span id="cb25-6"><a aria-label="6"></a></span>
+<span id="cb25-7"><a aria-label="7"></a><span class="co">// da completare: l'etichetta di una riga del CSV di MNIST, cioe' il primo campo.</span></span>
+<span id="cb25-8"><a aria-label="8"></a><span class="co">// - estraete il primo campo con std::getline e la virgola come separatore (Lezione 11);</span></span>
+<span id="cb25-9"><a aria-label="9"></a><span class="co">// - convertitelo con std::stoi; se std::stoi lancia un'eccezione, qualunque sia,</span></span>
+<span id="cb25-10"><a aria-label="10"></a><span class="co">//   lanciate un std::runtime_error "riga N: etichetta non numerica 'campo'";</span></span>
+<span id="cb25-11"><a aria-label="11"></a><span class="co">// - se il numero non e' fra 0 e 9, lanciate un std::runtime_error</span></span>
+<span id="cb25-12"><a aria-label="12"></a><span class="co">//   "riga N: etichetta fuori da 0-9: campo" (N e' numero, campo il testo letto)</span></span>
+<span id="cb25-13"><a aria-label="13"></a><span class="dt">int</span> leggi_etichetta<span class="op">(</span><span class="at">const</span> <span class="bu">std::</span>string<span class="op">&amp;</span> riga<span class="op">,</span> <span class="dt">int</span> numero<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb25-14"><a aria-label="14"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb25-15"><a aria-label="15"></a><span class="op">}</span></span>
+<span id="cb25-16"><a aria-label="16"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb25-17"><a aria-label="17"></a>    <span class="bu">std::</span>vector<span class="op">&lt;</span><span class="bu">std::</span>string<span class="op">&gt;</span> righe <span class="op">=</span> <span class="op">{</span><span class="st">"7,0,0,128"</span><span class="op">,</span> <span class="st">"2,0,255,0"</span><span class="op">,</span> <span class="st">"x,0,0,0"</span><span class="op">,</span> <span class="st">"12,0,0,0"</span><span class="op">,</span> <span class="st">"1,0,64,0"</span><span class="op">};</span></span>
+<span id="cb25-18"><a aria-label="18"></a>    <span class="dt">int</span> lette <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb25-19"><a aria-label="19"></a>    <span class="cf">for</span> <span class="op">(</span><span class="bu">std::</span>size_t i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> righe<span class="op">.</span>size<span class="op">();</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb25-20"><a aria-label="20"></a>        <span class="co">// da completare: in un try chiamate leggi_etichetta(righe[i], i + 2), stampate</span></span>
+<span id="cb25-21"><a aria-label="21"></a>        <span class="co">// "riga N: etichetta E" e aumentate lette; nel catch stampate "saltata: " e il messaggio</span></span>
+<span id="cb25-22"><a aria-label="22"></a>    <span class="op">}</span></span>
+<span id="cb25-23"><a aria-label="23"></a>    <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> lette <span class="op">&lt;&lt;</span> <span class="st">" righe lette su "</span> <span class="op">&lt;&lt;</span> righe<span class="op">.</span>size<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
+<span id="cb25-24"><a aria-label="24"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb25-25"><a aria-label="25"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Compila così com’è e stampa <code>0 righe lette su 5</code>.</p>
 </section>
@@ -1304,29 +1417,29 @@ Errore: riga 2: impossibile convertire 'sette'</code></pre>
 <div class="code-with-filename-file">
 <pre><strong>esercizio_etichetta.cpp</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22" data-filename="esercizio_etichetta.cpp"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb22-1"><a aria-label="1"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
-<span id="cb22-2"><a aria-label="2"></a><span class="pp">#include </span><span class="im">&lt;sstream&gt;</span></span>
-<span id="cb22-3"><a aria-label="3"></a><span class="pp">#include </span><span class="im">&lt;stdexcept&gt;</span></span>
-<span id="cb22-4"><a aria-label="4"></a><span class="pp">#include </span><span class="im">&lt;string&gt;</span></span>
-<span id="cb22-5"><a aria-label="5"></a><span class="pp">#include </span><span class="im">&lt;vector&gt;</span></span>
-<span id="cb22-6"><a aria-label="6"></a></span>
-<span id="cb22-7"><a aria-label="7"></a><span class="dt">int</span> leggi_etichetta<span class="op">(</span><span class="at">const</span> <span class="bu">std::</span>string<span class="op">&amp;</span> riga<span class="op">,</span> <span class="dt">int</span> numero<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb22-8"><a aria-label="8"></a>    <span class="bu">std::</span>stringstream ss<span class="op">(</span>riga<span class="op">);</span></span>
-<span id="cb22-9"><a aria-label="9"></a>    <span class="bu">std::</span>string campo<span class="op">;</span></span>
-<span id="cb22-10"><a aria-label="10"></a>    <span class="bu">std::</span>getline<span class="op">(</span>ss<span class="op">,</span> campo<span class="op">,</span> <span class="ch">','</span><span class="op">);</span></span>
-<span id="cb22-11"><a aria-label="11"></a>    <span class="dt">int</span> etichetta <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb22-12"><a aria-label="12"></a>    <span class="cf">try</span> <span class="op">{</span></span>
-<span id="cb22-13"><a aria-label="13"></a>        etichetta <span class="op">=</span> <span class="bu">std::</span>stoi<span class="op">(</span>campo<span class="op">);</span></span>
-<span id="cb22-14"><a aria-label="14"></a>    <span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span><span class="at">const</span> <span class="bu">std::</span>exception<span class="op">&amp;)</span> <span class="op">{</span></span>
-<span id="cb22-15"><a aria-label="15"></a>        <span class="cf">throw</span> <span class="bu">std::</span>runtime_error<span class="op">(</span><span class="st">"riga "</span> <span class="op">+</span> <span class="bu">std::</span>to_string<span class="op">(</span>numero<span class="op">)</span></span>
-<span id="cb22-16"><a aria-label="16"></a>            <span class="op">+</span> <span class="st">": etichetta non numerica '"</span> <span class="op">+</span> campo <span class="op">+</span> <span class="st">"'"</span><span class="op">);</span></span>
-<span id="cb22-17"><a aria-label="17"></a>    <span class="op">}</span></span>
-<span id="cb22-18"><a aria-label="18"></a>    <span class="cf">if</span> <span class="op">(</span>etichetta <span class="op">&lt;</span> <span class="dv">0</span> <span class="op">||</span> etichetta <span class="op">&gt;</span> <span class="dv">9</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb22-19"><a aria-label="19"></a>        <span class="cf">throw</span> <span class="bu">std::</span>runtime_error<span class="op">(</span><span class="st">"riga "</span> <span class="op">+</span> <span class="bu">std::</span>to_string<span class="op">(</span>numero<span class="op">)</span></span>
-<span id="cb22-20"><a aria-label="20"></a>            <span class="op">+</span> <span class="st">": etichetta fuori da 0-9: "</span> <span class="op">+</span> campo<span class="op">);</span></span>
-<span id="cb22-21"><a aria-label="21"></a>    <span class="op">}</span></span>
-<span id="cb22-22"><a aria-label="22"></a>    <span class="cf">return</span> etichetta<span class="op">;</span></span>
-<span id="cb22-23"><a aria-label="23"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26" data-filename="esercizio_etichetta.cpp"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb26-1"><a aria-label="1"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
+<span id="cb26-2"><a aria-label="2"></a><span class="pp">#include </span><span class="im">&lt;sstream&gt;</span></span>
+<span id="cb26-3"><a aria-label="3"></a><span class="pp">#include </span><span class="im">&lt;stdexcept&gt;</span></span>
+<span id="cb26-4"><a aria-label="4"></a><span class="pp">#include </span><span class="im">&lt;string&gt;</span></span>
+<span id="cb26-5"><a aria-label="5"></a><span class="pp">#include </span><span class="im">&lt;vector&gt;</span></span>
+<span id="cb26-6"><a aria-label="6"></a></span>
+<span id="cb26-7"><a aria-label="7"></a><span class="dt">int</span> leggi_etichetta<span class="op">(</span><span class="at">const</span> <span class="bu">std::</span>string<span class="op">&amp;</span> riga<span class="op">,</span> <span class="dt">int</span> numero<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb26-8"><a aria-label="8"></a>    <span class="bu">std::</span>stringstream ss<span class="op">(</span>riga<span class="op">);</span></span>
+<span id="cb26-9"><a aria-label="9"></a>    <span class="bu">std::</span>string campo<span class="op">;</span></span>
+<span id="cb26-10"><a aria-label="10"></a>    <span class="bu">std::</span>getline<span class="op">(</span>ss<span class="op">,</span> campo<span class="op">,</span> <span class="ch">','</span><span class="op">);</span></span>
+<span id="cb26-11"><a aria-label="11"></a>    <span class="dt">int</span> etichetta <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb26-12"><a aria-label="12"></a>    <span class="cf">try</span> <span class="op">{</span></span>
+<span id="cb26-13"><a aria-label="13"></a>        etichetta <span class="op">=</span> <span class="bu">std::</span>stoi<span class="op">(</span>campo<span class="op">);</span></span>
+<span id="cb26-14"><a aria-label="14"></a>    <span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span><span class="at">const</span> <span class="bu">std::</span>exception<span class="op">&amp;)</span> <span class="op">{</span></span>
+<span id="cb26-15"><a aria-label="15"></a>        <span class="cf">throw</span> <span class="bu">std::</span>runtime_error<span class="op">(</span><span class="st">"riga "</span> <span class="op">+</span> <span class="bu">std::</span>to_string<span class="op">(</span>numero<span class="op">)</span></span>
+<span id="cb26-16"><a aria-label="16"></a>            <span class="op">+</span> <span class="st">": etichetta non numerica '"</span> <span class="op">+</span> campo <span class="op">+</span> <span class="st">"'"</span><span class="op">);</span></span>
+<span id="cb26-17"><a aria-label="17"></a>    <span class="op">}</span></span>
+<span id="cb26-18"><a aria-label="18"></a>    <span class="cf">if</span> <span class="op">(</span>etichetta <span class="op">&lt;</span> <span class="dv">0</span> <span class="op">||</span> etichetta <span class="op">&gt;</span> <span class="dv">9</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb26-19"><a aria-label="19"></a>        <span class="cf">throw</span> <span class="bu">std::</span>runtime_error<span class="op">(</span><span class="st">"riga "</span> <span class="op">+</span> <span class="bu">std::</span>to_string<span class="op">(</span>numero<span class="op">)</span></span>
+<span id="cb26-20"><a aria-label="20"></a>            <span class="op">+</span> <span class="st">": etichetta fuori da 0-9: "</span> <span class="op">+</span> campo<span class="op">);</span></span>
+<span id="cb26-21"><a aria-label="21"></a>    <span class="op">}</span></span>
+<span id="cb26-22"><a aria-label="22"></a>    <span class="cf">return</span> etichetta<span class="op">;</span></span>
+<span id="cb26-23"><a aria-label="23"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div><div class="column" style="width:32%;">
 <ul>
@@ -1342,21 +1455,21 @@ Errore: riga 2: impossibile convertire 'sette'</code></pre>
 <div class="code-with-filename-file">
 <pre><strong>esercizio_etichetta.cpp</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23" data-filename="esercizio_etichetta.cpp" data-startfrom="24"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp" style="counter-reset: source-line 23;"><span id="cb23-24"><a aria-label="24"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb23-25"><a aria-label="25"></a>    <span class="bu">std::</span>vector<span class="op">&lt;</span><span class="bu">std::</span>string<span class="op">&gt;</span> righe <span class="op">=</span> <span class="op">{</span><span class="st">"7,0,0,128"</span><span class="op">,</span> <span class="st">"2,0,255,0"</span><span class="op">,</span> <span class="st">"x,0,0,0"</span><span class="op">,</span> <span class="st">"12,0,0,0"</span><span class="op">,</span> <span class="st">"1,0,64,0"</span><span class="op">};</span></span>
-<span id="cb23-26"><a aria-label="26"></a>    <span class="dt">int</span> lette <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb23-27"><a aria-label="27"></a>    <span class="cf">for</span> <span class="op">(</span><span class="bu">std::</span>size_t i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> righe<span class="op">.</span>size<span class="op">();</span> i<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb23-28"><a aria-label="28"></a>        <span class="cf">try</span> <span class="op">{</span></span>
-<span id="cb23-29"><a aria-label="29"></a>            <span class="dt">int</span> e <span class="op">=</span> leggi_etichetta<span class="op">(</span>righe<span class="op">[</span>i<span class="op">],</span> i <span class="op">+</span> <span class="dv">2</span><span class="op">);</span></span>
-<span id="cb23-30"><a aria-label="30"></a>            <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"riga "</span> <span class="op">&lt;&lt;</span> i <span class="op">+</span> <span class="dv">2</span> <span class="op">&lt;&lt;</span> <span class="st">": etichetta "</span> <span class="op">&lt;&lt;</span> e <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
-<span id="cb23-31"><a aria-label="31"></a>            lette<span class="op">++;</span></span>
-<span id="cb23-32"><a aria-label="32"></a>        <span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span><span class="at">const</span> <span class="bu">std::</span>runtime_error<span class="op">&amp;</span> err<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb23-33"><a aria-label="33"></a>            <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"saltata: "</span> <span class="op">&lt;&lt;</span> err<span class="op">.</span>what<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
-<span id="cb23-34"><a aria-label="34"></a>        <span class="op">}</span></span>
-<span id="cb23-35"><a aria-label="35"></a>    <span class="op">}</span></span>
-<span id="cb23-36"><a aria-label="36"></a>    <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> lette <span class="op">&lt;&lt;</span> <span class="st">" righe lette su "</span> <span class="op">&lt;&lt;</span> righe<span class="op">.</span>size<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
-<span id="cb23-37"><a aria-label="37"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb23-38"><a aria-label="38"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27" data-filename="esercizio_etichetta.cpp" data-startfrom="24"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp" style="counter-reset: source-line 23;"><span id="cb27-24"><a aria-label="24"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb27-25"><a aria-label="25"></a>    <span class="bu">std::</span>vector<span class="op">&lt;</span><span class="bu">std::</span>string<span class="op">&gt;</span> righe <span class="op">=</span> <span class="op">{</span><span class="st">"7,0,0,128"</span><span class="op">,</span> <span class="st">"2,0,255,0"</span><span class="op">,</span> <span class="st">"x,0,0,0"</span><span class="op">,</span> <span class="st">"12,0,0,0"</span><span class="op">,</span> <span class="st">"1,0,64,0"</span><span class="op">};</span></span>
+<span id="cb27-26"><a aria-label="26"></a>    <span class="dt">int</span> lette <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb27-27"><a aria-label="27"></a>    <span class="cf">for</span> <span class="op">(</span><span class="bu">std::</span>size_t i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> righe<span class="op">.</span>size<span class="op">();</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb27-28"><a aria-label="28"></a>        <span class="cf">try</span> <span class="op">{</span></span>
+<span id="cb27-29"><a aria-label="29"></a>            <span class="dt">int</span> e <span class="op">=</span> leggi_etichetta<span class="op">(</span>righe<span class="op">[</span>i<span class="op">],</span> i <span class="op">+</span> <span class="dv">2</span><span class="op">);</span></span>
+<span id="cb27-30"><a aria-label="30"></a>            <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"riga "</span> <span class="op">&lt;&lt;</span> i <span class="op">+</span> <span class="dv">2</span> <span class="op">&lt;&lt;</span> <span class="st">": etichetta "</span> <span class="op">&lt;&lt;</span> e <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
+<span id="cb27-31"><a aria-label="31"></a>            lette<span class="op">++;</span></span>
+<span id="cb27-32"><a aria-label="32"></a>        <span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span><span class="at">const</span> <span class="bu">std::</span>runtime_error<span class="op">&amp;</span> err<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb27-33"><a aria-label="33"></a>            <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"saltata: "</span> <span class="op">&lt;&lt;</span> err<span class="op">.</span>what<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
+<span id="cb27-34"><a aria-label="34"></a>        <span class="op">}</span></span>
+<span id="cb27-35"><a aria-label="35"></a>    <span class="op">}</span></span>
+<span id="cb27-36"><a aria-label="36"></a>    <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> lette <span class="op">&lt;&lt;</span> <span class="st">" righe lette su "</span> <span class="op">&lt;&lt;</span> righe<span class="op">.</span>size<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
+<span id="cb27-37"><a aria-label="37"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb27-38"><a aria-label="38"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Il <code>try</code> sta dentro il <code>for</code>: un’eccezione lanciata alla riga 29 fa saltare le righe 30–31, e il ciclo passa all’elemento seguente. L’eccezione si chiama <code>err</code> perché <code>e</code> è già l’etichetta.</p>
 </section>
