@@ -881,6 +881,12 @@ Cristiano De Michele
   leggi_etichetta ovvero numero"): il file da completare su due slide, la funzione (righe 1-16, con "numero e' il suo
   numero nel file, e serve solo nei messaggi" e "se l'etichetta" al posto di "se il numero") e "Etichetta: il main da
   completare" (righe 17-32, con le righe 2-6 del CSV e il ciclo descritto passo per passo, a parole). 31 slide.
+  "Provate: i catch e i tipi lanciati", prova 3 (Cristiano: "anche std::exception puo' ricevere una stringa come
+  argomento?", "se non dobbiamo aggiungere slide si"): std::exception("caso 1") alla riga 5 di classe_base.cpp non
+  compila (g++: no matching function for call to 'std::exception::exception(const char [7])'; MSVC lo accetta come
+  estensione); std::exception() ha what() "std::exception" con libstdc++ e libc++.
+  Per farla entrare: risposte delle prove 1 e 2 accorciate, prova 3 con "No, no matching function for call:
+  std::exception non riceve un messaggio, le derivate si'".
 -->
 <ul>
 <li><strong>Ripasso</strong>: <code>throw</code>, <code>try</code> e <code>catch</code> dalla Lezione 10</li>
@@ -1347,9 +1353,11 @@ exception: caso 3</code></pre>
 <h2>Provate: i <code>catch</code> e i tipi lanciati</h2>
 <ol type="1">
 <li>In <code>classe_base.cpp</code> scambiate i due <code>catch</code> (righe 13–16), con <code>std::exception</code> per primo. Cosa succede?<br>
-<span class="fragment">g++ avverte: <em><code>warning: exception of type 'std::invalid_argument' will be caught by earlier handler [-Wexceptions]</code></em>. Il programma stampa <code>exception: caso 1</code>, <code>exception: caso 2</code> e <code>exception: caso 3</code>: il primo <code>catch</code> accetta tutte e tre le eccezioni, e il secondo non viene mai eseguito. Per questo prima le classi derivate, poi la base.</span></li>
-<li>Rimettete i <code>catch</code> in ordine. Aggiungete a <code>prova</code> la riga <code>if (caso == 4) throw 42;</code> e fate arrivare il ciclo a 4. Cosa succede?<br>
-<span class="fragment">Le tre righe di prima, poi <em><code>terminate called after throwing an instance of 'int'</code></em>: nessuno dei due <code>catch</code> riceve un <code>int</code>.</span></li>
+<span class="fragment">g++ avverte: <em><code>exception of type 'std::invalid_argument' will be caught by earlier handler</code></em>: il primo <code>catch</code> accetta tutte e tre le eccezioni. Quindi prima le derivate, poi la base.</span></li>
+<li>Rimettete i <code>catch</code> in ordine, aggiungete a <code>prova</code> la riga <code>if (caso == 4) throw 42;</code> e portate il ciclo a 4. Cosa succede?<br>
+<span class="fragment">Dopo le tre righe, <em><code>terminate called after throwing an instance of 'int'</code></em>: nessun <code>catch</code> riceve un <code>int</code>.</span></li>
+<li>Alla riga 5 scrivete <code>std::exception</code> al posto di <code>std::invalid_argument</code>. Compila?<br>
+<span class="fragment">No, <em><code>no matching function for call</code></em>: <code>std::exception</code> non riceve un messaggio, le derivate sì.</span></li>
 </ol>
 </section>
 <section id="uneccezione-più-chiara" class="slide level2 smaller">
