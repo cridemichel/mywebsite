@@ -867,6 +867,15 @@ Cristiano De Michele
   catch da scrivere al posto della riga 15; tolta la prova senza catch (Cristiano: "gli studenti hanno gia' visto che
   un'eccezione non gestita termina il programma"), e in "Lo stack e lo srotolamento" il rimando a lei; risposte delle
   prove 1 e 2 accorciate. 30 slide.
+  "La classe base std::exception" (Cristiano: "se uso catch (const std::exception& e) catturo qualsiasi eccezione",
+  poi "ok certo"): nel secondo punto il rimando a "Si puo' lanciare qualunque tipo" per i tipi non derivati; il terzo
+  accorciato ("per l'std::out_of_range del ripasso, 'indice non valido'").
+  "Un'eccezione piu' chiara" (Cristiano: "Errore: riga 2 ... ma non e' riga 2"): il messaggio dice
+  "riga 2 del file: non convertibile 'sette'" (la riga del file da cui viene il testo, come nel CSV di MNIST, non del sorgente).
+  "Approfondimento: quanto costa" (Cristiano: la frase introduttiva "appesa"): "Per saperlo, chiamiamo milioni di
+  volte una funzione che restituisce x + 1, in tre versioni".
+  Regola pratica: "non per cio' che capita a ogni passo di un ciclo, come la fine dei dati da leggere" al posto di "non
+  per il percorso normale di un ciclo" (Cristiano: cosa vuol dire?).
 -->
 <ul>
 <li><strong>Ripasso</strong>: <code>throw</code>, <code>try</code> e <code>catch</code> dalla Lezione 10</li>
@@ -1273,8 +1282,8 @@ ricevuto: errore nel livello 2</code></pre>
 └── std::bad_alloc              new non trova la memoria (Lezione 08)</code></pre>
 <ul>
 <li><code>std::bad_alloc</code> è dichiarata in <code>&lt;new&gt;</code>, le altre in <code>&lt;stdexcept&gt;</code>.</li>
-<li><code>catch (const std::exception&amp; e)</code> riceve un’eccezione di qualunque classe derivata: un <code>std::out_of_range</code> è anche un <code>std::exception</code>, come un <code>DenseLayer</code> è anche un <code>Layer</code> (upcasting, Lezione 15).</li>
-<li><code>what()</code> è un metodo <code>virtual</code> di <code>std::exception</code> (Lezione 12), quindi <code>e.what()</code> chiama il <code>what()</code> della classe dell’eccezione lanciata: per lo <code>std::out_of_range("indice non valido")</code> del ripasso restituisce <code>"indice non valido"</code>.</li>
+<li><code>catch (const std::exception&amp; e)</code> riceve un’eccezione di qualunque classe derivata: un <code>std::out_of_range</code> è anche un <code>std::exception</code>, come un <code>DenseLayer</code> è anche un <code>Layer</code> (upcasting, Lezione 15). Restano fuori i tipi non derivati (slide «Si può lanciare qualunque tipo»).</li>
+<li><code>what()</code> è un metodo <code>virtual</code> di <code>std::exception</code> (Lezione 12), quindi <code>e.what()</code> chiama il <code>what()</code> della classe dell’eccezione lanciata: per l’<code>std::out_of_range</code> del ripasso, <code>"indice non valido"</code>.</li>
 </ul>
 </section>
 <section id="un-catch-per-la-classe-base" class="slide level2 smaller">
@@ -1355,7 +1364,7 @@ exception: caso 3</code></pre>
 <span id="cb24-7"><a aria-label="7"></a>        <span class="cf">return</span> <span class="bu">std::</span>stoi<span class="op">(</span>testo<span class="op">);</span></span>
 <span id="cb24-8"><a aria-label="8"></a>    <span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span><span class="at">const</span> <span class="bu">std::</span>exception<span class="op">&amp;)</span> <span class="op">{</span>   <span class="co">// senza nome: non si usa</span></span>
 <span id="cb24-9"><a aria-label="9"></a>        <span class="cf">throw</span> <span class="bu">std::</span>runtime_error<span class="op">(</span><span class="st">"riga "</span> <span class="op">+</span> <span class="bu">std::</span>to_string<span class="op">(</span>riga<span class="op">)</span></span>
-<span id="cb24-10"><a aria-label="10"></a>            <span class="op">+</span> <span class="st">": impossibile convertire '"</span> <span class="op">+</span> testo <span class="op">+</span> <span class="st">"'"</span><span class="op">);</span></span>
+<span id="cb24-10"><a aria-label="10"></a>            <span class="op">+</span> <span class="st">" del file: non convertibile '"</span> <span class="op">+</span> testo <span class="op">+</span> <span class="st">"'"</span><span class="op">);</span></span>
 <span id="cb24-11"><a aria-label="11"></a>    <span class="op">}</span></span>
 <span id="cb24-12"><a aria-label="12"></a><span class="op">}</span></span>
 <span id="cb24-13"><a aria-label="13"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
@@ -1369,7 +1378,7 @@ exception: caso 3</code></pre>
 <span id="cb24-21"><a aria-label="21"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <pre><code>784
-Errore: riga 2: impossibile convertire 'sette'</code></pre>
+Errore: riga 2 del file: non convertibile 'sette'</code></pre>
 </div><div class="column" style="width:32%;">
 <ul>
 <li>Riga 7: per <code>"sette"</code> <code>std::stoi</code> lancia un <code>std::invalid_argument</code> con il messaggio <code>stoi</code>, che non dice quale riga è sbagliata.</li>
@@ -1379,7 +1388,7 @@ Errore: riga 2: impossibile convertire 'sette'</code></pre>
 </section>
 <section id="approfondimento-quanto-costa" class="slide level2 smaller">
 <h2>Approfondimento: quanto costa</h2>
-<p>Un <code>try</code> nel ciclo di addestramento lo rallenta? Una funzione che controlla il suo argomento e restituisce <code>x + 1</code>, chiamata milioni di volte (<code>g++ -O2</code>, su un PC):</p>
+<p>Un <code>try</code> nel ciclo di addestramento lo rallenta? Per saperlo, chiamiamo milioni di volte una funzione che restituisce <code>x + 1</code>, in tre versioni (<code>g++ -O2</code>, su un PC):</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 65%">
@@ -1407,7 +1416,7 @@ Errore: riga 2: impossibile convertire 'sette'</code></pre>
 </tbody>
 </table>
 <p>I 1200 ns sono del <code>throw</code>: crea l’oggetto, cerca il <code>catch</code> e srotola lo stack. Un <code>try</code> da solo non costa quasi niente.</p>
-<p><strong>Regola pratica.</strong> Le eccezioni servono per gli errori, che sono rari (un file che manca, un ingresso con le dimensioni sbagliate), non per il percorso normale di un ciclo. Il <code>forward</code> di <code>DenseLayer</code> controlla le dimensioni con un <code>if</code>, e lancia solo se sono sbagliate.</p>
+<p><strong>Regola pratica.</strong> Le eccezioni servono per gli errori, che sono rari (un file che manca, un ingresso con le dimensioni sbagliate), non per ciò che capita a ogni passo di un ciclo, come la fine dei dati da leggere. Il <code>forward</code> di <code>DenseLayer</code> controlla le dimensioni con un <code>if</code>, e lancia solo se sono sbagliate.</p>
 </section>
 <section id="esercizio-letichetta-di-una-riga" class="slide level2 smaller">
 <h2>Esercizio: l’etichetta di una riga</h2>
