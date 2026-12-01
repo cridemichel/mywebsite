@@ -876,6 +876,11 @@ Cristiano De Michele
   volte una funzione che restituisce x + 1, in tre versioni".
   Regola pratica: "non per cio' che capita a ogni passo di un ciclo, come la fine dei dati da leggere" al posto di "non
   per il percorso normale di un ciclo" (Cristiano: cosa vuol dire?).
+  Intestazione della tabella "tempo medio" al posto di "tempo per chiamata" (Cristiano: cosa si intende?).
+  Esercizio (Cristiano: piu' indicazioni nei commenti del ciclo for; "non ho capito cosa sia il secondo argomento di
+  leggi_etichetta ovvero numero"): il file da completare su due slide, la funzione (righe 1-16, con "numero e' il suo
+  numero nel file, e serve solo nei messaggi" e "se l'etichetta" al posto di "se il numero") e "Etichetta: il main da
+  completare" (righe 17-32, con le righe 2-6 del CSV e il ciclo descritto passo per passo, a parole). 31 slide.
 -->
 <ul>
 <li><strong>Ripasso</strong>: <code>throw</code>, <code>try</code> e <code>catch</code> dalla Lezione 10</li>
@@ -1397,7 +1402,7 @@ Errore: riga 2 del file: non convertibile 'sette'</code></pre>
 <thead>
 <tr class="header">
 <th style="text-align: left;">la funzione, a ogni chiamata</th>
-<th style="text-align: right;">tempo per chiamata</th>
+<th style="text-align: right;">tempo medio</th>
 </tr>
 </thead>
 <tbody>
@@ -1441,24 +1446,39 @@ Errore: riga 2 del file: non convertibile 'sette'</code></pre>
 <span id="cb27-5"><a aria-label="5"></a><span class="pp">#include </span><span class="im">&lt;vector&gt;</span></span>
 <span id="cb27-6"><a aria-label="6"></a></span>
 <span id="cb27-7"><a aria-label="7"></a><span class="co">// da completare: l'etichetta di una riga del CSV di MNIST, cioe' il primo campo.</span></span>
-<span id="cb27-8"><a aria-label="8"></a><span class="co">// - estraete il primo campo con std::getline e la virgola come separatore (Lezione 11);</span></span>
-<span id="cb27-9"><a aria-label="9"></a><span class="co">// - convertitelo con std::stoi; se std::stoi lancia un'eccezione, qualunque sia,</span></span>
-<span id="cb27-10"><a aria-label="10"></a><span class="co">//   lanciate un std::runtime_error "riga N: etichetta non numerica 'campo'";</span></span>
-<span id="cb27-11"><a aria-label="11"></a><span class="co">// - se il numero non e' fra 0 e 9, lanciate un std::runtime_error</span></span>
-<span id="cb27-12"><a aria-label="12"></a><span class="co">//   "riga N: etichetta fuori da 0-9: campo" (N e' numero, campo il testo letto)</span></span>
-<span id="cb27-13"><a aria-label="13"></a><span class="dt">int</span> leggi_etichetta<span class="op">(</span><span class="at">const</span> <span class="bu">std::</span>string<span class="op">&amp;</span> riga<span class="op">,</span> <span class="dt">int</span> numero<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb27-14"><a aria-label="14"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb27-15"><a aria-label="15"></a><span class="op">}</span></span>
-<span id="cb27-16"><a aria-label="16"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb27-17"><a aria-label="17"></a>    <span class="bu">std::</span>vector<span class="op">&lt;</span><span class="bu">std::</span>string<span class="op">&gt;</span> righe <span class="op">=</span> <span class="op">{</span><span class="st">"7,0,0,128"</span><span class="op">,</span> <span class="st">"2,0,255,0"</span><span class="op">,</span> <span class="st">"x,0,0,0"</span><span class="op">,</span> <span class="st">"12,0,0,0"</span><span class="op">,</span> <span class="st">"1,0,64,0"</span><span class="op">};</span></span>
-<span id="cb27-18"><a aria-label="18"></a>    <span class="dt">int</span> lette <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb27-19"><a aria-label="19"></a>    <span class="cf">for</span> <span class="op">(</span><span class="bu">std::</span>size_t i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> righe<span class="op">.</span>size<span class="op">();</span> i<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb27-20"><a aria-label="20"></a>        <span class="co">// da completare: in un try chiamate leggi_etichetta(righe[i], i + 2), stampate</span></span>
-<span id="cb27-21"><a aria-label="21"></a>        <span class="co">// "riga N: etichetta E" e aumentate lette; nel catch stampate "saltata: " e il messaggio</span></span>
-<span id="cb27-22"><a aria-label="22"></a>    <span class="op">}</span></span>
-<span id="cb27-23"><a aria-label="23"></a>    <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> lette <span class="op">&lt;&lt;</span> <span class="st">" righe lette su "</span> <span class="op">&lt;&lt;</span> righe<span class="op">.</span>size<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
-<span id="cb27-24"><a aria-label="24"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb27-25"><a aria-label="25"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb27-8"><a aria-label="8"></a><span class="co">// riga e' il testo della riga; numero e' il suo numero nel file, e serve solo nei messaggi.</span></span>
+<span id="cb27-9"><a aria-label="9"></a><span class="co">// - estraete il primo campo con std::getline e la virgola come separatore (Lezione 11);</span></span>
+<span id="cb27-10"><a aria-label="10"></a><span class="co">// - convertitelo con std::stoi; se std::stoi lancia un'eccezione, qualunque sia,</span></span>
+<span id="cb27-11"><a aria-label="11"></a><span class="co">//   lanciate un std::runtime_error "riga N: etichetta non numerica 'campo'";</span></span>
+<span id="cb27-12"><a aria-label="12"></a><span class="co">// - se l'etichetta non e' fra 0 e 9, lanciate un std::runtime_error</span></span>
+<span id="cb27-13"><a aria-label="13"></a><span class="co">//   "riga N: etichetta fuori da 0-9: campo" (N e' numero, campo il testo letto)</span></span>
+<span id="cb27-14"><a aria-label="14"></a><span class="dt">int</span> leggi_etichetta<span class="op">(</span><span class="at">const</span> <span class="bu">std::</span>string<span class="op">&amp;</span> riga<span class="op">,</span> <span class="dt">int</span> numero<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb27-15"><a aria-label="15"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb27-16"><a aria-label="16"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="etichetta-il-main-da-completare" class="slide level2 smaller">
+<h2>Etichetta: il <code>main</code> da completare</h2>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>esercizio_etichetta.cpp</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28" data-filename="esercizio_etichetta.cpp" data-startfrom="17"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp" style="counter-reset: source-line 16;"><span id="cb28-17"><a aria-label="17"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb28-18"><a aria-label="18"></a>    <span class="co">// le righe 2-6 di un piccolo CSV: la riga 1, l'intestazione, non c'e'</span></span>
+<span id="cb28-19"><a aria-label="19"></a>    <span class="bu">std::</span>vector<span class="op">&lt;</span><span class="bu">std::</span>string<span class="op">&gt;</span> righe <span class="op">=</span> <span class="op">{</span><span class="st">"7,0,0,128"</span><span class="op">,</span> <span class="st">"2,0,255,0"</span><span class="op">,</span> <span class="st">"x,0,0,0"</span><span class="op">,</span> <span class="st">"12,0,0,0"</span><span class="op">,</span> <span class="st">"1,0,64,0"</span><span class="op">};</span></span>
+<span id="cb28-20"><a aria-label="20"></a>    <span class="dt">int</span> lette <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb28-21"><a aria-label="21"></a>    <span class="cf">for</span> <span class="op">(</span><span class="bu">std::</span>size_t i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> righe<span class="op">.</span>size<span class="op">();</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb28-22"><a aria-label="22"></a>        <span class="co">// da completare, per ogni riga:</span></span>
+<span id="cb28-23"><a aria-label="23"></a>        <span class="co">// - in un try chiamate leggi_etichetta con righe[i] e il numero della riga nel file,</span></span>
+<span id="cb28-24"><a aria-label="24"></a>        <span class="co">//   che e' i + 2 (righe[0] e' la riga 2);</span></span>
+<span id="cb28-25"><a aria-label="25"></a>        <span class="co">// - se non lancia, stampate "riga N: etichetta E", con N il numero della riga ed E</span></span>
+<span id="cb28-26"><a aria-label="26"></a>        <span class="co">//   l'etichetta restituita, e aumentate lette di 1;</span></span>
+<span id="cb28-27"><a aria-label="27"></a>        <span class="co">// - in un catch che riceve uno std::runtime_error stampate "saltata: " seguito dal</span></span>
+<span id="cb28-28"><a aria-label="28"></a>        <span class="co">//   suo messaggio, che restituisce what().</span></span>
+<span id="cb28-29"><a aria-label="29"></a>    <span class="op">}</span></span>
+<span id="cb28-30"><a aria-label="30"></a>    <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> lette <span class="op">&lt;&lt;</span> <span class="st">" righe lette su "</span> <span class="op">&lt;&lt;</span> righe<span class="op">.</span>size<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
+<span id="cb28-31"><a aria-label="31"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb28-32"><a aria-label="32"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Compila così com’è e stampa <code>0 righe lette su 5</code>.</p>
 </section>
@@ -1470,29 +1490,29 @@ Errore: riga 2 del file: non convertibile 'sette'</code></pre>
 <div class="code-with-filename-file">
 <pre><strong>esercizio_etichetta.cpp</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28" data-filename="esercizio_etichetta.cpp"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb28-1"><a aria-label="1"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
-<span id="cb28-2"><a aria-label="2"></a><span class="pp">#include </span><span class="im">&lt;sstream&gt;</span></span>
-<span id="cb28-3"><a aria-label="3"></a><span class="pp">#include </span><span class="im">&lt;stdexcept&gt;</span></span>
-<span id="cb28-4"><a aria-label="4"></a><span class="pp">#include </span><span class="im">&lt;string&gt;</span></span>
-<span id="cb28-5"><a aria-label="5"></a><span class="pp">#include </span><span class="im">&lt;vector&gt;</span></span>
-<span id="cb28-6"><a aria-label="6"></a></span>
-<span id="cb28-7"><a aria-label="7"></a><span class="dt">int</span> leggi_etichetta<span class="op">(</span><span class="at">const</span> <span class="bu">std::</span>string<span class="op">&amp;</span> riga<span class="op">,</span> <span class="dt">int</span> numero<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb28-8"><a aria-label="8"></a>    <span class="bu">std::</span>stringstream ss<span class="op">(</span>riga<span class="op">);</span></span>
-<span id="cb28-9"><a aria-label="9"></a>    <span class="bu">std::</span>string campo<span class="op">;</span></span>
-<span id="cb28-10"><a aria-label="10"></a>    <span class="bu">std::</span>getline<span class="op">(</span>ss<span class="op">,</span> campo<span class="op">,</span> <span class="ch">','</span><span class="op">);</span></span>
-<span id="cb28-11"><a aria-label="11"></a>    <span class="dt">int</span> etichetta <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb28-12"><a aria-label="12"></a>    <span class="cf">try</span> <span class="op">{</span></span>
-<span id="cb28-13"><a aria-label="13"></a>        etichetta <span class="op">=</span> <span class="bu">std::</span>stoi<span class="op">(</span>campo<span class="op">);</span></span>
-<span id="cb28-14"><a aria-label="14"></a>    <span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span><span class="at">const</span> <span class="bu">std::</span>exception<span class="op">&amp;)</span> <span class="op">{</span></span>
-<span id="cb28-15"><a aria-label="15"></a>        <span class="cf">throw</span> <span class="bu">std::</span>runtime_error<span class="op">(</span><span class="st">"riga "</span> <span class="op">+</span> <span class="bu">std::</span>to_string<span class="op">(</span>numero<span class="op">)</span></span>
-<span id="cb28-16"><a aria-label="16"></a>            <span class="op">+</span> <span class="st">": etichetta non numerica '"</span> <span class="op">+</span> campo <span class="op">+</span> <span class="st">"'"</span><span class="op">);</span></span>
-<span id="cb28-17"><a aria-label="17"></a>    <span class="op">}</span></span>
-<span id="cb28-18"><a aria-label="18"></a>    <span class="cf">if</span> <span class="op">(</span>etichetta <span class="op">&lt;</span> <span class="dv">0</span> <span class="op">||</span> etichetta <span class="op">&gt;</span> <span class="dv">9</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb28-19"><a aria-label="19"></a>        <span class="cf">throw</span> <span class="bu">std::</span>runtime_error<span class="op">(</span><span class="st">"riga "</span> <span class="op">+</span> <span class="bu">std::</span>to_string<span class="op">(</span>numero<span class="op">)</span></span>
-<span id="cb28-20"><a aria-label="20"></a>            <span class="op">+</span> <span class="st">": etichetta fuori da 0-9: "</span> <span class="op">+</span> campo<span class="op">);</span></span>
-<span id="cb28-21"><a aria-label="21"></a>    <span class="op">}</span></span>
-<span id="cb28-22"><a aria-label="22"></a>    <span class="cf">return</span> etichetta<span class="op">;</span></span>
-<span id="cb28-23"><a aria-label="23"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29" data-filename="esercizio_etichetta.cpp"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb29-1"><a aria-label="1"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
+<span id="cb29-2"><a aria-label="2"></a><span class="pp">#include </span><span class="im">&lt;sstream&gt;</span></span>
+<span id="cb29-3"><a aria-label="3"></a><span class="pp">#include </span><span class="im">&lt;stdexcept&gt;</span></span>
+<span id="cb29-4"><a aria-label="4"></a><span class="pp">#include </span><span class="im">&lt;string&gt;</span></span>
+<span id="cb29-5"><a aria-label="5"></a><span class="pp">#include </span><span class="im">&lt;vector&gt;</span></span>
+<span id="cb29-6"><a aria-label="6"></a></span>
+<span id="cb29-7"><a aria-label="7"></a><span class="dt">int</span> leggi_etichetta<span class="op">(</span><span class="at">const</span> <span class="bu">std::</span>string<span class="op">&amp;</span> riga<span class="op">,</span> <span class="dt">int</span> numero<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb29-8"><a aria-label="8"></a>    <span class="bu">std::</span>stringstream ss<span class="op">(</span>riga<span class="op">);</span></span>
+<span id="cb29-9"><a aria-label="9"></a>    <span class="bu">std::</span>string campo<span class="op">;</span></span>
+<span id="cb29-10"><a aria-label="10"></a>    <span class="bu">std::</span>getline<span class="op">(</span>ss<span class="op">,</span> campo<span class="op">,</span> <span class="ch">','</span><span class="op">);</span></span>
+<span id="cb29-11"><a aria-label="11"></a>    <span class="dt">int</span> etichetta <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb29-12"><a aria-label="12"></a>    <span class="cf">try</span> <span class="op">{</span></span>
+<span id="cb29-13"><a aria-label="13"></a>        etichetta <span class="op">=</span> <span class="bu">std::</span>stoi<span class="op">(</span>campo<span class="op">);</span></span>
+<span id="cb29-14"><a aria-label="14"></a>    <span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span><span class="at">const</span> <span class="bu">std::</span>exception<span class="op">&amp;)</span> <span class="op">{</span></span>
+<span id="cb29-15"><a aria-label="15"></a>        <span class="cf">throw</span> <span class="bu">std::</span>runtime_error<span class="op">(</span><span class="st">"riga "</span> <span class="op">+</span> <span class="bu">std::</span>to_string<span class="op">(</span>numero<span class="op">)</span></span>
+<span id="cb29-16"><a aria-label="16"></a>            <span class="op">+</span> <span class="st">": etichetta non numerica '"</span> <span class="op">+</span> campo <span class="op">+</span> <span class="st">"'"</span><span class="op">);</span></span>
+<span id="cb29-17"><a aria-label="17"></a>    <span class="op">}</span></span>
+<span id="cb29-18"><a aria-label="18"></a>    <span class="cf">if</span> <span class="op">(</span>etichetta <span class="op">&lt;</span> <span class="dv">0</span> <span class="op">||</span> etichetta <span class="op">&gt;</span> <span class="dv">9</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb29-19"><a aria-label="19"></a>        <span class="cf">throw</span> <span class="bu">std::</span>runtime_error<span class="op">(</span><span class="st">"riga "</span> <span class="op">+</span> <span class="bu">std::</span>to_string<span class="op">(</span>numero<span class="op">)</span></span>
+<span id="cb29-20"><a aria-label="20"></a>            <span class="op">+</span> <span class="st">": etichetta fuori da 0-9: "</span> <span class="op">+</span> campo<span class="op">);</span></span>
+<span id="cb29-21"><a aria-label="21"></a>    <span class="op">}</span></span>
+<span id="cb29-22"><a aria-label="22"></a>    <span class="cf">return</span> etichetta<span class="op">;</span></span>
+<span id="cb29-23"><a aria-label="23"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div><div class="column" style="width:32%;">
 <ul>
@@ -1508,21 +1528,21 @@ Errore: riga 2 del file: non convertibile 'sette'</code></pre>
 <div class="code-with-filename-file">
 <pre><strong>esercizio_etichetta.cpp</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29" data-filename="esercizio_etichetta.cpp" data-startfrom="24"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp" style="counter-reset: source-line 23;"><span id="cb29-24"><a aria-label="24"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb29-25"><a aria-label="25"></a>    <span class="bu">std::</span>vector<span class="op">&lt;</span><span class="bu">std::</span>string<span class="op">&gt;</span> righe <span class="op">=</span> <span class="op">{</span><span class="st">"7,0,0,128"</span><span class="op">,</span> <span class="st">"2,0,255,0"</span><span class="op">,</span> <span class="st">"x,0,0,0"</span><span class="op">,</span> <span class="st">"12,0,0,0"</span><span class="op">,</span> <span class="st">"1,0,64,0"</span><span class="op">};</span></span>
-<span id="cb29-26"><a aria-label="26"></a>    <span class="dt">int</span> lette <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb29-27"><a aria-label="27"></a>    <span class="cf">for</span> <span class="op">(</span><span class="bu">std::</span>size_t i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> righe<span class="op">.</span>size<span class="op">();</span> i<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb29-28"><a aria-label="28"></a>        <span class="cf">try</span> <span class="op">{</span></span>
-<span id="cb29-29"><a aria-label="29"></a>            <span class="dt">int</span> e <span class="op">=</span> leggi_etichetta<span class="op">(</span>righe<span class="op">[</span>i<span class="op">],</span> i <span class="op">+</span> <span class="dv">2</span><span class="op">);</span></span>
-<span id="cb29-30"><a aria-label="30"></a>            <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"riga "</span> <span class="op">&lt;&lt;</span> i <span class="op">+</span> <span class="dv">2</span> <span class="op">&lt;&lt;</span> <span class="st">": etichetta "</span> <span class="op">&lt;&lt;</span> e <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
-<span id="cb29-31"><a aria-label="31"></a>            lette<span class="op">++;</span></span>
-<span id="cb29-32"><a aria-label="32"></a>        <span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span><span class="at">const</span> <span class="bu">std::</span>runtime_error<span class="op">&amp;</span> err<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb29-33"><a aria-label="33"></a>            <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"saltata: "</span> <span class="op">&lt;&lt;</span> err<span class="op">.</span>what<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
-<span id="cb29-34"><a aria-label="34"></a>        <span class="op">}</span></span>
-<span id="cb29-35"><a aria-label="35"></a>    <span class="op">}</span></span>
-<span id="cb29-36"><a aria-label="36"></a>    <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> lette <span class="op">&lt;&lt;</span> <span class="st">" righe lette su "</span> <span class="op">&lt;&lt;</span> righe<span class="op">.</span>size<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
-<span id="cb29-37"><a aria-label="37"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb29-38"><a aria-label="38"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30" data-filename="esercizio_etichetta.cpp" data-startfrom="24"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp" style="counter-reset: source-line 23;"><span id="cb30-24"><a aria-label="24"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb30-25"><a aria-label="25"></a>    <span class="bu">std::</span>vector<span class="op">&lt;</span><span class="bu">std::</span>string<span class="op">&gt;</span> righe <span class="op">=</span> <span class="op">{</span><span class="st">"7,0,0,128"</span><span class="op">,</span> <span class="st">"2,0,255,0"</span><span class="op">,</span> <span class="st">"x,0,0,0"</span><span class="op">,</span> <span class="st">"12,0,0,0"</span><span class="op">,</span> <span class="st">"1,0,64,0"</span><span class="op">};</span></span>
+<span id="cb30-26"><a aria-label="26"></a>    <span class="dt">int</span> lette <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb30-27"><a aria-label="27"></a>    <span class="cf">for</span> <span class="op">(</span><span class="bu">std::</span>size_t i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> righe<span class="op">.</span>size<span class="op">();</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb30-28"><a aria-label="28"></a>        <span class="cf">try</span> <span class="op">{</span></span>
+<span id="cb30-29"><a aria-label="29"></a>            <span class="dt">int</span> e <span class="op">=</span> leggi_etichetta<span class="op">(</span>righe<span class="op">[</span>i<span class="op">],</span> i <span class="op">+</span> <span class="dv">2</span><span class="op">);</span></span>
+<span id="cb30-30"><a aria-label="30"></a>            <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"riga "</span> <span class="op">&lt;&lt;</span> i <span class="op">+</span> <span class="dv">2</span> <span class="op">&lt;&lt;</span> <span class="st">": etichetta "</span> <span class="op">&lt;&lt;</span> e <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
+<span id="cb30-31"><a aria-label="31"></a>            lette<span class="op">++;</span></span>
+<span id="cb30-32"><a aria-label="32"></a>        <span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span><span class="at">const</span> <span class="bu">std::</span>runtime_error<span class="op">&amp;</span> err<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb30-33"><a aria-label="33"></a>            <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"saltata: "</span> <span class="op">&lt;&lt;</span> err<span class="op">.</span>what<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
+<span id="cb30-34"><a aria-label="34"></a>        <span class="op">}</span></span>
+<span id="cb30-35"><a aria-label="35"></a>    <span class="op">}</span></span>
+<span id="cb30-36"><a aria-label="36"></a>    <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> lette <span class="op">&lt;&lt;</span> <span class="st">" righe lette su "</span> <span class="op">&lt;&lt;</span> righe<span class="op">.</span>size<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
+<span id="cb30-37"><a aria-label="37"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb30-38"><a aria-label="38"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Il <code>try</code> sta dentro il <code>for</code>: un’eccezione lanciata alla riga 29 fa saltare le righe 30–31, e il ciclo passa all’elemento seguente. L’eccezione si chiama <code>err</code> perché <code>e</code> è già l’etichetta.</p>
 </section>
