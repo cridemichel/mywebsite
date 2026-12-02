@@ -849,7 +849,7 @@ Cristiano De Michele
 <span id="cb2-5"><a aria-label="5"></a><span class="kw">add_executable</span>(<span class="bn">esercizio_metodi</span> esercizio_metodi.cpp Vettore2D.cpp)        <span class="co"># approfondimento</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Poi, dalla cartella <code>LEZIONE_20</code>, compilate ed eseguite solo l’esempio che vi serve:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a aria-label="1"></a><span class="fu">cmake</span> <span class="at">-B</span> build <span class="kw">&amp;&amp;</span> <span class="fu">cmake</span> <span class="at">--build</span> build <span class="at">--target</span> conta <span class="kw">&amp;&amp;</span> <span class="ex">./build/conta</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>esercizio_metodi</code> usa anche i file della Lezione 12: lo vedremo al suo esercizio. I messaggi citati sono quelli di g++ su Linux; con clang (macOS) il testo cambia, il significato no.</p>
+<p><code>esercizio_metodi</code>, nell’approfondimento, usa anche i file <code>Vettore2D</code> e <code>Funzione2D</code> della Lezione 12.</p>
 </section>
 <section id="ripasso-le-eccezioni-della-lezione-19" class="slide level2 smaller">
 <h2>Ripasso: le eccezioni della Lezione 19</h2>
@@ -957,7 +957,7 @@ Cristiano De Michele
 </section>
 <section id="il-momentum-nelladdestramento" class="slide level2 smaller">
 <h2>Il momentum nell’addestramento</h2>
-<p>Nell’addestramento il tempo non c’è: <span class="math inline">\(\Delta t\)</span> resta solo dentro <span class="math inline">\(\mu\)</span> ed <span class="math inline">\(\eta\)</span>, e un passo è un aggiornamento dei pesi. A ogni epoca, per ogni elemento del dataset:</p>
+<p>Nell’addestramento il tempo non c’è: <span class="math inline">\(\Delta t\)</span> resta solo dentro <span class="math inline">\(\mu\)</span> ed <span class="math inline">\(\eta\)</span>, e un passo è un aggiornamento dei pesi. A ogni <strong>epoca</strong>, un passaggio su tutto il dataset, per ogni elemento:</p>
 <ol type="1">
 <li>la backpropagation calcola il gradiente <span class="math inline">\(\nabla E(\boldsymbol\theta)\)</span> su quell’elemento;</li>
 <li><span class="math inline">\(\mathbf{v} \leftarrow \mu\,\mathbf{v} - \eta\,\nabla E(\boldsymbol\theta)\)</span>;</li>
@@ -1736,17 +1736,17 @@ Rosenbrock, gradiente coniugato: 67 passi</code></pre>
 </section>
 <section id="perché-le-reti-usano-il-momentum" class="slide level2 smaller">
 <h2>Perché le reti usano il momentum</h2>
-<p>Il numero di passi non è tutto: sulla funzione di Rosenbrock la ricerca di <span class="math inline">\(\lambda\)</span> costa circa 60 chiamate a <code>gradiente</code> per passo. In tutto, compresa la chiamata del criterio d’arresto, il gradiente coniugato ne fa circa 4 000, il momentum 6 000, il passo fisso 64 000, il passo ottimale quasi un milione.</p>
+<p>Il numero di passi non è tutto: su Rosenbrock la ricerca di <span class="math inline">\(\lambda\)</span> costa circa 60 chiamate a <code>gradiente</code> per passo. In tutto, con il criterio d’arresto, il gradiente coniugato ne fa circa 4&nbsp;000, il momentum 6&nbsp;000, il passo fisso 64&nbsp;000, il passo ottimale quasi un milione.</p>
 <p>Eppure nelle reti si usano il momentum e Adam, per il costo di <span class="math inline">\(\lambda\)</span>:</p>
 <ul>
-<li>cercare il minimo lungo una direzione richiede molte valutazioni del gradiente della loss <strong>sull’intero dataset</strong>;</li>
-<li>con un solo elemento del dataset, come nel framework, o con un mini-batch, il gradiente è rumoroso, e una ricerca precisa di <span class="math inline">\(\lambda\)</span> non ha più senso.</li>
+<li>cercare il minimo lungo una direzione richiede molte valutazioni del gradiente <strong>sull’intero dataset</strong>;</li>
+<li>con un solo elemento del dataset, come nel framework, o con un mini-batch, la backpropagation dà il gradiente esatto su quegli elementi, ma è una stima rumorosa di quello sull’intero dataset.</li>
 </ul>
-<p>Il momentum e Adam usano solo il gradiente corrente, e la memoria <span class="math inline">\(\mathbf{v}\)</span> ne media il rumore con quello dei passi precedenti. Il gradiente coniugato resta un riferimento quando il gradiente è esatto, per esempio nella minimizzazione dell’energia di un sistema di particelle.</p>
+<p>Il momentum e Adam usano solo il gradiente corrente, e <span class="math inline">\(\mathbf{v}\)</span> ne media il rumore. Il gradiente coniugato resta un riferimento quando si calcola il gradiente della funzione intera, come nella minimizzazione dell’energia di un sistema di particelle.</p>
 </section>
 <section id="con-questa-lezione-finisce-la-teoria" class="slide level2 smaller">
 <h2>Con questa lezione finisce la teoria</h2>
-<p>In venti lezioni: dal C al C++, con le classi, il RAII, l’ereditarietà e il polimorfismo, i template, gli smart pointer, la libreria standard e le eccezioni; e il deep learning, dalla backpropagation (Lezione 03) alle reti convoluzionali e ai transformer.</p>
+<p>In venti lezioni: dal C al C++, con le classi, il RAII, l’ereditarietà e il polimorfismo, i template, gli smart pointer, la libreria standard, le eccezioni e i design pattern; e il deep learning, dalla backpropagation (Lezione 03) alle reti convoluzionali e ai transformer.</p>
 <p>Cosa resta del corso:</p>
 <ul>
 <li><strong>i Laboratori 10–16</strong>, che completano il framework: le strategie dell’addestramento (10), il salvataggio della rete (11), il dataset MNIST (12), la backpropagation (13), l’addestramento con il <code>Trainer</code> (14), gli studi di prestazioni (15), il riconoscimento delle vostre cifre (16);</li>
@@ -1756,11 +1756,12 @@ Rosenbrock, gradiente coniugato: 67 passi</code></pre>
 <section id="per-saperne-di-più" class="slide level2 smaller">
 <h2>Per saperne di più</h2>
 <ul>
-<li>D. P. Kingma, J. Ba, <em>Adam: A Method for Stochastic Optimization</em>, ICLR 2015, <a href="https://arxiv.org/abs/1412.6980">arXiv:1412.6980</a>.</li>
-<li>I. Loshchilov, F. Hutter, <em>Decoupled Weight Decay Regularization</em>, ICLR 2019, <a href="https://arxiv.org/abs/1711.05101">arXiv:1711.05101</a> (AdamW); <em>SGDR: Stochastic Gradient Descent with Warm Restarts</em>, ICLR 2017, <a href="https://arxiv.org/abs/1608.03983">arXiv:1608.03983</a> (cosine annealing).</li>
+<li>B. T. Polyak, <em>Some methods of speeding up the convergence of iteration methods</em>, USSR Comput. Math. Math. Phys. <strong>4</strong>(5), 1–17 (1964): il momentum.</li>
 <li>N. Qian, <em>On the momentum term in gradient descent learning algorithms</em>, Neural Networks <strong>12</strong>, 145–151 (1999): il momentum come moto con attrito.</li>
-<li>E. Gamma, R. Helm, R. Johnson, J. Vlissides, <em>Design Patterns: Elements of Reusable Object-Oriented Software</em>, Addison-Wesley 1994: Strategy, Factory Method, Composite e Singleton.</li>
-<li>L. M. Barone, E. Marinari, G. Organtini, F. Ricci-Tersenghi, <em>Programmazione scientifica</em>, Pearson 2006, par. 18.2.2 (metodo del gradiente, <code>linMin</code>) e 18.2.4 (gradiente coniugato).</li>
+<li>I. Loshchilov, F. Hutter, <em>SGDR: Stochastic Gradient Descent with Warm Restarts</em>, ICLR 2017, <a href="https://arxiv.org/abs/1608.03983">arXiv:1608.03983</a> (cosine annealing); <em>Decoupled Weight Decay Regularization</em>, ICLR 2019, <a href="https://arxiv.org/abs/1711.05101">arXiv:1711.05101</a> (AdamW).</li>
+<li>E. Gamma, R. Helm, R. Johnson, J. Vlissides, <em>Design Patterns</em>, Addison-Wesley 1994: Strategy, Factory Method, Composite e Singleton.</li>
+<li>D. P. Kingma, J. Ba, <em>Adam: A Method for Stochastic Optimization</em>, ICLR 2015, <a href="https://arxiv.org/abs/1412.6980">arXiv:1412.6980</a>.</li>
+<li>L. M. Barone, E. Marinari, G. Organtini, F. Ricci-Tersenghi, <em>Programmazione scientifica</em>, Pearson 2006, par. 18.2.2 (<code>linMin</code>) e 18.2.4 (gradiente coniugato).</li>
 </ul>
 
 
