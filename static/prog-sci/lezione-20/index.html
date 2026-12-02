@@ -788,14 +788,16 @@ Cristiano De Michele
   gradiente su Rosenbrock 64152, 6040, 984049, 4120 (circa 60 per passo per il gradiente coniugato). Il codice di ogni
   blocco sta entro 25 righe e 100 caratteri.
   Riordino dell'1/12 (Cristiano: "anticipiamo solo momentum"): il momentum prima dei pattern, che lo usano come
-  esempio; l'esercizio sui file in fondo alla parte obbligatoria; Adam, scheduler e terza parte in coda, se resta tempo.
+  esempio; l'esercizio sui file in fondo alla parte obbligatoria; Adam, scheduler e metodi del libro in coda, se resta tempo.
+  2/12: la coda e' un approfondimento (slide "Approfondimento: oltre il momentum"); gli scheduler dopo il momentum.
 -->
 <ul>
 <li><strong>Eccezioni, parte 2</strong>: un file che non si apre, e cosa fa il <code>main</code> quando riceve un’eccezione: fermarsi o proseguire</li>
 <li><strong>Il momentum</strong>: la discesa del gradiente come moto con attrito, per i progetti finali</li>
-<li><strong>I design pattern</strong> del framework: Strategy, Factory Method e Composite</li>
+<li><strong>I learning rate scheduler</strong>: cambiare <span class="math inline">\(\eta\)</span> durante l’addestramento</li>
+<li><strong>Tre design pattern</strong> del framework: Strategy, Factory Method e Composite</li>
 <li><strong>Esercizio</strong>: due file da leggere</li>
-<li><strong>Se resta tempo, altrimenti a casa</strong>: Adam e i learning rate scheduler; il minimo di una funzione, terza parte: il passo ottimale e il gradiente coniugato del libro scritti come strategie, con un esercizio</li>
+<li><strong>Approfondimento</strong>: l’ottimizzatore Adam; il minimo di una funzione con i metodi del libro, il passo ottimale e il gradiente coniugato, scritti come strategie, con un esercizio</li>
 <li>Con questa lezione finisce la teoria: cosa resta del corso</li>
 </ul>
 </section>
@@ -844,7 +846,7 @@ Cristiano De Michele
 <span id="cb2-2"><a aria-label="2"></a><span class="kw">add_executable</span>(<span class="bn">strategia</span> strategia.cpp)</span>
 <span id="cb2-3"><a aria-label="3"></a><span class="kw">add_executable</span>(<span class="bn">fabbrica_layer</span> fabbrica_layer.cpp)</span>
 <span id="cb2-4"><a aria-label="4"></a><span class="kw">add_executable</span>(<span class="bn">esercizio_file</span> esercizio_file.cpp)                          <span class="co"># esercizio</span></span>
-<span id="cb2-5"><a aria-label="5"></a><span class="kw">add_executable</span>(<span class="bn">esercizio_metodi</span> esercizio_metodi.cpp Vettore2D.cpp)        <span class="co"># esercizio</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-5"><a aria-label="5"></a><span class="kw">add_executable</span>(<span class="bn">esercizio_metodi</span> esercizio_metodi.cpp Vettore2D.cpp)        <span class="co"># approfondimento</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Poi, dalla cartella <code>LEZIONE_20</code>, compilate ed eseguite solo l’esempio che vi serve:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a aria-label="1"></a><span class="fu">cmake</span> <span class="at">-B</span> build <span class="kw">&amp;&amp;</span> <span class="fu">cmake</span> <span class="at">--build</span> build <span class="at">--target</span> conta <span class="kw">&amp;&amp;</span> <span class="ex">./build/conta</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>esercizio_metodi</code> usa anche i file della Lezione 12: lo vedremo al suo esercizio. I messaggi citati sono quelli di g++ su Linux; con clang (macOS) il testo cambia, il significato no.</p>
@@ -893,7 +895,7 @@ Cristiano De Michele
 </div>
 </div><div class="column" style="width:33%;">
 <ul>
-<li><code>conta_righe</code> apre il file e ne restituisce il numero di righe. Se non riesce ad aprirlo, alla riga 9 lancia un <code>std::runtime_error</code> con il nome del file, come il framework.</li>
+<li><code>conta_righe</code> apre il file e ne restituisce il numero di righe. <code>std::ifstream</code> da solo non lancia eccezioni: alla riga 8 si controlla <code>is_open()</code>, e alla riga 9 si lancia un <code>std::runtime_error</code> con il nome del file, come il framework.</li>
 <li>Righe 19–22: il <code>main</code> stampa il messaggio e restituisce <code>1</code>.</li>
 </ul>
 </div></div>
@@ -903,7 +905,7 @@ Cristiano De Michele
 <ol type="1">
 <li>Senza copiare <code>mnist_test.csv</code> in <code>LEZIONE_20</code>, eseguite <code>conta</code> e subito dopo <code style="white-space: nowrap">echo $?</code>, che stampa il valore restituito dal <code>main</code>. Cosa stampano?<br>
 <span class="fragment"><code>Errore: impossibile aprire mnist_test.csv</code>, poi <code>1</code>.</span></li>
-<li>Copiate <code>mnist_test.csv</code> da <code>LEZIONE_11</code> in <code>LEZIONE_20</code> ed eseguite di nuovo. Cosa stampa?<br>
+<li>Copiate <code>mnist_test.csv</code> in <code>LEZIONE_20</code>, da <code>LEZIONE_11</code> o da <code>mnist_csv.zip</code> (home del corso), ed eseguite di nuovo. Cosa stampa?<br>
 <span class="fragment"><code>mnist_test.csv: 10001 righe</code>: l’intestazione e le 10 000 immagini.</span></li>
 <li>Entrate nella cartella <code>build</code> e lanciate il programma da lì: <code>cd build &amp;&amp; ./conta</code>. Cosa succede?<br>
 <span class="fragment">Di nuovo l’errore. Il nome <code>mnist_test.csv</code> si cerca nella cartella <strong>da cui si lancia</strong> il programma, non in quella del sorgente o dell’eseguibile. Il messaggio del framework lo ricorda: <em>il percorso e’ relativo alla cartella da cui si lancia l’eseguibile</em>. Poi, con <code>cd ..</code>, tornate in <code>LEZIONE_20</code>.</span></li>
@@ -929,32 +931,86 @@ Cristiano De Michele
 <li><code>catch (...)</code> riceve qualunque eccezione, ma senza <code>what()</code>.</li>
 </ul>
 </section>
-<section id="i-limiti-dellsgd-e-il-momentum" class="slide level2 smaller">
-<h2>I limiti dell’SGD e il momentum</h2>
-<p>La discesa del gradiente semplice ha due limiti. In una valle stretta oscilla fra le due pareti invece di scendere lungo il fondo. E dove il gradiente è quasi nullo — un minimo locale o, più spesso in milioni di dimensioni, un punto di sella — rallenta fino quasi a fermarsi.</p>
-<p>Il rimedio viene dalla meccanica. L’<strong>SGD con momentum</strong> tratta il vettore <span class="math inline">\(\boldsymbol\theta\)</span> dei pesi e dei bias come la posizione di una particella di massa <span class="math inline">\(m\)</span>, nel potenziale dato dalla loss <span class="math inline">\(E(\boldsymbol\theta)\)</span>, con attrito viscoso: <span class="math inline">\(m\ddot{\boldsymbol\theta} = -\nabla E - \gamma\dot{\boldsymbol\theta}\)</span>. È la velocità accumulata ad aiutare in entrambi i casi. Nella valle stretta le spinte trasverse, di segno alterno, si compensano, mentre quelle lungo il fondo si sommano; nel tratto piatto la particella prende velocità anche se la forza è debole. L’attrito fissa quanto dura questa memoria e fa fermare la particella sul minimo, invece di lasciarla oscillare per sempre.</p>
+<section id="steepest-descent-e-momentum" class="slide level2 smaller">
+<h2>Steepest descent e momentum</h2>
+<p>Lo <strong>steepest descent</strong> (SD), il passo <span class="math inline">\(-\eta\,\nabla E\)</span>, ha due limiti:</p>
+<ul>
+<li><strong>valle stretta</strong>: oscilla fra le pareti; con <span class="math inline">\(\eta\)</span> più piccolo smette, ma sul fondo va più piano;</li>
+<li><strong>gradiente quasi nullo</strong> (tratto quasi piatto, minimo locale o punto di sella, frequente in milioni di dimensioni): rallenta fino quasi a fermarsi.</li>
+</ul>
+<p>L’<strong>SGD con momentum</strong>, in breve <em>momentum</em>, tratta il vettore <span class="math inline">\(\boldsymbol\theta\)</span> dei pesi e dei bias come una particella di massa <span class="math inline">\(m\)</span> nel potenziale della loss <span class="math inline">\(E(\boldsymbol\theta)\)</span>, con attrito viscoso: <span class="math inline">\(m\ddot{\boldsymbol\theta} = -\nabla E - \gamma\dot{\boldsymbol\theta}\)</span>. La velocità accumulata attenua entrambi i limiti:</p>
+<ul>
+<li><strong>valle stretta</strong>: le spinte trasverse si compensano, quelle sul fondo si sommano;</li>
+<li><strong>gradiente quasi nullo</strong>: dove la forza si annulla, passa oltre per inerzia; dove è debole ma costante, la velocità <span class="math inline">\(\dot{\boldsymbol\theta}\)</span> cresce fino a <span class="math inline">\(-\nabla E/\gamma\)</span>, grande con poco attrito.</li>
+</ul>
 </section>
 <section id="il-momentum-dal-moto-allalgoritmo" class="slide level2 smaller">
 <h2>Il momentum: dal moto all’algoritmo</h2>
-<p>Discretizziamo con Eulero semi-implicito, aggiornando prima la velocità:</p>
-<p><span class="math display">\[ \dot{\boldsymbol\theta} \leftarrow \Big(1 - \frac{\gamma\,\Delta t}{m}\Big)\dot{\boldsymbol\theta} - \frac{\Delta t}{m}\,\nabla E, \qquad \boldsymbol\theta \leftarrow \boldsymbol\theta + \Delta t\,\dot{\boldsymbol\theta} . \]</span></p>
-<p>Moltiplicando la prima per <span class="math inline">\(\Delta t\)</span> e chiamando <span class="math inline">\(\mathbf{v} = \Delta t\,\dot{\boldsymbol\theta}\)</span>:</p>
-<p><span class="math display">\[ \mathbf{v} \leftarrow \mu\,\mathbf{v} - \eta\,\nabla E, \qquad \boldsymbol\theta \leftarrow \boldsymbol\theta + \mathbf{v}, \qquad \mu = 1 - \frac{\gamma\,\Delta t}{m} \in [0, 1), \quad \eta = \frac{\Delta t^2}{m} . \]</span></p>
-<p><span class="math inline">\(\mathbf{v}\)</span>, lo <strong>spostamento per passo</strong>, parte da zero; <span class="math inline">\(1-\mu &gt; 0\)</span> è l’attrito. Svolgendo la ricorsione, <span class="math inline">\(\mathbf{v}_t = -\eta\sum_{k \ge 0} \mu^k\,\nabla E_{t-k}\)</span>: una media dei gradienti passati con pesi che sommano a <span class="math inline">\(1/(1-\mu)\)</span>, la sua memoria in passi (<span class="math inline">\(m/\gamma\)</span> in tempo); con <span class="math inline">\(\mu = 0\)</span> è la discesa semplice.</p>
+<p>Un passo da <span class="math inline">\(t\)</span> a <span class="math inline">\(t + \Delta t\)</span> alle differenze finite: prima la velocità, poi la posizione con la velocità nuova (Eulero semi-implicito):</p>
+<p><span class="math display">\[ \begin{aligned}
+\dot{\boldsymbol\theta}(t+\Delta t) &amp;= \dot{\boldsymbol\theta}(t) - \frac{\Delta t}{m}\Big[\nabla E\big(\boldsymbol\theta(t)\big) + \gamma\,\dot{\boldsymbol\theta}(t)\Big], \\
+\boldsymbol\theta(t+\Delta t) &amp;= \boldsymbol\theta(t) + \Delta t\,\dot{\boldsymbol\theta}(t+\Delta t) .
+\end{aligned} \]</span></p>
+<p>Moltiplicando la prima per <span class="math inline">\(\Delta t\)</span>, con <span class="math inline">\(\mathbf{v} = \Delta t\,\dot{\boldsymbol\theta}\)</span> lo <strong>spostamento per passo</strong> e <span class="math inline">\(n\)</span> al posto di <span class="math inline">\(t = n\,\Delta t\)</span>:</p>
+<p><span class="math display">\[ \mathbf{v}_{n+1} = \mu\,\mathbf{v}_n - \eta\,\nabla E(\boldsymbol\theta_n), \qquad \boldsymbol\theta_{n+1} = \boldsymbol\theta_n + \mathbf{v}_{n+1}, \]</span></p>
+<p>con <span class="math inline">\(\mu = 1 - \gamma\,\Delta t/m\)</span> ed <span class="math inline">\(\eta = \Delta t^2/m\)</span>: è l’<strong>SGD con momentum</strong>, con learning rate <span class="math inline">\(\eta\)</span> e <strong>coefficiente di momentum</strong> <span class="math inline">\(\mu\)</span>.</p>
+</section>
+<section id="il-momentum-nelladdestramento" class="slide level2 smaller">
+<h2>Il momentum nell’addestramento</h2>
+<p>Nell’addestramento il tempo non c’è: <span class="math inline">\(\Delta t\)</span> resta solo dentro <span class="math inline">\(\mu\)</span> ed <span class="math inline">\(\eta\)</span>, e un passo è un aggiornamento dei pesi. A ogni epoca, per ogni elemento del dataset:</p>
+<ol type="1">
+<li>la backpropagation calcola il gradiente <span class="math inline">\(\nabla E(\boldsymbol\theta)\)</span> su quell’elemento;</li>
+<li><span class="math inline">\(\mathbf{v} \leftarrow \mu\,\mathbf{v} - \eta\,\nabla E(\boldsymbol\theta)\)</span>;</li>
+<li><span class="math inline">\(\boldsymbol\theta \leftarrow \boldsymbol\theta + \mathbf{v}\)</span>.</li>
+</ol>
+<p><span class="math inline">\(\mathbf{v}\)</span>, come <span class="math inline">\(\boldsymbol\theta\)</span>, ha <strong>una componente per ogni peso e bias</strong>. Parte da zero e passa da un passo al successivo, anche da un’epoca all’altra: è lo <strong>stato</strong> dell’ottimizzatore, che lo steepest descent non ha.</p>
+</section>
+<section id="il-momentum-la-memoria" class="slide level2 smaller">
+<h2>Il momentum: la memoria</h2>
+<p>Partendo da <span class="math inline">\(\mathbf{v} = 0\)</span> e applicando più volte la regola:</p>
+<p><span class="math display">\[ \mathbf{v}_{n+1} = -\eta\,\big[\nabla E(\boldsymbol\theta_n) + \mu\,\nabla E(\boldsymbol\theta_{n-1}) + \mu^2\,\nabla E(\boldsymbol\theta_{n-2}) + \dots\big] \]</span></p>
+<p>Il gradiente di <span class="math inline">\(k\)</span> passi prima pesa <span class="math inline">\(\mu^k\)</span>:</p>
+<ul>
+<li>Con <span class="math inline">\(\mu &lt; 1\)</span>, cioè con l’attrito, i pesi decrescono: per <span class="math inline">\(\mu\)</span> vicino a 1, <span class="math inline">\(\mu^k = e^{k\ln\mu} \approx e^{-k(1-\mu)}\)</span>, che si riduce di un fattore <span class="math inline">\(e\)</span> in circa <span class="math inline">\(1/(1-\mu)\)</span> passi. È la <strong>memoria</strong> del momentum: circa 10 passi con <span class="math inline">\(\mu = 0{,}9\)</span>.</li>
+<li>Con <span class="math inline">\(\mu = 1\)</span>, senza attrito, i gradienti si accumulano senza fine; con <span class="math inline">\(\mu = 0\)</span> è lo SD.</li>
+<li>Nel framework <span class="math inline">\(\nabla E\)</span> è il gradiente di un solo elemento del dataset (SGD, <em>stochastic gradient descent</em>) e cambia molto da un elemento all’altro: lo spostamento, somma di circa <span class="math inline">\(1/(1-\mu)\)</span> gradienti, cambia meno. Ma il momentum si usa soprattutto per la valle stretta e il tratto piatto.</li>
+</ul>
+</section>
+<section id="il-momentum-in-pratica" class="slide level2 smaller">
+<h2>Il momentum in pratica</h2>
+<p><span class="math inline">\(\eta\)</span> e <span class="math inline">\(\mu\)</span> si scelgono direttamente: massa, attrito e <span class="math inline">\(\Delta t\)</span> servono solo a interpretarli.</p>
+<ul>
+<li><strong>Coefficiente di momentum</strong>: <span class="math inline">\(\mu\)</span> va da <span class="math inline">\(0{,}5\)</span> a <span class="math inline">\(0{,}99\)</span>, e il valore più usato è <span class="math inline">\(0{,}9\)</span>.</li>
+<li><strong>Learning rate efficace</strong>: a gradiente costante la somma dei gradienti passati è una serie geometrica, <span class="math display">\[ \mathbf{v} \to -\eta\,\nabla E\,(1 + \mu + \mu^2 + \dots) = -\frac{\eta}{1-\mu}\,\nabla E , \]</span> cioè il passo dello SD con learning rate <span class="math inline">\(\eta/(1-\mu)\)</span>: dieci volte <span class="math inline">\(\eta\)</span> con <span class="math inline">\(\mu = 0{,}9\)</span>.</li>
+<li><strong>Non solo un <span class="math inline">\(\eta\)</span> più grande</strong>: nella valle stretta della figura seguente lo SD usa lo stesso <span class="math inline">\(\eta = 0{,}075\)</span> del momentum; con <span class="math inline">\(\eta/(1-\mu) = 0{,}1875\)</span> divergerebbe, mentre il momentum converge. Il momentum fa passi lunghi lungo la direzione in cui il gradiente varia poco e resta stabile lungo quella in cui varia molto.</li>
+</ul>
 </section>
 <section id="il-momentum-in-figura" class="slide level2 smaller">
 <h2>Il momentum in figura</h2>
 
-<img data-src="images/ottimizzatori_momentum.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"><p>A sinistra la discesa semplice rimbalza fra le pareti e avanza piano lungo il fondo. Il momentum somma i passi successivi: le componenti trasverse, di segno alterno, si compensano, quelle lungo il fondo si accumulano. A destra il gradiente è piccolo ma quasi costante, e <span class="math inline">\(\mathbf{v}\)</span> tende alla velocità limite <span class="math inline">\(-\eta\,\nabla E/(1-\mu)\)</span>, dove forza e attrito si bilanciano: con <span class="math inline">\(\mu = 0{,}9\)</span> è dieci volte il passo della discesa semplice. Il tratto piatto si attraversa in una ventina di passi, a costo di qualche oscillazione intorno al minimo che l’attrito poi smorza; la discesa semplice dopo sessanta passi non è ancora arrivata.</p>
+<img data-src="images/ottimizzatori_momentum.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"><ul>
+<li><strong>Valle stretta</strong>, a sinistra: lo SD rimbalza fra le pareti; il momentum <strong>smorza le oscillazioni</strong>, perché le spinte trasverse, di segno alterno, si compensano, e scende lungo il fondo.</li>
+<li><strong>Tratto piatto</strong>, a destra: il momentum lo <strong>attraversa in una ventina di passi</strong>, lo SD dopo sessanta non è ancora arrivato. A gradiente quasi costante lo spostamento tende a <span class="math inline">\(-\eta\,\nabla E/(1-\mu)\)</span>: con <span class="math inline">\(\mu = 0{,}9\)</span>, dieci volte quello dello SD.</li>
+<li><strong>Svantaggio</strong>: supera il minimo per inerzia e oscilla intorno a esso; l’attrito smorza le oscillazioni (a destra, dopo il passo 20).</li>
+</ul>
+</section>
+<section id="i-learning-rate-scheduler" class="slide level2 smaller">
+<h2>I learning rate scheduler</h2>
+<p>Con lo SGD un <span class="math inline">\(\eta\)</span> fisso è un compromesso: deve essere abbastanza grande per avanzare in fretta all’inizio, ma abbastanza piccolo per fermarsi sul minimo alla fine. Vicino al minimo il gradiente di un solo elemento del dataset non si annulla, e con <span class="math inline">\(\eta\)</span> grande i pesi oscillano. Un <strong>learning rate scheduler</strong> cambia <span class="math inline">\(\eta\)</span> a ogni epoca:</p>
+<ul>
+<li><strong>ReduceLROnPlateau</strong> — reattiva: si tiene la loss di validation migliore finora, <span class="math inline">\(E_{\text{best}}\)</span>; se per <code>patience</code> epoche (per esempio 5) la loss non scende sotto <span class="math inline">\(E_{\text{best}}\,(1 - 10^{-4})\)</span>, <span class="math inline">\(\eta \leftarrow \eta/10\)</span> e si ricomincia a contare.</li>
+<li><strong>Cosine annealing</strong> — programmata: <span class="math inline">\(\eta(t) = \eta_{\min} + \tfrac{1}{2}(\eta_{\max} - \eta_{\min})\big[1 + \cos(\pi t/T)\big]\)</span> nelle epoche <span class="math inline">\(t = 0, \dots, T\)</span>. È mezzo periodo di coseno: <span class="math inline">\(\eta\)</span> scende sempre, piano all’inizio e alla fine, più in fretta a metà.</li>
+</ul>
+<p>Il vantaggio, quando c’è, si vede nelle ultime epoche. Sono la <strong>traccia 1</strong> dei progetti; nel Laboratorio 10 lo <code>Scheduler</code> ha <span class="math inline">\(\eta\)</span> costante.</p>
 </section>
 <section id="i-design-pattern" class="slide level2 smaller">
 <h2>I design pattern</h2>
-<p>Un <strong>design pattern</strong> è una soluzione collaudata, con un nome, a un problema di organizzazione delle classi che si ripresenta in programmi diversi. I più noti sono i 23 del libro di Gamma, Helm, Johnson e Vlissides (1994), la <em>Gang of Four</em>, quasi tutti con classi astratte e metodi <code>virtual</code>. Il framework ne usa tre:</p>
+<p>Un <strong>design pattern</strong> è una soluzione collaudata a un problema di progettazione che si ripresenta in programmi diversi: dice quali classi servono, come sono legate e chi chiama chi. Non è codice da copiare, ma uno schema da adattare al caso concreto. I più noti sono i 23 della <em>Gang of Four</em> (1994), quasi tutti con classi astratte e metodi <code>virtual</code>. Il framework ne usa quattro:</p>
 <table class="caption-top">
 <colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
+<col style="width: 23%">
+<col style="width: 41%">
+<col style="width: 35%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -971,13 +1027,18 @@ Cristiano De Michele
 </tr>
 <tr class="even">
 <td style="text-align: left;">Factory Method</td>
-<td style="text-align: left;">creare un oggetto di una classe scelta durante l’esecuzione</td>
+<td style="text-align: left;">creare un oggetto di una classe nota solo durante l’esecuzione</td>
 <td style="text-align: left;">i layer letti da file (Lab 11)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Composite</td>
-<td style="text-align: left;">usare un gruppo di oggetti come un oggetto solo</td>
+<td style="text-align: left;">usare un gruppo di oggetti come uno solo</td>
 <td style="text-align: left;"><code>Sequential</code> (Lab 09)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Singleton</td>
+<td style="text-align: left;">un solo oggetto della classe</td>
+<td style="text-align: left;"><code>randnumgen</code> (Lezione 13)</td>
 </tr>
 </tbody>
 </table>
@@ -985,11 +1046,10 @@ Cristiano De Michele
 <section id="il-pattern-strategy" class="slide level2 smaller">
 <h2>Il pattern Strategy</h2>
 <ul>
-<li><strong>Il problema.</strong> Il ciclo di addestramento aggiorna i pesi, e l’algoritmo può cambiare: discesa semplice, momentum o altri. Non si vuole riscrivere il ciclo per ognuno.</li>
+<li><strong>Il problema.</strong> Il ciclo di addestramento aggiorna i pesi, e l’algoritmo può cambiare: steepest descent, momentum o altri. Non si vuole riscrivere il ciclo per ognuno.</li>
 <li><strong>La soluzione.</strong> L’algoritmo è una classe astratta con un metodo virtuale puro, e ogni algoritmo una classe derivata, una <em>strategia</em>. Chi lo usa tiene un puntatore alla classe base, senza sapere quale strategia c’è dietro.</li>
-<li><strong>Nel framework.</strong> La classe astratta è <code>Optimizer&lt;ntype&gt;</code>, con il metodo <code>update(param, grad)</code>; <code>SDOptimizer</code> è la discesa semplice. Il <code>Trainer</code> (Laboratorio 14) riceve nel costruttore i puntatori al modello, alla loss, all’ottimizzatore e allo scheduler. Non li possiede: gli oggetti li crea il <code>main</code> (Lezione 17).</li>
+<li><strong>Nel framework.</strong> La classe astratta è <code>Optimizer&lt;ntype&gt;</code>, con il metodo <code>update(param, grad)</code>; <code>SDOptimizer</code> è lo steepest descent. Il <code>Trainer</code> (Laboratorio 14) riceve nel costruttore i puntatori al modello, alla loss, all’ottimizzatore e allo scheduler. Non li possiede: gli oggetti li crea il <code>main</code> (Lezione 17).</li>
 </ul>
-<p>Nella Lezione 15 un <code>enum class</code> sceglieva l’ottimizzatore per nome; qui ogni ottimizzatore è una classe derivata, con i suoi dati.</p>
 </section>
 <section id="strategy-due-ottimizzatori" class="slide level2 smaller">
 <h2>Strategy: due ottimizzatori</h2>
@@ -1017,8 +1077,8 @@ Cristiano De Michele
 <span id="cb6-16"><a aria-label="16"></a>    <span class="dt">double</span> lr<span class="op">,</span> mu<span class="op">;</span></span>
 <span id="cb6-17"><a aria-label="17"></a>    <span class="dt">double</span> v <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span>                  <span class="co">// la velocita'</span></span>
 <span id="cb6-18"><a aria-label="18"></a><span class="kw">public</span><span class="op">:</span></span>
-<span id="cb6-19"><a aria-label="19"></a>    MomentumOptimizer<span class="op">(</span><span class="dt">double</span> learning_rate<span class="op">,</span> <span class="dt">double</span> m<span class="op">)</span></span>
-<span id="cb6-20"><a aria-label="20"></a>        <span class="op">:</span> lr<span class="op">(</span>learning_rate<span class="op">),</span> mu<span class="op">(</span>m<span class="op">)</span> <span class="op">{}</span></span>
+<span id="cb6-19"><a aria-label="19"></a>    MomentumOptimizer<span class="op">(</span><span class="dt">double</span> learning_rate<span class="op">,</span> <span class="dt">double</span> coeff<span class="op">)</span></span>
+<span id="cb6-20"><a aria-label="20"></a>        <span class="op">:</span> lr<span class="op">(</span>learning_rate<span class="op">),</span> mu<span class="op">(</span>coeff<span class="op">)</span> <span class="op">{}</span></span>
 <span id="cb6-21"><a aria-label="21"></a>    <span class="dt">void</span> update<span class="op">(</span><span class="dt">double</span><span class="op">&amp;</span> param<span class="op">,</span> <span class="dt">double</span> grad<span class="op">)</span> <span class="kw">override</span> <span class="op">{</span></span>
 <span id="cb6-22"><a aria-label="22"></a>        v <span class="op">=</span> mu <span class="op">*</span> v <span class="op">-</span> lr <span class="op">*</span> grad<span class="op">;</span></span>
 <span id="cb6-23"><a aria-label="23"></a>        param <span class="op">+=</span> v<span class="op">;</span></span>
@@ -1029,8 +1089,8 @@ Cristiano De Michele
 <p>Un solo parametro <code>double</code> al posto delle matrici del framework.</p>
 <ul>
 <li>Righe 2–6: la classe astratta, come <code>Optimizer</code>.</li>
-<li>Righe 7–14: la discesa semplice, come <code>SDOptimizer</code>.</li>
-<li>Righe 15–25: il momentum. La velocità <code>v</code> resta fra una chiamata di <code>update</code> e la successiva.</li>
+<li>Righe 7–14: lo steepest descent, come <code>SDOptimizer</code>.</li>
+<li>Righe 15–25: il momentum. La velocità <code>v</code>, cioè lo spostamento per passo, resta fra una chiamata di <code>update</code> e la successiva.</li>
 </ul>
 </div></div>
 </section>
@@ -1071,7 +1131,7 @@ momentum: 3.0079</code></pre>
 <ul>
 <li>Riga 34: il <code>Trainer</code> chiama <code>update</code> attraverso un <code>Optimizer*</code>, senza sapere quale ottimizzatore c’è dietro.</li>
 <li>Righe 32–33: il gradiente è piccolo, come nel tratto quasi piatto della figura del momentum.</li>
-<li>Dopo 100 passi la discesa semplice è ancora lontana dal minimo, <span class="math inline">\(w = 3\)</span>; il momentum ci è arrivato.</li>
+<li>Dopo 100 passi lo steepest descent è ancora lontano dal minimo, <span class="math inline">\(w = 3\)</span>; il momentum ci è arrivato.</li>
 </ul>
 </div></div>
 </section>
@@ -1079,12 +1139,12 @@ momentum: 3.0079</code></pre>
 <h2>Provate: le strategie</h2>
 <p>In <code>strategia.cpp</code>, un esperimento alla volta:</p>
 <ol type="1">
-<li>Alla riga 41 scrivete <code>momentum(0.5, 0.0)</code>, cioè <span class="math inline">\(\mu = 0\)</span>. Cosa stampa?<br>
-<span class="fragment"><code>momentum: 1.9019</code>, come la discesa semplice: con <span class="math inline">\(\mu = 0\)</span> il momentum è la discesa semplice.</span></li>
-<li>Rimettete <code>0.9</code>. Alla riga 43 scrivete <code>Trainer t2(&amp;sd);</code>. Cosa cambia nel <code>Trainer</code>?<br>
-<span class="fragment">Niente: stampa due volte <code>1.9019</code>. Per cambiare algoritmo si cambia l’oggetto passato al <code>Trainer</code>, non il <code>Trainer</code>.</span></li>
-<li>Nel framework tutti i layer chiamano lo stesso ottimizzatore, con una matrice di pesi alla volta. Quante velocità servono a un <code>MomentumOptimizer</code>?<br>
-<span class="fragment">Una per ogni matrice di pesi, e <code>update</code> deve ritrovare quella giusta: è il problema della traccia 2 dei progetti finali.</span></li>
+<li>Alla riga 40 scrivete <code>sd(5.0)</code>, cioè <span class="math inline">\(\eta/(1-\mu)\)</span> della riga 41. Cosa stampa?<br>
+<span class="fragment"><code>SD: 2.99992</code>: su questa parabola basta il learning rate efficace; nella valle stretta della figura del momentum, no.</span></li>
+<li>Rimettete <code>0.5</code>. Alla riga 43 scrivete <code>Trainer t2(&amp;sd);</code>. Cosa cambia nel <code>Trainer</code>?<br>
+<span class="fragment">Niente: stampa due volte <code>1.9019</code>. Si cambia l’oggetto passato al <code>Trainer</code>, non il <code>Trainer</code>.</span></li>
+<li>Nel framework tutti i layer chiamano lo stesso ottimizzatore, con una matrice di pesi alla volta. Dove tiene le sue velocità un <code>MomentumOptimizer</code>?<br>
+<span class="fragment">In una matrice di velocità per ogni matrice di pesi, della stessa forma, che <code>update</code> deve ritrovare a ogni chiamata: è il problema della traccia 2.</span></li>
 </ol>
 </section>
 <section id="il-pattern-factory-method" class="slide level2 smaller">
@@ -1094,7 +1154,7 @@ momentum: 3.0079</code></pre>
 <li><strong>La soluzione.</strong> Una funzione o un metodo che crea l’oggetto della classe giusta e ne restituisce l’indirizzo come puntatore alla classe base: il <strong>Factory Method</strong>. Nel libro della <em>Gang of Four</em> è la variante con un parametro, che indica il tipo di oggetto da creare.</li>
 <li><strong>Nel framework.</strong> Ogni layer ha il metodo <code>static</code> <code>create_from_stream</code> (Lezione 13), che legge i dati del layer e crea l’oggetto; <code>create_layer</code> sceglie quale chiamare in base al nome letto. Se il nome è sconosciuto, lancia un’eccezione.</li>
 </ul>
-<p>Nell’esempio delle slide seguenti <code>DenseLayer</code> e <code>create_from_stream</code> sono quelli di <code>fabbrica.cpp</code> della Lezione 13, ora con la classe base <code>Layer</code>.</p>
+<p>Nelle slide seguenti i layer sono ridotti all’osso: hanno solo <code>stampa</code>, per vedere quale oggetto è stato creato.</p>
 </section>
 <section id="factory-method-i-layer" class="slide level2 smaller">
 <h2>Factory Method: i layer</h2>
@@ -1138,7 +1198,7 @@ momentum: 3.0079</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" data-filename="fabbrica_layer.cpp" data-startfrom="26"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp" style="counter-reset: source-line 25;"><span id="cb10-26"><a aria-label="26"></a><span class="kw">class</span> SigmoidLayer <span class="op">:</span> <span class="kw">public</span> Layer <span class="op">{</span></span>
 <span id="cb10-27"><a aria-label="27"></a><span class="kw">public</span><span class="op">:</span></span>
 <span id="cb10-28"><a aria-label="28"></a>    <span class="dt">void</span> stampa<span class="op">()</span> <span class="at">const</span> <span class="kw">override</span> <span class="op">{</span> <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"SigmoidLayer</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span> <span class="op">}</span></span>
-<span id="cb10-29"><a aria-label="29"></a>    <span class="at">static</span> SigmoidLayer<span class="op">*</span> create_from_stream<span class="op">(</span><span class="bu">std::</span>istream<span class="op">&amp;</span> is<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb10-29"><a aria-label="29"></a>    <span class="at">static</span> SigmoidLayer<span class="op">*</span> create_from_stream<span class="op">(</span><span class="bu">std::</span>istream<span class="op">&amp;)</span> <span class="op">{</span>   <span class="co">// senza nome: non si usa</span></span>
 <span id="cb10-30"><a aria-label="30"></a>        <span class="cf">return</span> <span class="kw">new</span> SigmoidLayer<span class="op">();</span></span>
 <span id="cb10-31"><a aria-label="31"></a>    <span class="op">}</span></span>
 <span id="cb10-32"><a aria-label="32"></a><span class="op">};</span></span>
@@ -1150,7 +1210,7 @@ momentum: 3.0079</code></pre>
 </div>
 <ul>
 <li>Righe 33–37: dal nome del tipo, il metodo da chiamare. Ognuno restituisce un puntatore alla sua classe, che diventa un <code>Layer*</code> (upcasting, Lezione 15).</li>
-<li><code>SigmoidLayer</code> non ha dati da leggere: <code>is</code> non serve, ma la funzione ha la stessa forma delle altre.</li>
+<li><code>SigmoidLayer</code> non ha dati da leggere: il parametro non ha nome perché non si usa, ma la funzione ha la stessa forma delle altre.</li>
 <li>Riga 36: un nome sconosciuto non si può trasformare in un layer, e <code>create_layer</code> lancia un’eccezione.</li>
 </ul>
 </section>
@@ -1204,7 +1264,7 @@ SigmoidLayer</code></pre>
 <h2>Composite: una rete è un layer</h2>
 <div class="columns">
 <div class="column" style="width:67%;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb13-1"><a aria-label="1"></a><span class="co">// dalla soluzione del Laboratorio 09, ridotta</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb13-1"><a aria-label="1"></a><span class="co">// dal Laboratorio 09, senza il controllo sulla rete vuota</span></span>
 <span id="cb13-2"><a aria-label="2"></a><span class="kw">template</span> <span class="op">&lt;</span><span class="kw">typename</span> ntype<span class="op">&gt;</span></span>
 <span id="cb13-3"><a aria-label="3"></a><span class="kw">class</span> Sequential <span class="op">:</span> <span class="kw">public</span> Layer<span class="op">&lt;</span>ntype<span class="op">&gt;</span> <span class="op">{</span></span>
 <span id="cb13-4"><a aria-label="4"></a>    <span class="bu">std::</span>vector<span class="op">&lt;</span>Layer<span class="op">&lt;</span>ntype<span class="op">&gt;*&gt;</span> layers<span class="op">;</span></span>
@@ -1233,7 +1293,7 @@ SigmoidLayer</code></pre>
 <p><strong>Scopo:</strong> decidere nel <code>main</code> che cosa fare di un’eccezione: fermarsi se manca un file indispensabile, proseguire se ne manca uno facoltativo.</p>
 <ol type="1">
 <li><p>In <code>esercizio_file.cpp</code> (slide seguente) copiate <code>conta_righe</code> da <code>conta.cpp</code>, e completate il <code>main</code> come descritto nei commenti.</p></li>
-<li><p>Compilate ed eseguite, con <code>mnist_test.csv</code> nella cartella <code>LEZIONE_20</code>:</p>
+<li><p>Copiate <code>mnist_test.csv</code> in <code>LEZIONE_20</code>, se non c’è già: da <code>LEZIONE_11</code>, o da <code>mnist_csv.zip</code> (home del corso, «Dataset MNIST»). Poi compilate ed eseguite:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a aria-label="1"></a><span class="fu">cmake</span> <span class="at">-B</span> build <span class="kw">&amp;&amp;</span> <span class="fu">cmake</span> <span class="at">--build</span> build <span class="at">--target</span> esercizio_file <span class="kw">&amp;&amp;</span> <span class="ex">./build/esercizio_file</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>Create con VS Code, in <code>LEZIONE_20</code>, un file <code>mie_cifre.csv</code> con due righe qualsiasi, ed eseguite di nuovo.</p></li>
 <li><p>Rinominate <code>mnist_test.csv</code> in <code>mnist.csv</code> ed eseguite: cosa stampa <code>echo $?</code>? Poi ridategli il suo nome.</p></li>
@@ -1339,45 +1399,44 @@ mie_cifre.csv: 2 righe
 fine</code></pre>
 <p>Senza <code>mnist_test.csv</code> (punto 4) solo <code>Errore: impossibile aprire mnist_test.csv</code>, e <code>echo $?</code> stampa <code>1</code>.</p>
 </section>
+<section id="approfondimento-oltre-il-momentum" class="slide level2 smaller">
+<h2>Approfondimento: oltre il momentum</h2>
+<p>Le slide che seguono, fino a «Con questa lezione finisce la teoria», sono un <strong>approfondimento</strong>:</p>
+<ul>
+<li>l’ottimizzatore <strong>Adam</strong>, oggi il più usato;</li>
+<li>il minimo di una funzione con i <strong>metodi del libro</strong>, il passo ottimale e il gradiente coniugato scritti come strategie, con un esercizio;</li>
+<li>perché nelle reti si usano il momentum e Adam, e non il gradiente coniugato.</li>
+</ul>
+</section>
 <section id="lottimizzatore-adam" class="slide level2 smaller">
 <h2>L’ottimizzatore Adam</h2>
-<p><strong>Adam</strong> (<em>Adaptive Moment Estimation</em>, Kingma e Ba, 2014), oggi l’ottimizzatore più usato, tiene per ogni parametro due medie mobili esponenziali, del gradiente <span class="math inline">\(\mathbf{g} = \nabla E\)</span> e del suo quadrato; a ogni passo <span class="math inline">\(t = 1, 2, \dots\)</span>, <strong>elemento per elemento</strong> (anche quadrato, radice e divisione):</p>
+<p><strong>Adam</strong> (<em>Adaptive Moment Estimation</em>, Kingma e Ba, 2014), oggi l’ottimizzatore più usato, non si ricava da un modello fisico come il momentum: è una ricetta empirica. Tiene per ogni parametro due medie mobili esponenziali, del gradiente <span class="math inline">\(\mathbf{g} = \nabla E\)</span> e del suo quadrato; a ogni passo <span class="math inline">\(t = 1, 2, \dots\)</span>, <strong>elemento per elemento</strong>:</p>
 <p><span class="math display">\[ \begin{aligned}
 \mathbf{m} &amp;\leftarrow \beta_1\,\mathbf{m} + (1-\beta_1)\,\mathbf{g}, &amp; \hat{\mathbf{m}} &amp;= \mathbf{m}/(1-\beta_1^{\,t}), \\
 \mathbf{s} &amp;\leftarrow \beta_2\,\mathbf{s} + (1-\beta_2)\,\mathbf{g}\odot\mathbf{g}, &amp; \hat{\mathbf{s}} &amp;= \mathbf{s}/(1-\beta_2^{\,t}), \\
 \boldsymbol\theta &amp;\leftarrow \boldsymbol\theta - \eta\,\frac{\hat{\mathbf{m}}}{\sqrt{\hat{\mathbf{s}}}+\epsilon} .
 \end{aligned} \]</span></p>
 <ul>
-<li><span class="math inline">\(\mathbf{m}\)</span> (primo momento) è il momentum; <span class="math inline">\(\mathbf{s}\)</span> (secondo momento) è l’ampiezza tipica recente del gradiente (nell’articolo è <span class="math inline">\(v\)</span>, che qui è la velocità).</li>
+<li><span class="math inline">\(\mathbf{m}\)</span> (primo momento) è il momentum; <span class="math inline">\(\mathbf{s}\)</span> (secondo momento) è l’ampiezza tipica recente del gradiente.</li>
 <li><span class="math inline">\(\mathbf{m}\)</span> e <span class="math inline">\(\mathbf{s}\)</span> partono da zero: la divisione per <span class="math inline">\(1-\beta^{\,t}\)</span> corregge la sottostima dei primi passi.</li>
 </ul>
 </section>
 <section id="adam-in-pratica" class="slide level2 smaller">
 <h2>Adam in pratica</h2>
-<p>Il passo è il gradiente medio diviso per la sua ampiezza tipica: rispetto all’SGD si accorcia dove il gradiente è grande o rumoroso e si allunga dove è piccolo ma costante. Ogni parametro ha di fatto il suo learning rate, e il passo è dell’ordine di <span class="math inline">\(\eta\)</span> qualunque sia la scala di <span class="math inline">\(E\)</span> (a meno di <span class="math inline">\(\epsilon\)</span>).</p>
+<p>Il passo è il gradiente medio diviso per la sua ampiezza tipica: rispetto all’SGD si accorcia dove il gradiente è grande o rumoroso e si allunga dove è piccolo ma costante. Ogni parametro ha di fatto il suo learning rate, e il passo è dell’ordine di <span class="math inline">\(\eta\)</span> qualunque sia la scala di <span class="math inline">\(E\)</span>.</p>
 <ul>
-<li><span class="math inline">\(\beta_1\)</span>, <span class="math inline">\(\beta_2\)</span>: memoria delle medie, circa <span class="math inline">\(1/(1-\beta)\)</span> passi (10 e 1000 con <span class="math inline">\(0{,}9\)</span> e <span class="math inline">\(0{,}999\)</span>);</li>
-<li><span class="math inline">\(\epsilon \approx 10^{-8}\)</span> evita la divisione per zero; i default vanno bene in molti casi, con <span class="math inline">\(\eta = 10^{-3}\)</span>;</li>
-<li><strong>AdamW</strong> (Loshchilov e Hutter, 2019), lo standard per le reti grandi, sottrae <span class="math inline">\(\eta\lambda\boldsymbol\theta\)</span> (<em>weight decay</em>) fuori dalla divisione per <span class="math inline">\(\sqrt{\hat{\mathbf{s}}}\)</span>.</li>
+<li><span class="math inline">\(\beta_1\)</span>, <span class="math inline">\(\beta_2\)</span>: memoria delle medie, circa <span class="math inline">\(1/(1-\beta)\)</span> passi (10 e 1000 con <span class="math inline">\(0{,}9\)</span> e <span class="math inline">\(0{,}999\)</span>); <span class="math inline">\(\epsilon \approx 10^{-8}\)</span> evita la divisione per zero; di solito <span class="math inline">\(\eta = 10^{-3}\)</span>.</li>
+<li><strong>AdamW</strong> (Loshchilov e Hutter, 2019), lo standard per le reti grandi, a ogni passo riduce un po’ i pesi (<em>weight decay</em>, <span class="math inline">\(\lambda \approx 10^{-2}\)</span>), <strong>fuori</strong> dalla divisione per <span class="math inline">\(\sqrt{\hat{\mathbf{s}}}\)</span>: <span class="math display">\[ \boldsymbol\theta \leftarrow \boldsymbol\theta - \eta\left(\frac{\hat{\mathbf{m}}}{\sqrt{\hat{\mathbf{s}}}+\epsilon} + \lambda\,\boldsymbol\theta\right) . \]</span> Sommato al gradiente, <span class="math inline">\(\lambda\boldsymbol\theta\)</span> sarebbe diviso per <span class="math inline">\(\sqrt{\hat{\mathbf{s}}}\)</span>, e i pesi con gradienti grandi si ridurrebbero meno.</li>
 </ul>
-<p>Adam non è fra le tracce dei progetti finali, ma si aggiunge come il momentum: una classe derivata da <code>Optimizer</code>, con le due medie per ogni matrice di pesi, senza toccare né i layer né la rete.</p>
 </section>
 <section id="adam-in-figura" class="slide level2 smaller">
 <h2>Adam in figura</h2>
 
 <img data-src="images/ottimizzatori_adam.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"><p>Adam divide ogni componente del passo per l’ampiezza recente del proprio gradiente. Nella valle stretta le due direzioni avanzano con passi dello stesso ordine, circa <span class="math inline">\(\eta\)</span>: il percorso non rimbalza fra le pareti. Nel tratto piatto il gradiente è piccolissimo ma costante, quindi <span class="math inline">\(\hat{\mathbf{m}}/\sqrt{\hat{\mathbf{s}}} \approx 1\)</span> e il passo non si accorcia.</p>
+<p>Adam non è fra le tracce dei progetti finali, ma si aggiunge come il momentum: una classe derivata da <code>Optimizer</code>, con le due medie per ogni matrice di pesi, senza toccare né i layer né la rete.</p>
 </section>
-<section id="i-learning-rate-scheduler" class="slide level2 smaller">
-<h2>I learning rate scheduler</h2>
-<p>Anche con Adam, tenere lo stesso passo dall’inizio alla fine non è ideale: vicino al fondo della valle un passo troppo lungo scavalca il minimo. Un <strong>learning rate scheduler</strong> diminuisce <span class="math inline">\(\eta\)</span> durante l’addestramento. Due politiche classiche:</p>
-<ul>
-<li><strong>ReduceLROnPlateau</strong> — reattiva: se la loss smette di scendere per un certo numero di epoche (per esempio 5), divide <span class="math inline">\(\eta\)</span> per un fattore (per esempio 10). Utile nella fase finale dell’addestramento.</li>
-<li><strong>Cosine annealing</strong> — programmata: <span class="math inline">\(\eta\)</span> segue mezzo periodo di coseno, alto all’inizio e decrescente dolcemente verso la fine, senza i gradini del plateau.</li>
-</ul>
-<p>Nel Laboratorio 10 scriverete l’interfaccia <code>Scheduler</code> a <span class="math inline">\(\eta\)</span> costante; queste due sono la <strong>traccia 1</strong> dei progetti finali.</p>
-</section>
-<section id="il-minimo-di-una-funzione-terza-parte" class="slide level2 smaller">
-<h2>Il minimo di una funzione: terza parte</h2>
+<section id="il-minimo-con-i-metodi-del-libro" class="slide level2 smaller">
+<h2>Il minimo con i metodi del libro</h2>
 <p>Nelle Lezioni 10 e 12 la discesa aveva solo il passo fisso. Ora il metodo è una <strong>strategia</strong>, come <code>Optimizer</code>, che calcola lo spostamento <span class="math inline">\(\Delta\mathbf{x}\)</span> di un passo:</p>
 <table class="caption-top">
 <colgroup>
@@ -1699,7 +1758,7 @@ Rosenbrock, gradiente coniugato: 67 passi</code></pre>
 <li>D. P. Kingma, J. Ba, <em>Adam: A Method for Stochastic Optimization</em>, ICLR 2015, <a href="https://arxiv.org/abs/1412.6980">arXiv:1412.6980</a>.</li>
 <li>I. Loshchilov, F. Hutter, <em>Decoupled Weight Decay Regularization</em>, ICLR 2019, <a href="https://arxiv.org/abs/1711.05101">arXiv:1711.05101</a> (AdamW); <em>SGDR: Stochastic Gradient Descent with Warm Restarts</em>, ICLR 2017, <a href="https://arxiv.org/abs/1608.03983">arXiv:1608.03983</a> (cosine annealing).</li>
 <li>N. Qian, <em>On the momentum term in gradient descent learning algorithms</em>, Neural Networks <strong>12</strong>, 145–151 (1999): il momentum come moto con attrito.</li>
-<li>E. Gamma, R. Helm, R. Johnson, J. Vlissides, <em>Design Patterns: Elements of Reusable Object-Oriented Software</em>, Addison-Wesley 1994: Strategy, Factory Method e Composite.</li>
+<li>E. Gamma, R. Helm, R. Johnson, J. Vlissides, <em>Design Patterns: Elements of Reusable Object-Oriented Software</em>, Addison-Wesley 1994: Strategy, Factory Method, Composite e Singleton.</li>
 <li>L. M. Barone, E. Marinari, G. Organtini, F. Ricci-Tersenghi, <em>Programmazione scientifica</em>, Pearson 2006, par. 18.2.2 (metodo del gradiente, <code>linMin</code>) e 18.2.4 (gradiente coniugato).</li>
 </ul>
 
