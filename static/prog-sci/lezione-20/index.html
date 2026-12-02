@@ -1453,7 +1453,7 @@ fine</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">passo fisso</td>
+<td style="text-align: left;">passo fisso (lo SD)</td>
 <td style="text-align: left;"><span class="math inline">\(\Delta\mathbf{x} = -\eta\,\nabla F\)</span></td>
 <td style="text-align: left;">Lezioni 03, 10, 12</td>
 </tr>
@@ -1482,8 +1482,8 @@ fine</code></pre>
 <p><span class="math display">\[
 \mathbf{h}_0 = \mathbf{g}_0, \qquad \mathbf{h}_n = \mathbf{g}_n + \gamma\,\mathbf{h}_{n-1}, \qquad \gamma = \frac{\mathbf{g}_n \cdot \mathbf{g}_n}{\mathbf{g}_{n-1} \cdot \mathbf{g}_{n-1}}
 \]</span></p>
-<p>e lo spostamento è <span class="math inline">\(\lambda\,\mathbf{h}_n\)</span>, con <span class="math inline">\(\lambda\)</span> che rende minima <span class="math inline">\(F\)</span> lungo <span class="math inline">\(\mathbf{h}_n\)</span>. Per una forma quadratica in <span class="math inline">\(m\)</span> variabili il metodo arriva al minimo in <span class="math inline">\(m\)</span> passi (libro, par. 18.2.4).</p>
-<p>Il termine <span class="math inline">\(\gamma\,\mathbf{h}_{n-1}\)</span> ha la stessa funzione di <span class="math inline">\(\mu\,\mathbf{v}\)</span> nel momentum: tiene memoria della direzione precedente. La differenza è che <span class="math inline">\(\gamma\)</span> e <span class="math inline">\(\lambda\)</span> si calcolano a ogni passo, invece di essere iperparametri.</p>
+<p>e lo spostamento è <span class="math inline">\(\lambda\,\mathbf{h}_n\)</span>, con <span class="math inline">\(\lambda\)</span> che rende minima <span class="math inline">\(F\)</span> lungo <span class="math inline">\(\mathbf{h}_n\)</span>. Per una forma quadratica in <span class="math inline">\(N\)</span> variabili il metodo arriva al minimo in <span class="math inline">\(N\)</span> passi (libro, par. 18.2.4).</p>
+<p>Il termine <span class="math inline">\(\gamma\,\mathbf{h}_{n-1}\)</span> (<span class="math inline">\(\gamma\)</span> come nel libro: non è l’attrito) ha la stessa funzione di <span class="math inline">\(\mu\,\mathbf{v}\)</span> nel momentum: tiene memoria della direzione precedente. La differenza è che <span class="math inline">\(\gamma\)</span> e <span class="math inline">\(\lambda\)</span> si calcolano a ogni passo, invece di essere iperparametri.</p>
 </section>
 <section id="il-minimo-lungo-una-direzione" class="slide level2 smaller">
 <h2>Il minimo lungo una direzione</h2>
@@ -1716,7 +1716,7 @@ fine</code></pre>
 <section id="soluzione-loutput-e-il-confronto" class="slide level2 smaller">
 <h2>Soluzione: l’output e il confronto</h2>
 <div class="columns">
-<div class="column" style="width:50%;">
+<div class="column" style="width:46%;">
 <pre><code>Paraboloide, passo fisso: 69 passi
 Paraboloide, momentum: 242 passi
 Paraboloide, passo ottimale: 25 passi
@@ -1725,11 +1725,12 @@ Rosenbrock, passo fisso: 32076 passi
 Rosenbrock, momentum: 3020 passi
 Rosenbrock, passo ottimale: 14892 passi
 Rosenbrock, gradiente coniugato: 67 passi</code></pre>
-</div><div class="column" style="width:50%;">
+<p>Su Rosenbrock il momentum impiega circa dieci volte meno passi, il fattore <span class="math inline">\(1/(1-\mu)\)</span>. Ma lo SD con <span class="math inline">\(\eta = 0{,}01\)</span> diverge, e già con <span class="math inline">\(0{,}002\)</span> non converge: la curvatura vicino al minimo, circa 1000, gli impone <span class="math inline">\(\eta &lt; 0{,}002\)</span>.</p>
+</div><div class="column" style="width:54%;">
 <ul>
-<li><strong>Gradiente coniugato.</strong> Una forma quadratica in <span class="math inline">\(m\)</span> variabili si minimizza in <span class="math inline">\(m\)</span> passi: 2 per il paraboloide. Vicino al minimo anche Rosenbrock è quasi quadratica.</li>
+<li><strong>Gradiente coniugato.</strong> Una forma quadratica in <span class="math inline">\(N\)</span> variabili si minimizza in <span class="math inline">\(N\)</span> passi: 2 per il paraboloide. Vicino al minimo anche Rosenbrock è quasi quadratica.</li>
 <li><strong>Passo ottimale.</strong> Ogni passo è perpendicolare al precedente: zig-zag.</li>
-<li><strong>Momentum.</strong> Sul paraboloide <span class="math inline">\(\mu = 0{,}9\)</span> è poco attrito: si oscilla intorno al minimo. Sul fondo piatto della valle di Rosenbrock la velocità si accumula.</li>
+<li><strong>Momentum.</strong> Sul paraboloide <span class="math inline">\(\mu = 0{,}9\)</span> è poco attrito: si oscilla intorno al minimo, e l’oscillazione si smorza come <span class="math inline">\(0{,}95^n\)</span>, lo SD come <span class="math inline">\(0{,}8^n\)</span>; con <span class="math inline">\(\mu = 0{,}5\)</span> bastano 43 passi. Sul fondo piatto della valle di Rosenbrock la velocità si accumula.</li>
 </ul>
 </div></div>
 </section>
@@ -1739,9 +1740,9 @@ Rosenbrock, gradiente coniugato: 67 passi</code></pre>
 <p>Eppure nelle reti si usano il momentum e Adam, per il costo di <span class="math inline">\(\lambda\)</span>:</p>
 <ul>
 <li>cercare il minimo lungo una direzione richiede molte valutazioni del gradiente della loss <strong>sull’intero dataset</strong>;</li>
-<li>con i mini-batch (Lezione 14) il gradiente è stimato su pochi esempi, quindi è rumoroso, e una ricerca precisa di <span class="math inline">\(\lambda\)</span> non ha più senso.</li>
+<li>con un solo elemento del dataset, come nel framework, o con un mini-batch, il gradiente è rumoroso, e una ricerca precisa di <span class="math inline">\(\lambda\)</span> non ha più senso.</li>
 </ul>
-<p>Il momentum e Adam usano solo il gradiente del batch corrente, e la memoria <span class="math inline">\(\mathbf{v}\)</span> media il rumore dei batch successivi. Il gradiente coniugato resta un riferimento quando il gradiente è esatto, per esempio nella minimizzazione dell’energia di un sistema di particelle.</p>
+<p>Il momentum e Adam usano solo il gradiente corrente, e la memoria <span class="math inline">\(\mathbf{v}\)</span> ne media il rumore con quello dei passi precedenti. Il gradiente coniugato resta un riferimento quando il gradiente è esatto, per esempio nella minimizzazione dell’energia di un sistema di particelle.</p>
 </section>
 <section id="con-questa-lezione-finisce-la-teoria" class="slide level2 smaller">
 <h2>Con questa lezione finisce la teoria</h2>
