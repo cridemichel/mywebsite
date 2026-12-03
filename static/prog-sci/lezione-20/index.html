@@ -935,13 +935,13 @@ Cristiano De Michele
 <h2>Steepest descent e momentum</h2>
 <p>Lo <strong>steepest descent</strong> (SD), il passo <span class="math inline">\(-\eta\,\nabla E\)</span>, ha due limiti:</p>
 <ul>
-<li><strong>valle stretta</strong>: oscilla fra le pareti; con <span class="math inline">\(\eta\)</span> più piccolo smette, ma sul fondo va più piano;</li>
-<li><strong>gradiente quasi nullo</strong> (tratto quasi piatto, minimo locale o punto di sella, frequente in milioni di dimensioni): rallenta fino quasi a fermarsi.</li>
+<li><strong>gradiente quasi nullo</strong> (tratto quasi piatto, minimo locale o punto di sella, frequente in milioni di dimensioni): rallenta fino quasi a fermarsi;</li>
+<li><strong>valle stretta</strong>: oscilla fra le pareti; con <span class="math inline">\(\eta\)</span> più piccolo smette, ma sul fondo va più piano.</li>
 </ul>
 <p>L’<strong>SGD con momentum</strong>, in breve <em>momentum</em>, tratta il vettore <span class="math inline">\(\boldsymbol\theta\)</span> dei pesi e dei bias come una particella di massa <span class="math inline">\(m\)</span> nel potenziale della loss <span class="math inline">\(E(\boldsymbol\theta)\)</span>, con attrito viscoso: <span class="math inline">\(m\ddot{\boldsymbol\theta} = -\nabla E - \gamma\dot{\boldsymbol\theta}\)</span>. La velocità accumulata attenua entrambi i limiti:</p>
 <ul>
-<li><strong>valle stretta</strong>: la velocità compensa le spinte trasverse e somma quelle sul fondo;</li>
-<li><strong>gradiente quasi nullo</strong>: dove la forza si annulla, passa oltre per inerzia; dove è debole ma costante, la velocità <span class="math inline">\(\dot{\boldsymbol\theta}\)</span> cresce fino a <span class="math inline">\(-\nabla E/\gamma\)</span>, grande con poco attrito.</li>
+<li><strong>gradiente quasi nullo</strong>: dove la forza si annulla, passa oltre per inerzia; dove è debole ma costante, la velocità <span class="math inline">\(\dot{\boldsymbol\theta}\)</span> cresce fino a <span class="math inline">\(-\nabla E/\gamma\)</span>, grande con poco attrito;</li>
+<li><strong>valle stretta</strong>: la velocità compensa le spinte trasverse e somma quelle sul fondo.</li>
 </ul>
 </section>
 <section id="il-momentum-dal-moto-allalgoritmo" class="slide level2 smaller">
@@ -980,26 +980,26 @@ Cristiano De Michele
 <h2>Il momentum in pratica</h2>
 <p><span class="math inline">\(\eta\)</span> e <span class="math inline">\(\mu\)</span> si scelgono direttamente: massa, attrito e <span class="math inline">\(\Delta t\)</span> servono solo a interpretarli.</p>
 <ul>
-<li><strong>Coefficiente di momentum</strong>: <span class="math inline">\(\mu\)</span> va da <span class="math inline">\(0{,}5\)</span> a <span class="math inline">\(0{,}99\)</span>, e il valore più usato è <span class="math inline">\(0{,}9\)</span>.</li>
-<li><strong>Learning rate efficace</strong>: a gradiente costante la somma dei gradienti passati è una serie geometrica, <span class="math display">\[ \mathbf{v} \to -\eta\,\nabla E\,(1 + \mu + \mu^2 + \dots) = -\frac{\eta}{1-\mu}\,\nabla E , \]</span> cioè il passo dello SD con learning rate <span class="math inline">\(\eta/(1-\mu)\)</span>: dieci volte <span class="math inline">\(\eta\)</span> con <span class="math inline">\(\mu = 0{,}9\)</span>.</li>
+<li><strong>Coefficiente di momentum</strong>: <span class="math inline">\(\mu\)</span> fra <span class="math inline">\(0{,}5\)</span> e <span class="math inline">\(0{,}99\)</span>, di solito fisso a <span class="math inline">\(0{,}9\)</span>.</li>
+<li><strong>Learning rate efficace</strong>: a gradiente costante la somma dei gradienti passati è una serie geometrica, <span class="math display">\[ \mathbf{v} \to -\eta\,\nabla E\,(1 + \mu + \mu^2 + \dots) = -\frac{\eta}{1-\mu}\,\nabla E , \]</span> cioè il passo dello SD con learning rate <span class="math inline">\(\eta/(1-\mu)\)</span>: dieci volte <span class="math inline">\(\eta\)</span> con <span class="math inline">\(\mu = 0{,}9\)</span>. Ridurre <span class="math inline">\(\mu\)</span> accorcia il passo ma anche la memoria, fino allo SD con <span class="math inline">\(\mu = 0\)</span>.</li>
 <li><strong>Non solo un <span class="math inline">\(\eta\)</span> più grande</strong>: nella valle stretta della figura seguente lo SD usa lo stesso <span class="math inline">\(\eta = 0{,}075\)</span> del momentum; con <span class="math inline">\(\eta/(1-\mu) = 0{,}1875\)</span> divergerebbe, mentre il momentum converge. Il momentum fa passi lunghi lungo la direzione in cui il gradiente varia poco e resta stabile lungo quella in cui varia molto.</li>
 </ul>
 </section>
-<section id="il-momentum-in-figura" class="slide level2 smaller">
-<h2>Il momentum in figura</h2>
+<section id="il-momentum-in-casi-semplici" class="slide level2 smaller">
+<h2>Il momentum in casi semplici</h2>
 
 <img data-src="images/ottimizzatori_momentum.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"><ul>
-<li><strong>Valle stretta</strong>, a sinistra: lo SD rimbalza fra le pareti; il momentum <strong>smorza le oscillazioni</strong> in meno passi, perché le spinte trasverse, di segno alterno, si compensano nella velocità. Al passo 10 (cerchi) è quasi sul minimo: i suoi rimbalzi sembrano più larghi perché fra l’uno e l’altro avanza di più.</li>
-<li><strong>Tratto piatto</strong>, a destra: il momentum lo <strong>attraversa in una ventina di passi</strong>, lo SD dopo sessanta non è ancora arrivato. A gradiente quasi costante lo spostamento tende a <span class="math inline">\(-\eta\,\nabla E/(1-\mu)\)</span>: con <span class="math inline">\(\mu = 0{,}9\)</span>, dieci volte quello dello SD.</li>
-<li><strong>Svantaggio</strong>: supera il minimo per inerzia e oscilla intorno a esso; l’attrito smorza le oscillazioni (a destra, dopo il passo 20).</li>
+<li><strong>Tratto piatto</strong>, a sinistra: il momentum lo <strong>attraversa in una ventina di passi</strong>, lo SD dopo sessanta non è ancora arrivato. A gradiente quasi costante lo spostamento tende a <span class="math inline">\(-\eta\,\nabla E/(1-\mu)\)</span>: con <span class="math inline">\(\mu = 0{,}9\)</span>, dieci volte quello dello SD.</li>
+<li><strong>Valle stretta</strong>, a destra: lungo il fondo il momentum <strong>accelera</strong>, come nel tratto piatto, mentre attraverso la valle le spinte, di segno alterno, si compensano nella velocità e non si accumulano. Al passo 10 (cerchi) è quasi sul minimo, lo SD a metà valle; i rimbalzi del momentum sembrano più larghi perché fra l’uno e l’altro avanza di più.</li>
+<li><strong>Svantaggio</strong>: supera il minimo per inerzia e oscilla intorno a esso; l’attrito smorza le oscillazioni (a sinistra, dopo il passo 20).</li>
 </ul>
 </section>
 <section id="i-learning-rate-scheduler" class="slide level2 smaller">
 <h2>I learning rate scheduler</h2>
-<p>Con lo SGD un <span class="math inline">\(\eta\)</span> fisso è un compromesso: deve essere abbastanza grande per avanzare in fretta all’inizio, ma abbastanza piccolo per fermarsi sul minimo alla fine. Vicino al minimo il gradiente di un solo elemento del dataset non si annulla, e con <span class="math inline">\(\eta\)</span> grande i pesi oscillano. Un <strong>learning rate scheduler</strong> cambia <span class="math inline">\(\eta\)</span> a ogni epoca:</p>
+<p>Con lo SGD un <span class="math inline">\(\eta\)</span> fisso è un compromesso: deve essere abbastanza grande per avanzare in fretta all’inizio, ma abbastanza piccolo per fermarsi sul minimo alla fine. Vicino al minimo il gradiente di un solo elemento del dataset non si annulla, e con <span class="math inline">\(\eta\)</span> grande i pesi oscillano. Un <strong>learning rate scheduler</strong> cambia <span class="math inline">\(\eta\)</span> a ogni epoca; <span class="math inline">\(\mu\)</span> no, perché regola anche la memoria:</p>
 <ul>
 <li><strong>ReduceLROnPlateau</strong> — reattiva: si tiene la loss di validation migliore finora, <span class="math inline">\(E_{\text{best}}\)</span>; se per <code>patience</code> epoche (per esempio 5) la loss non scende sotto <span class="math inline">\(E_{\text{best}}\,(1 - 10^{-4})\)</span>, <span class="math inline">\(\eta \leftarrow \eta/10\)</span> e si ricomincia a contare.</li>
-<li><strong>Cosine annealing</strong> — programmata: <span class="math inline">\(\eta(t) = \eta_{\min} + \tfrac{1}{2}(\eta_{\max} - \eta_{\min})\big[1 + \cos(\pi t/T)\big]\)</span> nelle epoche <span class="math inline">\(t = 0, \dots, T\)</span>. È mezzo periodo di coseno: <span class="math inline">\(\eta\)</span> scende sempre, piano all’inizio e alla fine, più in fretta a metà.</li>
+<li><strong>Cosine annealing</strong> — programmata: <span class="math inline">\(\eta(t) = \eta_{\min} + \tfrac{1}{2}(\eta_{\max} - \eta_{\min})\big[1 + \cos(\pi t/T)\big]\)</span> nelle epoche <span class="math inline">\(t \le T\)</span>. È mezzo periodo di coseno: <span class="math inline">\(\eta\)</span> scende sempre, più in fretta a metà.</li>
 </ul>
 <p>Il vantaggio, quando c’è, si vede nelle ultime epoche. Sono la <strong>traccia 1</strong> dei progetti; nel Laboratorio 10 lo <code>Scheduler</code> ha <span class="math inline">\(\eta\)</span> costante.</p>
 </section>
@@ -1429,11 +1429,11 @@ fine</code></pre>
 <li><strong>AdamW</strong> (Loshchilov e Hutter, 2019), lo standard per le reti grandi, a ogni passo riduce un po’ i pesi (<em>weight decay</em>, <span class="math inline">\(\lambda \approx 10^{-2}\)</span>), <strong>fuori</strong> dalla divisione per <span class="math inline">\(\sqrt{\hat{\mathbf{s}}}\)</span>: <span class="math display">\[ \boldsymbol\theta \leftarrow \boldsymbol\theta - \eta\left(\frac{\hat{\mathbf{m}}}{\sqrt{\hat{\mathbf{s}}}+\epsilon} + \lambda\,\boldsymbol\theta\right) . \]</span> Sommato al gradiente, <span class="math inline">\(\lambda\boldsymbol\theta\)</span> sarebbe diviso per <span class="math inline">\(\sqrt{\hat{\mathbf{s}}}\)</span>, e i pesi con gradienti grandi si ridurrebbero meno.</li>
 </ul>
 </section>
-<section id="adam-in-figura" class="slide level2 smaller">
-<h2>Adam in figura</h2>
+<section id="adam-in-casi-semplici" class="slide level2 smaller">
+<h2>Adam in casi semplici</h2>
 
 <img data-src="images/ottimizzatori_adam.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"><p>Le due valli differiscono solo per il fondo, dieci volte più piatto nella seconda: lo SD rallenta, il percorso di Adam è identico, perché ogni componente del passo è divisa per l’ampiezza recente del proprio gradiente. Nel tratto piatto <span class="math inline">\(\hat{\mathbf{m}}/\sqrt{\hat{\mathbf{s}}} \approx 1\)</span>: il passo non si accorcia.</p>
-<p>Con due parametri, chi arriva prima fra Adam e momentum dipende dalla valle: nella prima il momentum, nella seconda Adam. In una rete i gradienti di parametri diversi possono differire di ordini di grandezza, per esempio fra il primo e l’ultimo strato: Adam dà a tutti passi dell’ordine di <span class="math inline">\(\eta\)</span>.</p>
+<p>Con due parametri, chi arriva prima fra Adam e momentum dipende dalla valle: nella prima il momentum, nella seconda Adam. In una rete i gradienti di parametri diversi possono differire di ordini di grandezza, per esempio fra il primo e l’ultimo strato: con Adam ogni parametro si sposta comunque di circa <span class="math inline">\(\eta\)</span> per passo.</p>
 <p>Adam non è fra le tracce dei progetti finali, ma si aggiunge come il momentum: una classe derivata da <code>Optimizer</code>, con le due medie per ogni matrice di pesi, senza toccare né i layer né la rete.</p>
 </section>
 <section id="il-minimo-con-i-metodi-del-libro" class="slide level2 smaller">
