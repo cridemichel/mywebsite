@@ -1165,7 +1165,7 @@ tanh:     -0.964028         0  0.964028</code></pre>
 </section>
 <section id="task-5-optimizers.hpp" class="slide level2 smaller">
 <h2>Task 5: <code>optimizers.hpp</code></h2>
-<p><strong>Scopo:</strong> la discesa del gradiente con passo fisso, <span class="math inline">\(\mathbf{W} \leftarrow \mathbf{W} - \eta\,\nabla E\)</span>, come classe derivata di <code>Optimizer</code>.</p>
+<p><strong>Scopo:</strong> lo <strong>steepest descent</strong> (SD, da cui <code>SDOptimizer</code>), la discesa del gradiente con passo fisso, <span class="math inline">\(\mathbf{W} \leftarrow \mathbf{W} - \eta\,\nabla E\)</span>, come classe derivata di <code>Optimizer</code>.</p>
 <div class="code-with-filename">
 <div class="code-with-filename-file">
 <pre><strong>optimizers.hpp</strong></pre>
@@ -1207,7 +1207,7 @@ tanh:     -0.964028         0  0.964028</code></pre>
 <ul>
 <li><code>update</code> non sa che cosa sta aggiornando: riceve una matrice e il suo gradiente. Nel Laboratorio 13 ogni <code>DenseLayer</code> gli passerà i suoi pesi <code>Wt</code> e il loro gradiente.</li>
 <li><code>set_lr</code> e <code>get_lr</code> servono allo scheduler (Task 6), che decide il learning rate.</li>
-<li><code>step</code> non fa niente: la rete lo chiamerà una volta dopo aver aggiornato tutti i layer (Laboratorio 13). Serve agli ottimizzatori che contano i passi, come Adam, con il suo <span class="math inline">\(t\)</span> (Lezione 20); la discesa semplice non ne ha bisogno, e usa quello della classe base.</li>
+<li><code>step</code> non fa niente: la rete lo chiamerà una volta dopo aver aggiornato tutti i layer (Laboratorio 13). Serve agli ottimizzatori che contano i passi, come Adam, con il suo <span class="math inline">\(t\)</span> (Lezione 20); lo steepest descent non ne ha bisogno, e usa quello della classe base.</li>
 </ul>
 </section>
 <section id="task-6-schedulers.hpp" class="slide level2 smaller">
@@ -1282,8 +1282,8 @@ lr dell'ottimizzatore: 0.05</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20" data-filename="main.cpp" data-startfrom="57"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp" style="counter-reset: source-line 56;"><span id="cb20-57"><a aria-label="57"></a><span class="co">// Laboratorio 10, Task 7: le tre strategie, usate attraverso le classi base</span></span>
 <span id="cb20-58"><a aria-label="58"></a><span class="dt">void</span> addestra<span class="op">(</span>Matrix<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;&amp;</span> p<span class="op">,</span> <span class="at">const</span> Matrix<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;&amp;</span> t<span class="op">,</span> Loss<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;*</span> loss<span class="op">,</span></span>
 <span id="cb20-59"><a aria-label="59"></a>              Optimizer<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;*</span> opt<span class="op">,</span> Scheduler<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;*</span> sch<span class="op">,</span> <span class="dt">int</span> epoche<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb20-60"><a aria-label="60"></a>    <span class="co">// da completare: per ogni epoca e, da 0 a epoche - 1, lo step dello scheduler,</span></span>
-<span id="cb20-61"><a aria-label="61"></a>    <span class="co">// l'aggiornamento di p con il gradiente della loss, e la stampa "epoca e: E = ..."</span></span>
+<span id="cb20-60"><a aria-label="60"></a>    <span class="co">// da completare: per ogni epoca e, da 0 a epoche - 1, chiamate lo step dello scheduler,</span></span>
+<span id="cb20-61"><a aria-label="61"></a>    <span class="co">// sch-&gt;step(e); poi aggiornate p con il gradiente della loss e stampate "epoca e: E = ..."</span></span>
 <span id="cb20-62"><a aria-label="62"></a><span class="op">}</span></span>
 <span id="cb20-63"><a aria-label="63"></a></span>
 <span id="cb20-64"><a aria-label="64"></a><span class="dt">void</span> prova_strategie<span class="op">()</span> <span class="op">{</span></span>
@@ -1319,9 +1319,9 @@ epoca 2: E = 0.262144</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22" data-filename="main.cpp" data-startfrom="74"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp" style="counter-reset: source-line 73;"><span id="cb22-74"><a aria-label="74"></a><span class="co">// Laboratorio 10, Task 8 (facoltativo): quante epoche servono per arrivare a E &lt; 1e-6</span></span>
 <span id="cb22-75"><a aria-label="75"></a><span class="dt">int</span> epoche_necessarie<span class="op">(</span><span class="dt">float</span> eta<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb22-76"><a aria-label="76"></a>    <span class="co">// da completare: p parte da zero e t = (1, 0, 0), come in prova_strategie; finche'</span></span>
-<span id="cb22-77"><a aria-label="77"></a>    <span class="co">// E &gt;= 1e-6, e al massimo 100 volte, aggiornate p con la discesa del gradiente di</span></span>
-<span id="cb22-78"><a aria-label="78"></a>    <span class="co">// passo eta; restituite il numero di aggiornamenti</span></span>
+<span id="cb22-76"><a aria-label="76"></a>    <span class="co">// da completare: dichiarate p e t, 3 x 1, come in prova_strategie (p a zero, t = (1, 0, 0));</span></span>
+<span id="cb22-77"><a aria-label="77"></a>    <span class="co">// finche' E &gt;= 1e-6, e al massimo 100 volte, aggiornate p con la discesa del gradiente</span></span>
+<span id="cb22-78"><a aria-label="78"></a>    <span class="co">// di passo eta; restituite il numero di aggiornamenti</span></span>
 <span id="cb22-79"><a aria-label="79"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
 <span id="cb22-80"><a aria-label="80"></a><span class="op">}</span></span>
 <span id="cb22-81"><a aria-label="81"></a></span>
