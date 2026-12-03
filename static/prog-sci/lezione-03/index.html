@@ -905,16 +905,16 @@ Cristiano De Michele
 <ol type="1">
 <li><strong>Forward</strong>: calcola e <strong>conserva</strong> <span class="math inline">\(\mathbf{z}^{(\ell)}\)</span> e <span class="math inline">\(\mathbf{a}^{(\ell)}\)</span>, per <span class="math inline">\(\ell = 1 \dots L\)</span>.</li>
 <li><strong>Ultimo strato</strong>: <span class="math inline">\(\;\boldsymbol{\delta}^{(L)} = \nabla_{\mathbf{a}}E \odot \sigma'(\mathbf{z}^{(L)})\)</span>.</li>
-<li><strong>Backward</strong>, per <span class="math inline">\(\ell = L, \dots, 1\)</span>: il gradiente dello strato, poi il segnale d’errore per quello prima:</li>
+<li><strong>Backward</strong>, per <span class="math inline">\(\ell = L, \dots, 1\)</span>: prima <span class="math inline">\(\boldsymbol{\delta}^{(\ell)}\)</span> (per <span class="math inline">\(\ell = L\)</span> dal punto 2), poi i gradienti:</li>
 </ol>
 <p><span class="math display">\[ \begin{aligned}
-\partial E/\partial\mathbf{W}^{(\ell)} &amp;= \boldsymbol{\delta}^{(\ell)}\left(\mathbf{a}^{(\ell-1)}\right)^T, \qquad \partial E/\partial\mathbf{b}^{(\ell)} = \boldsymbol{\delta}^{(\ell)} \\
-\boldsymbol{\delta}^{(\ell-1)} &amp;= \big((\mathbf{W}^{(\ell)})^T\boldsymbol{\delta}^{(\ell)}\big)\odot\sigma'\!\left(\mathbf{z}^{(\ell-1)}\right) \qquad (\ell &gt; 1)
+\boldsymbol{\delta}^{(\ell)} &amp;= \big((\mathbf{W}^{(\ell+1)})^T\boldsymbol{\delta}^{(\ell+1)}\big)\odot\sigma'\!\left(\mathbf{z}^{(\ell)}\right) \qquad (\ell &lt; L) \\
+\partial E/\partial\mathbf{W}^{(\ell)} &amp;= \boldsymbol{\delta}^{(\ell)}\left(\mathbf{a}^{(\ell-1)}\right)^T, \qquad \partial E/\partial\mathbf{b}^{(\ell)} = \boldsymbol{\delta}^{(\ell)}
 \end{aligned} \]</span></p>
 <ol start="4" type="1">
 <li><strong>Aggiornamento</strong> (SGD): <span class="math inline">\(\;\mathbf{W}^{(\ell)} \leftarrow \mathbf{W}^{(\ell)} - \eta\,\partial E/\partial\mathbf{W}^{(\ell)}\)</span> (e così <span class="math inline">\(\mathbf{b}^{(\ell)}\)</span>), per ogni <span class="math inline">\(\ell\)</span>.</li>
 </ol>
-<p>Costo: <span class="math inline">\(\mathbf{W}^T\boldsymbol{\delta}\)</span> e <span class="math inline">\(\boldsymbol{\delta}\,\mathbf{a}^T\)</span> sono di ordine <span class="math inline">\(N_\ell N_{\ell-1}\)</span>, come il forward. Perturbando un peso alla volta servirebbe un forward <em>per ogni peso</em>.</p>
+<p>Costo: <span class="math inline">\(\mathbf{W}^T\boldsymbol{\delta}\)</span> e <span class="math inline">\(\boldsymbol{\delta}\,\mathbf{a}^T\)</span> sono di ordine <span class="math inline">\(N_\ell N_{\ell-1}\)</span> come <span class="math inline">\(\mathbf{W}\mathbf{a}\)</span>: il backward costa quanto il forward. Con la derivata numerica <span class="math inline">\([E(w+\varepsilon) - E(w)]/\varepsilon\)</span> servirebbe invece un forward per ciascuno dei <span class="math inline">\(P\)</span> parametri: circa 160 000 per una rete 784 → 200 → 10.</p>
 </section>
 <section id="la-differenza-con-il-libro-di-rashid" class="slide level2 smaller">
 <h2>La differenza con il libro di Rashid</h2>
