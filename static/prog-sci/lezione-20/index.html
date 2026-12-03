@@ -938,7 +938,7 @@ Cristiano De Michele
 <li><strong>gradiente quasi nullo</strong> (tratto quasi piatto, minimo locale o punto di sella, frequente in milioni di dimensioni): rallenta fino quasi a fermarsi;</li>
 <li><strong>valle stretta</strong>: oscilla fra le pareti; con <span class="math inline">\(\eta\)</span> più piccolo smette, ma sul fondo va più piano.</li>
 </ul>
-<p>L’<strong>SGD con momentum</strong>, in breve <em>momentum</em>, tratta il vettore <span class="math inline">\(\boldsymbol\theta\)</span> dei pesi e dei bias come una particella di massa <span class="math inline">\(m\)</span> nel potenziale della loss <span class="math inline">\(E(\boldsymbol\theta)\)</span>, con attrito viscoso: <span class="math inline">\(m\ddot{\boldsymbol\theta} = -\nabla E - \gamma\dot{\boldsymbol\theta}\)</span>. La velocità accumulata attenua entrambi i limiti:</p>
+<p>Lo <strong>SGD con momentum</strong>, in breve <em>momentum</em>, tratta il vettore <span class="math inline">\(\boldsymbol\theta\)</span> dei pesi e dei bias come una particella di massa <span class="math inline">\(m\)</span> nel potenziale della loss <span class="math inline">\(E(\boldsymbol\theta)\)</span>, con attrito viscoso: <span class="math inline">\(m\ddot{\boldsymbol\theta} = -\nabla E - \gamma\dot{\boldsymbol\theta}\)</span>. La velocità accumulata attenua entrambi i limiti:</p>
 <ul>
 <li><strong>gradiente quasi nullo</strong>: dove la forza si annulla, passa oltre per inerzia; dove è debole ma costante, la velocità <span class="math inline">\(\dot{\boldsymbol\theta}\)</span> cresce fino a <span class="math inline">\(-\nabla E/\gamma\)</span>, grande con poco attrito;</li>
 <li><strong>valle stretta</strong>: la velocità compensa le spinte trasverse e somma quelle sul fondo.</li>
@@ -953,7 +953,7 @@ Cristiano De Michele
 \end{aligned} \]</span></p>
 <p>Moltiplicando la prima per <span class="math inline">\(\Delta t\)</span>, con <span class="math inline">\(\mathbf{v} = \Delta t\,\dot{\boldsymbol\theta}\)</span> lo <strong>spostamento per passo</strong> e <span class="math inline">\(n\)</span> al posto di <span class="math inline">\(t = n\,\Delta t\)</span>:</p>
 <p><span class="math display">\[ \mathbf{v}_{n+1} = \mu\,\mathbf{v}_n - \eta\,\nabla E(\boldsymbol\theta_n), \qquad \boldsymbol\theta_{n+1} = \boldsymbol\theta_n + \mathbf{v}_{n+1}, \]</span></p>
-<p>con <span class="math inline">\(\mu = 1 - \gamma\,\Delta t/m\)</span> ed <span class="math inline">\(\eta = \Delta t^2/m\)</span>: è l’<strong>SGD con momentum</strong>, con learning rate <span class="math inline">\(\eta\)</span> e <strong>coefficiente di momentum</strong> <span class="math inline">\(\mu\)</span>.</p>
+<p>con <span class="math inline">\(\mu = 1 - \gamma\,\Delta t/m\)</span> ed <span class="math inline">\(\eta = \Delta t^2/m\)</span>: è lo <strong>SGD con momentum</strong>, con learning rate <span class="math inline">\(\eta\)</span> e <strong>coefficiente di momentum</strong> <span class="math inline">\(\mu\)</span>.</p>
 </section>
 <section id="il-momentum-nelladdestramento" class="slide level2 smaller">
 <h2>Il momentum nell’addestramento</h2>
@@ -982,7 +982,7 @@ Cristiano De Michele
 <ul>
 <li><strong>Coefficiente di momentum</strong>: <span class="math inline">\(\mu\)</span> fra <span class="math inline">\(0{,}5\)</span> e <span class="math inline">\(0{,}99\)</span>, di solito fisso a <span class="math inline">\(0{,}9\)</span>.</li>
 <li><strong>Learning rate efficace</strong>: a gradiente costante la somma dei gradienti passati è una serie geometrica, <span class="math display">\[ \mathbf{v} \to -\eta\,\nabla E\,(1 + \mu + \mu^2 + \dots) = -\frac{\eta}{1-\mu}\,\nabla E , \]</span> cioè il passo dello SD con learning rate <span class="math inline">\(\eta/(1-\mu)\)</span>: dieci volte <span class="math inline">\(\eta\)</span> con <span class="math inline">\(\mu = 0{,}9\)</span>. Ridurre <span class="math inline">\(\mu\)</span> accorcia il passo ma anche la memoria, fino allo SD con <span class="math inline">\(\mu = 0\)</span>.</li>
-<li><strong>Non solo un <span class="math inline">\(\eta\)</span> più grande</strong>: nella valle stretta delle prossime slide lo SD usa lo stesso <span class="math inline">\(\eta = 0{,}075\)</span> del momentum; con <span class="math inline">\(\eta/(1-\mu) = 0{,}1875\)</span> divergerebbe, mentre il momentum converge. Il momentum fa passi lunghi lungo la direzione in cui il gradiente varia poco e resta stabile lungo quella in cui varia molto.</li>
+<li><strong>Non solo un <span class="math inline">\(\eta\)</span> più grande</strong>: nella valle stretta delle prossime slide, con <span class="math inline">\(\mu = 0{,}6\)</span>, lo SD usa lo stesso <span class="math inline">\(\eta = 0{,}075\)</span> del momentum; con <span class="math inline">\(\eta/(1-\mu) = 0{,}1875\)</span> divergerebbe, mentre il momentum converge: fa passi lunghi dove il gradiente varia poco e resta stabile dove varia molto.</li>
 </ul>
 </section>
 <section id="due-funzioni-di-prova" class="slide level2 smaller">
@@ -997,7 +997,7 @@ Cristiano De Michele
 <h2>Il momentum in casi semplici</h2>
 
 <img data-src="images/ottimizzatori_momentum.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"><ul>
-<li><strong>Tratto piatto</strong>, a sinistra: il momentum lo <strong>attraversa in una ventina di passi</strong>, lo SD dopo sessanta non è ancora arrivato. A gradiente quasi costante lo spostamento tende a <span class="math inline">\(-\eta\,\nabla E/(1-\mu)\)</span>: con <span class="math inline">\(\mu = 0{,}9\)</span>, dieci volte quello dello SD.</li>
+<li><strong>Tratto quasi piatto</strong>, a sinistra: il momentum lo <strong>attraversa in una ventina di passi</strong>, lo SD dopo sessanta non è ancora arrivato. A gradiente quasi costante lo spostamento tende a <span class="math inline">\(-\eta\,\nabla E/(1-\mu)\)</span>: con <span class="math inline">\(\mu = 0{,}9\)</span>, dieci volte quello dello SD.</li>
 <li><strong>Valle stretta</strong>, a destra: lungo il fondo il momentum <strong>accelera</strong>, come nel tratto piatto, mentre attraverso la valle le spinte, di segno alterno, si compensano nella velocità e non si accumulano. Al passo 10 (cerchi) è quasi sul minimo, lo SD a metà valle.</li>
 <li><strong>Svantaggio</strong>: supera il minimo per inerzia e oscilla intorno a esso; l’attrito smorza le oscillazioni (a sinistra, dopo il passo 20).</li>
 </ul>
@@ -1431,18 +1431,18 @@ fine</code></pre>
 </section>
 <section id="adam-in-pratica" class="slide level2 smaller">
 <h2>Adam in pratica</h2>
-<p>Il passo è il gradiente medio diviso per il suo valore assoluto tipico: rispetto all’SGD si accorcia dove il gradiente è grande o rumoroso e si allunga dove è piccolo ma costante. Ogni parametro ha di fatto il suo learning rate, e il passo è dell’ordine di <span class="math inline">\(\eta\)</span> qualunque sia la scala di <span class="math inline">\(E\)</span>.</p>
+<p>Il passo è il gradiente medio diviso per il suo valore assoluto tipico: rispetto allo SGD si accorcia dove il gradiente è grande o rumoroso e si allunga dove è piccolo ma costante. Ogni parametro ha di fatto il suo learning rate, e il passo è dell’ordine di <span class="math inline">\(\eta\)</span> qualunque sia la scala di <span class="math inline">\(E\)</span>.</p>
 <ul>
 <li><span class="math inline">\(\beta_1\)</span>, <span class="math inline">\(\beta_2\)</span>: memoria delle medie, circa <span class="math inline">\(1/(1-\beta)\)</span> passi (10 e 1000 con <span class="math inline">\(0{,}9\)</span> e <span class="math inline">\(0{,}999\)</span>); <span class="math inline">\(\epsilon \approx 10^{-8}\)</span> evita la divisione per zero; di solito <span class="math inline">\(\eta = 10^{-3}\)</span>.</li>
-<li><strong>AdamW</strong> (Loshchilov e Hutter, 2019), lo standard per le reti grandi, a ogni passo riduce un po’ i pesi (<em>weight decay</em>, <span class="math inline">\(\lambda \approx 10^{-2}\)</span>), <strong>fuori</strong> dalla divisione per <span class="math inline">\(\sqrt{\hat{\mathbf{s}}}\)</span>: <span class="math display">\[ \boldsymbol\theta \leftarrow \boldsymbol\theta - \eta\left(\frac{\hat{\mathbf{m}}}{\sqrt{\hat{\mathbf{s}}}+\epsilon} + \lambda\,\boldsymbol\theta\right) . \]</span> Così il primo termine è circa <span class="math inline">\(\eta\)</span> qualunque sia il gradiente, e la riduzione <span class="math inline">\(\eta\lambda\boldsymbol\theta\)</span> pesa allo stesso modo su tutti i pesi.</li>
+<li><strong>AdamW</strong> (Loshchilov e Hutter, 2019), lo standard per le reti grandi, a ogni passo riduce un po’ i pesi (<em>weight decay</em>, <span class="math inline">\(\lambda \approx 10^{-2}\)</span>), <strong>fuori</strong> dalla divisione per <span class="math inline">\(\sqrt{\hat{\mathbf{s}}}\)</span>: <span class="math display">\[ \boldsymbol\theta \leftarrow \boldsymbol\theta - \eta\left(\frac{\hat{\mathbf{m}}}{\sqrt{\hat{\mathbf{s}}}+\epsilon} + \lambda\,\boldsymbol\theta\right) . \]</span> Così il primo termine è dell’ordine di <span class="math inline">\(\eta\)</span> qualunque sia il gradiente, e la riduzione <span class="math inline">\(\eta\lambda\boldsymbol\theta\)</span> pesa allo stesso modo su tutti i pesi.</li>
 </ul>
 </section>
 <section id="adam-in-casi-semplici" class="slide level2 smaller">
 <h2>Adam in casi semplici</h2>
 
 <img data-src="images/ottimizzatori_adam.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"><p>Le due valli differiscono solo per il fondo, dieci volte più piatto nella seconda: lo SD rallenta, il percorso di Adam è identico, perché ogni componente del passo è divisa per il valore assoluto tipico del proprio gradiente. Anche nel tratto piatto, per lo stesso motivo, <span class="math inline">\(\hat{\mathbf{m}}/\sqrt{\hat{\mathbf{s}}} \approx 1\)</span> e il passo non si accorcia.</p>
-<p>Con due parametri, chi arriva prima fra Adam e momentum dipende dalla valle: nella prima il momentum, nella seconda Adam. In una rete i gradienti di parametri diversi possono differire di ordini di grandezza, per esempio fra il primo e l’ultimo strato: con Adam ogni parametro si sposta comunque di circa <span class="math inline">\(\eta\)</span> per passo.</p>
-<p>Adam non è fra le tracce dei progetti finali, ma si aggiunge come il momentum: una classe derivata da <code>Optimizer</code>, con le due medie per ogni matrice di pesi, senza toccare né i layer né la rete.</p>
+<p>Con due parametri, chi arriva prima fra Adam e momentum dipende dalla valle: nella prima il momentum, nella seconda Adam. In una rete i gradienti di parametri diversi possono differire di ordini di grandezza, per esempio fra il primo e l’ultimo strato: con Adam ogni parametro si sposta comunque di una quantità dell’ordine di <span class="math inline">\(\eta\)</span> per passo.</p>
+<p>Adam non è fra le tracce dei progetti finali, ma si aggiunge come il momentum: una classe derivata da <code>Optimizer</code>, con le due medie per ogni matrice di pesi e il numero di passi <span class="math inline">\(t\)</span> (dell’addestramento, non delle chiamate a <code>update</code>), senza toccare né i layer né la rete.</p>
 </section>
 <section id="il-minimo-con-i-metodi-del-libro" class="slide level2 smaller">
 <h2>Il minimo con i metodi del libro</h2>
@@ -1749,9 +1749,9 @@ Rosenbrock, gradiente coniugato: 67 passi</code></pre>
 <p>Eppure nelle reti si usano il momentum e Adam, per il costo di <span class="math inline">\(\lambda\)</span>:</p>
 <ul>
 <li>cercare il minimo lungo una direzione richiede molte valutazioni del gradiente <strong>sull’intero dataset</strong>;</li>
-<li>con un solo elemento del dataset, come nel framework, o con un mini-batch, la backpropagation dà il gradiente esatto su quegli elementi, ma è una stima rumorosa di quello sull’intero dataset.</li>
+<li>con un solo elemento, come nel framework, o con un mini-batch, la backpropagation dà il gradiente esatto su quegli elementi, ma è una stima rumorosa di quello sull’intero dataset.</li>
 </ul>
-<p>Il momentum e Adam usano solo il gradiente corrente, e <span class="math inline">\(\mathbf{v}\)</span> ne media il rumore. Il gradiente coniugato resta un riferimento quando si calcola il gradiente della funzione intera, come nella minimizzazione dell’energia di un sistema di particelle.</p>
+<p>Il momentum e Adam calcolano un gradiente per passo, e la memoria ne attenua il rumore. Il gradiente coniugato resta un riferimento quando si ha il gradiente della funzione intera, come nel minimo dell’energia di un sistema di particelle.</p>
 </section>
 <section id="con-questa-lezione-finisce-la-teoria" class="slide level2 smaller">
 <h2>Con questa lezione finisce la teoria</h2>
