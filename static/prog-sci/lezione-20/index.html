@@ -973,7 +973,7 @@ Cristiano De Michele
 <ul>
 <li>Con <span class="math inline">\(\mu &lt; 1\)</span>, cioè con l’attrito, i pesi decrescono: per <span class="math inline">\(\mu\)</span> vicino a 1, <span class="math inline">\(\mu^k = e^{k\ln\mu} \approx e^{-k(1-\mu)}\)</span>, che si riduce di un fattore <span class="math inline">\(e\)</span> in circa <span class="math inline">\(1/(1-\mu)\)</span> passi. È la <strong>memoria</strong> del momentum: circa 10 passi con <span class="math inline">\(\mu = 0{,}9\)</span>.</li>
 <li>Con <span class="math inline">\(\mu = 1\)</span>, senza attrito, i gradienti si accumulano senza fine; con <span class="math inline">\(\mu = 0\)</span> è lo SD.</li>
-<li>Nel framework <span class="math inline">\(\nabla E\)</span> è il gradiente di un solo elemento del dataset (SGD, <em>stochastic gradient descent</em>) e cambia molto da un elemento all’altro: lo spostamento, somma di circa <span class="math inline">\(1/(1-\mu)\)</span> gradienti, cambia meno. Ma il momentum si usa soprattutto per la valle stretta e il tratto piatto.</li>
+<li>Con lo SGD <span class="math inline">\(\nabla E_k\)</span>, il gradiente di un elemento, è la media sul dataset, <span class="math inline">\(\nabla E_{\text{tot}}\)</span>, più uno scarto casuale. Nello spostamento la media si somma, gli scarti in parte si compensano: con <span class="math inline">\(\mu = 0{,}9\)</span> il rumore relativo cala di circa 4 volte. Ma il momentum serve soprattutto nella valle stretta e nel tratto piatto.</li>
 </ul>
 </section>
 <section id="il-momentum-in-pratica" class="slide level2 smaller">
