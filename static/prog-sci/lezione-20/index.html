@@ -982,7 +982,15 @@ Cristiano De Michele
 <ul>
 <li><strong>Coefficiente di momentum</strong>: <span class="math inline">\(\mu\)</span> fra <span class="math inline">\(0{,}5\)</span> e <span class="math inline">\(0{,}99\)</span>, di solito fisso a <span class="math inline">\(0{,}9\)</span>.</li>
 <li><strong>Learning rate efficace</strong>: a gradiente costante la somma dei gradienti passati è una serie geometrica, <span class="math display">\[ \mathbf{v} \to -\eta\,\nabla E\,(1 + \mu + \mu^2 + \dots) = -\frac{\eta}{1-\mu}\,\nabla E , \]</span> cioè il passo dello SD con learning rate <span class="math inline">\(\eta/(1-\mu)\)</span>: dieci volte <span class="math inline">\(\eta\)</span> con <span class="math inline">\(\mu = 0{,}9\)</span>. Ridurre <span class="math inline">\(\mu\)</span> accorcia il passo ma anche la memoria, fino allo SD con <span class="math inline">\(\mu = 0\)</span>.</li>
-<li><strong>Non solo un <span class="math inline">\(\eta\)</span> più grande</strong>: nella valle stretta della figura seguente lo SD usa lo stesso <span class="math inline">\(\eta = 0{,}075\)</span> del momentum; con <span class="math inline">\(\eta/(1-\mu) = 0{,}1875\)</span> divergerebbe, mentre il momentum converge. Il momentum fa passi lunghi lungo la direzione in cui il gradiente varia poco e resta stabile lungo quella in cui varia molto.</li>
+<li><strong>Non solo un <span class="math inline">\(\eta\)</span> più grande</strong>: nella valle stretta delle prossime slide lo SD usa lo stesso <span class="math inline">\(\eta = 0{,}075\)</span> del momentum; con <span class="math inline">\(\eta/(1-\mu) = 0{,}1875\)</span> divergerebbe, mentre il momentum converge. Il momentum fa passi lunghi lungo la direzione in cui il gradiente varia poco e resta stabile lungo quella in cui varia molto.</li>
+</ul>
+</section>
+<section id="due-funzioni-di-prova" class="slide level2 smaller">
+<h2>Due funzioni di prova</h2>
+
+<img data-src="images/ottimizzatori_funzioni.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"><ul>
+<li><strong>Tratto quasi piatto</strong>, un parametro: il minimo è in <span class="math inline">\(\theta = 0\)</span>, ma da <span class="math inline">\(\theta_0 = 6\)</span> la pendenza è <span class="math inline">\(E'(6) = \tfrac{6}{4}\,e^{-9/2} \approx 0{,}017\)</span>. Lo SD con <span class="math inline">\(\eta = 1\)</span> avanza di circa <span class="math inline">\(0{,}017\)</span> per passo.</li>
+<li><strong>Valle stretta</strong>, due parametri: la curvatura è 1 lungo il fondo, in <span class="math inline">\(\theta_1\)</span>, e 25 attraverso la valle, in <span class="math inline">\(\theta_2\)</span>. Lo SD moltiplica a ogni passo <span class="math inline">\(\theta_2\)</span> per <span class="math inline">\(1 - 25\,\eta\)</span> e <span class="math inline">\(\theta_1\)</span> per <span class="math inline">\(1 - \eta\)</span>: è stabile solo con <span class="math inline">\(\eta &lt; 2/25 = 0{,}08\)</span>, e con <span class="math inline">\(\eta = 0{,}075\)</span> lungo il fondo <span class="math inline">\(\theta_1\)</span> cala solo del <span class="math inline">\(7{,}5\%\)</span> per passo.</li>
 </ul>
 </section>
 <section id="il-momentum-in-casi-semplici" class="slide level2 smaller">
