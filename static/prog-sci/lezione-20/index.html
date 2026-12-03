@@ -940,7 +940,7 @@ Cristiano De Michele
 </ul>
 <p>L’<strong>SGD con momentum</strong>, in breve <em>momentum</em>, tratta il vettore <span class="math inline">\(\boldsymbol\theta\)</span> dei pesi e dei bias come una particella di massa <span class="math inline">\(m\)</span> nel potenziale della loss <span class="math inline">\(E(\boldsymbol\theta)\)</span>, con attrito viscoso: <span class="math inline">\(m\ddot{\boldsymbol\theta} = -\nabla E - \gamma\dot{\boldsymbol\theta}\)</span>. La velocità accumulata attenua entrambi i limiti:</p>
 <ul>
-<li><strong>valle stretta</strong>: le spinte trasverse si compensano, quelle sul fondo si sommano;</li>
+<li><strong>valle stretta</strong>: la velocità compensa le spinte trasverse e somma quelle sul fondo;</li>
 <li><strong>gradiente quasi nullo</strong>: dove la forza si annulla, passa oltre per inerzia; dove è debole ma costante, la velocità <span class="math inline">\(\dot{\boldsymbol\theta}\)</span> cresce fino a <span class="math inline">\(-\nabla E/\gamma\)</span>, grande con poco attrito.</li>
 </ul>
 </section>
@@ -989,7 +989,7 @@ Cristiano De Michele
 <h2>Il momentum in figura</h2>
 
 <img data-src="images/ottimizzatori_momentum.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"><ul>
-<li><strong>Valle stretta</strong>, a sinistra: lo SD rimbalza fra le pareti; il momentum <strong>smorza le oscillazioni</strong>, perché le spinte trasverse, di segno alterno, si compensano, e scende lungo il fondo.</li>
+<li><strong>Valle stretta</strong>, a sinistra: lo SD rimbalza fra le pareti; il momentum <strong>smorza le oscillazioni</strong> in meno passi, perché le spinte trasverse, di segno alterno, si compensano nella velocità. Al passo 10 (cerchi) è quasi sul minimo: i suoi rimbalzi sembrano più larghi perché fra l’uno e l’altro avanza di più.</li>
 <li><strong>Tratto piatto</strong>, a destra: il momentum lo <strong>attraversa in una ventina di passi</strong>, lo SD dopo sessanta non è ancora arrivato. A gradiente quasi costante lo spostamento tende a <span class="math inline">\(-\eta\,\nabla E/(1-\mu)\)</span>: con <span class="math inline">\(\mu = 0{,}9\)</span>, dieci volte quello dello SD.</li>
 <li><strong>Svantaggio</strong>: supera il minimo per inerzia e oscilla intorno a esso; l’attrito smorza le oscillazioni (a destra, dopo il passo 20).</li>
 </ul>
@@ -1151,10 +1151,10 @@ momentum: 3.0079</code></pre>
 <h2>Il pattern Factory Method</h2>
 <ul>
 <li><strong>Il problema.</strong> Per rileggere una rete salvata (Laboratorio 11) si legge dal file il nome del tipo di ogni layer, <code>DenseLayer</code> o <code>SigmoidLayer</code>, seguito dai suoi dati. Il tipo si conosce solo durante l’esecuzione, ma <code>new</code> vuole il nome della classe scritto nel codice.</li>
-<li><strong>La soluzione.</strong> Una funzione o un metodo che crea l’oggetto della classe giusta e ne restituisce l’indirizzo come puntatore alla classe base: il <strong>Factory Method</strong>. Nel libro della <em>Gang of Four</em> è la variante con un parametro, che indica il tipo di oggetto da creare.</li>
+<li><strong>La soluzione.</strong> Chi ha bisogno dell’oggetto non scrive <code>new</code> con il nome della classe: lo chiede a una funzione, la <em>fabbrica</em> (<strong>Factory Method</strong>), che sceglie la classe, crea l’oggetto e lo restituisce come puntatore alla classe base. Nel libro della <em>Gang of Four</em> è la variante con un parametro, il tipo da creare.</li>
 <li><strong>Nel framework.</strong> Ogni layer ha il metodo <code>static</code> <code>create_from_stream</code> (Lezione 13), che legge i dati del layer e crea l’oggetto; <code>create_layer</code> sceglie quale chiamare in base al nome letto. Se il nome è sconosciuto, lancia un’eccezione.</li>
 </ul>
-<p>Nelle slide seguenti i layer sono ridotti all’osso: hanno solo <code>stampa</code>, per vedere quale oggetto è stato creato.</p>
+<p>Nelle slide seguenti i layer hanno solo <code>stampa</code>, per vedere quale oggetto è stato creato.</p>
 </section>
 <section id="factory-method-i-layer" class="slide level2 smaller">
 <h2>Factory Method: i layer</h2>
@@ -1432,7 +1432,8 @@ fine</code></pre>
 <section id="adam-in-figura" class="slide level2 smaller">
 <h2>Adam in figura</h2>
 
-<img data-src="images/ottimizzatori_adam.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"><p>Adam divide ogni componente del passo per l’ampiezza recente del proprio gradiente. Nella valle stretta le due direzioni avanzano con passi dello stesso ordine, circa <span class="math inline">\(\eta\)</span>: il percorso non rimbalza fra le pareti. Nel tratto piatto il gradiente è piccolissimo ma costante, quindi <span class="math inline">\(\hat{\mathbf{m}}/\sqrt{\hat{\mathbf{s}}} \approx 1\)</span> e il passo non si accorcia.</p>
+<img data-src="images/ottimizzatori_adam.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"><p>Le due valli differiscono solo per il fondo, dieci volte più piatto nella seconda: lo SD rallenta, il percorso di Adam è identico, perché ogni componente del passo è divisa per l’ampiezza recente del proprio gradiente. Nel tratto piatto <span class="math inline">\(\hat{\mathbf{m}}/\sqrt{\hat{\mathbf{s}}} \approx 1\)</span>: il passo non si accorcia.</p>
+<p>Con due parametri, chi arriva prima fra Adam e momentum dipende dalla valle: nella prima il momentum, nella seconda Adam. In una rete i gradienti di parametri diversi possono differire di ordini di grandezza, per esempio fra il primo e l’ultimo strato: Adam dà a tutti passi dell’ordine di <span class="math inline">\(\eta\)</span>.</p>
 <p>Adam non è fra le tracce dei progetti finali, ma si aggiunge come il momentum: una classe derivata da <code>Optimizer</code>, con le due medie per ogni matrice di pesi, senza toccare né i layer né la rete.</p>
 </section>
 <section id="il-minimo-con-i-metodi-del-libro" class="slide level2 smaller">
