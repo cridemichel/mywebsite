@@ -1009,7 +1009,7 @@ Cristiano De Michele
 <li><strong>ReduceLROnPlateau</strong> — reattiva: si tiene la loss di validation migliore finora, <span class="math inline">\(E_{\text{best}}\)</span>; se per <code>patience</code> epoche (per esempio 5) la loss non scende sotto <span class="math inline">\(E_{\text{best}}\,(1 - 10^{-4})\)</span>, <span class="math inline">\(\eta \leftarrow \eta/10\)</span> e si ricomincia a contare.</li>
 <li><strong>Cosine annealing</strong> — programmata: <span class="math inline">\(\eta(t) = \eta_{\min} + \tfrac{1}{2}(\eta_{\max} - \eta_{\min})\big[1 + \cos(\pi t/T)\big]\)</span> nelle epoche <span class="math inline">\(t \le T\)</span>. È mezzo periodo di coseno: <span class="math inline">\(\eta\)</span> scende sempre, più in fretta a metà.</li>
 </ul>
-<p>Il vantaggio, quando c’è, si vede nelle ultime epoche. Sono la <strong>traccia 1</strong> dei progetti; nel Laboratorio 10 lo <code>Scheduler</code> ha <span class="math inline">\(\eta\)</span> costante.</p>
+<p>Il vantaggio, quando c’è, si vede nelle ultime epoche. Sono uno dei progetti finali; nel Laboratorio 10 lo <code>Scheduler</code> ha <span class="math inline">\(\eta\)</span> costante.</p>
 </section>
 <section id="i-design-pattern" class="slide level2 smaller">
 <h2>I design pattern</h2>
@@ -1152,7 +1152,7 @@ momentum: 3.0079</code></pre>
 <li>Rimettete <code>0.5</code>. Alla riga 43 scrivete <code>Trainer t2(&amp;sd);</code>. Cosa cambia nel <code>Trainer</code>?<br>
 <span class="fragment">Niente: stampa due volte <code>1.9019</code>. Si cambia l’oggetto passato al <code>Trainer</code>, non il <code>Trainer</code>.</span></li>
 <li>Nel framework tutti i layer chiamano lo stesso ottimizzatore, con una matrice di pesi alla volta. Dove tiene le sue velocità un <code>MomentumOptimizer</code>?<br>
-<span class="fragment">In una matrice di velocità per ogni matrice di pesi, della stessa forma, che <code>update</code> deve ritrovare a ogni chiamata: è il problema della traccia 2.</span></li>
+<span class="fragment">In una matrice di velocità per ogni matrice di pesi, della stessa forma, che <code>update</code> deve ritrovare a ogni chiamata: è il problema del progetto sul momentum.</span></li>
 </ol>
 </section>
 <section id="il-pattern-factory-method" class="slide level2 smaller">
@@ -1294,7 +1294,7 @@ SigmoidLayer</code></pre>
 <li>Chi la usa non distingue un layer da una rete: è il pattern <strong>Composite</strong>. Con <code>add</code> una rete entra in un’altra rete.</li>
 </ul>
 </div></div>
-<p>Nel Laboratorio 10 il vettore diventa di <code>std::unique_ptr</code>. In PyTorch <code>nn.Sequential</code> deriva da <code>nn.Module</code>; nella traccia 14 il blocco con la somma residua <span class="math inline">\(X + F(X)\)</span> è un Composite.</p>
+<p>Nel Laboratorio 10 il vettore diventa di <code>std::unique_ptr</code>. In PyTorch <code>nn.Sequential</code> deriva da <code>nn.Module</code>; nel progetto del piccolo transformer il blocco con la somma residua <span class="math inline">\(X + F(X)\)</span> è un Composite.</p>
 </section>
 <section id="esercizio-due-file" class="slide level2 smaller">
 <h2>Esercizio: due file</h2>
@@ -1759,7 +1759,7 @@ Rosenbrock, gradiente coniugato: 67 passi</code></pre>
 <p>Cosa resta del corso:</p>
 <ul>
 <li><strong>i Laboratori 10–16</strong>, che completano il framework: le strategie dell’addestramento (10), il salvataggio della rete (11), il dataset MNIST (12), la backpropagation (13), l’addestramento con il <code>Trainer</code> (14), gli studi di prestazioni (15), il riconoscimento delle vostre cifre (16);</li>
-<li><strong>il progetto finale</strong>, scelto fra le tracce del Laboratorio 15: due partono da questa lezione, gli scheduler (traccia 1) e il momentum (traccia 2).</li>
+<li><strong>il progetto finale</strong>, scelto fra le tracce del Laboratorio 15: due partono da questa lezione: gli scheduler e il momentum.</li>
 </ul>
 </section>
 <section id="per-saperne-di-più" class="slide level2 smaller">

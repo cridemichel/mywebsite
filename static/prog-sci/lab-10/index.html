@@ -1094,9 +1094,9 @@ tanh:     -0.964028         0  0.964028</code></pre>
 <table class="caption-top">
 <colgroup>
 <col style="width: 20%">
-<col style="width: 40%">
+<col style="width: 32%">
 <col style="width: 22%">
-<col style="width: 18%">
+<col style="width: 26%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -1111,19 +1111,19 @@ tanh:     -0.964028         0  0.964028</code></pre>
 <td><code>Loss</code></td>
 <td>quanto le uscite sono lontane dal bersaglio</td>
 <td><code>MSELoss</code></td>
-<td>traccia 6</td>
+<td>softmax e cross‑entropy</td>
 </tr>
 <tr class="even">
 <td><code>Optimizer</code></td>
 <td>come si aggiornano i pesi</td>
 <td><code>SDOptimizer</code></td>
-<td>traccia 2</td>
+<td>momentum</td>
 </tr>
 <tr class="odd">
 <td><code>Scheduler</code></td>
 <td>il learning rate di ogni epoca</td>
 <td><code>fixedScheduler</code></td>
-<td>traccia 1</td>
+<td>scheduler dinamici</td>
 </tr>
 </tbody>
 </table>
@@ -1270,7 +1270,7 @@ tanh:     -0.964028         0  0.964028</code></pre>
 <p><code>prova_scheduler</code> crea un <code>SDOptimizer</code> con learning rate 0,1 e uno scheduler fisso con 0,05:</p>
 <pre><code>Current learning rate is 0.05
 lr dell'ottimizzatore: 0.05</code></pre>
-<p>Il costruttore dello scheduler ha imposto il suo learning rate all’ottimizzatore. <code>step</code>, già scritto, stampa il learning rate a ogni epoca e non lo cambia: uno scheduler che lo diminuisce lungo l’addestramento è la traccia 1 dei progetti finali.</p>
+<p>Il costruttore dello scheduler ha imposto il suo learning rate all’ottimizzatore. <code>step</code>, già scritto, stampa il learning rate a ogni epoca e non lo cambia: uno scheduler che lo diminuisce lungo l’addestramento è uno dei progetti finali.</p>
 </section>
 <section id="task-7-la-funzione-addestra" class="slide level2 smaller">
 <h2>Task 7: la funzione <code>addestra</code></h2>
