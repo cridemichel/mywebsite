@@ -934,7 +934,7 @@ tanh: min -0.93399, max 0.688687</code></pre>
 <section id="task-1-i-file-del-laboratorio-09" class="slide level2 smaller scrollable">
 <h2>Task 1: i file del Laboratorio 09</h2>
 <p><strong>Scopo:</strong> sostituire le classi del Laboratorio 08 con le versioni template, tutte negli header.</p>
-<p><strong>Chi ha completato il Laboratorio 08</strong> lavora nella cartella del suo progetto; chi no, segue la slide «Task 1: chi riparte dalla soluzione».</p>
+<p><strong>Chi non ha completato il Laboratorio 08</strong> passa alla slide «Task 1: chi riparte dalla soluzione».</p>
 <ol type="1">
 <li>Fate una copia della cartella del progetto, o un commit: oggi cambiano quasi tutti i file.</li>
 <li>Scaricate <a href="file-laboratorio-09.zip" download="file-laboratorio-09.zip"><code>file-laboratorio-09.zip</code></a>, estraetelo e copiate nella cartella del progetto i sei file che contiene, al posto di quelli con lo stesso nome: <code>eigen_wrap.hpp</code>, <code>layer.hpp</code>, <code>parametricLayer.hpp</code>, <code>activation_layers.hpp</code>, <code>sequential.hpp</code>, <code>main.cpp</code>.</li>
@@ -979,11 +979,12 @@ tanh: min -0.93399, max 0.688687</code></pre>
 </section>
 <section id="task-1-chi-riparte-dalla-soluzione" class="slide level2 smaller scrollable">
 <h2>Task 1: chi riparte dalla soluzione</h2>
-<p>Si parte dalla soluzione del Laboratorio 08, al posto del proprio progetto:</p>
+<p>Per chi non ha completato il Laboratorio 08:</p>
 <ol type="1">
-<li><p>Scaricate <a href="../lab-08/soluzioni-lab-08.zip" download="soluzioni-lab-08.zip"><code>soluzioni-lab-08.zip</code></a> ed estraetelo: si crea la cartella <code>soluzioni-lab-08</code>, che da oggi è la cartella del progetto.</p></li>
-<li><p>Dentro <code>soluzioni-lab-08</code> fate i punti 2–4 del Task 1: i sei file nuovi, i tre <code>.cpp</code> da cancellare, la riga di <code>add_executable</code>.</p></li>
-<li><p>Dalla cartella <code>soluzioni-lab-08</code>, la prima volta, configurate, compilate ed eseguite:</p>
+<li><p>Rinominate la vostra cartella <code>basic_neural_plusplus</code>, se c’è, in <code>basic_neural_plusplus_vecchia</code>: resta come copia.</p></li>
+<li><p>Scaricate <a href="../lab-08/soluzioni-lab-08.zip" download="soluzioni-lab-08.zip"><code>soluzioni-lab-08.zip</code></a> ed estraetelo; la cartella <code>soluzioni-lab-08</code> che si crea, rinominata <code>basic_neural_plusplus</code>, da oggi è il progetto.</p></li>
+<li><p>Dentro <code>basic_neural_plusplus</code> fate i punti 2–4 del Task 1: i sei file nuovi, i tre <code>.cpp</code> da cancellare, la riga di <code>add_executable</code>.</p></li>
+<li><p>Dalla cartella <code>basic_neural_plusplus</code>, la prima volta, configurate, compilate ed eseguite:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a aria-label="1"></a><span class="fu">cmake</span> <span class="at">-B</span> build <span class="kw">&amp;&amp;</span> <span class="fu">cmake</span> <span class="at">--build</span> build <span class="kw">&amp;&amp;</span> <span class="ex">./build/basic_neural</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div></li>
 </ol>
 <p>Da qui si prosegue come gli altri, dal Task 2.</p>
