@@ -995,6 +995,7 @@ tanh:     -0.964028         0  0.964028</code></pre>
 <section id="task-1-i-file-del-laboratorio-10" class="slide level2 smaller scrollable">
 <h2>Task 1: i file del Laboratorio 10</h2>
 <p><strong>Scopo:</strong> aggiungere al progetto le tre strategie e il <code>main</code> di oggi.</p>
+<p><strong>Chi ha completato il Laboratorio 09</strong> lavora nella cartella del suo progetto; chi no, segue la slide «Task 1: chi riparte dalla soluzione».</p>
 <ol type="1">
 <li><p>Fate una copia della cartella del progetto, o un commit.</p></li>
 <li><p>Scaricate <a href="file-laboratorio-10.zip" download="file-laboratorio-10.zip"><code>file-laboratorio-10.zip</code></a>, estraetelo e copiate nella cartella del progetto i cinque file che contiene: <code>sequential.hpp</code> e <code>main.cpp</code> al posto dei vostri, e i nuovi <code>loss.hpp</code>, <code>optimizers.hpp</code> e <code>schedulers.hpp</code>.</p></li>
@@ -1004,6 +1005,17 @@ tanh:     -0.964028         0  0.964028</code></pre>
 </ol>
 <p><code>sequential.hpp</code> è quello della soluzione del Laboratorio 09, con i commenti del Task 2; <code>main.cpp</code> contiene le prove di oggi, con le chiamate dei Task 4–8 commentate.</p>
 </section>
+<section id="task-1-chi-riparte-dalla-soluzione" class="slide level2 smaller scrollable">
+<h2>Task 1: chi riparte dalla soluzione</h2>
+<p>Si parte dalla soluzione del Laboratorio 09, al posto del proprio progetto:</p>
+<ol type="1">
+<li><p>Scaricate <a href="../lab-09/soluzioni-lab-09.zip" download="soluzioni-lab-09.zip"><code>soluzioni-lab-09.zip</code></a> ed estraetelo: si crea la cartella <code>soluzioni-lab-09</code>, che da oggi è la cartella del progetto.</p></li>
+<li><p>Estraete <a href="file-laboratorio-10.zip" download="file-laboratorio-10.zip"><code>file-laboratorio-10.zip</code></a> <strong>dentro</strong> <code>soluzioni-lab-09</code>, sostituendo i file con lo stesso nome. Estratti in un’altra cartella, i file nuovi non fanno parte del progetto.</p></li>
+<li><p>Dalla cartella <code>soluzioni-lab-09</code>, la prima volta, configurate, compilate ed eseguite:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a aria-label="1"></a><span class="fu">cmake</span> <span class="at">-B</span> build <span class="kw">&amp;&amp;</span> <span class="fu">cmake</span> <span class="at">--build</span> build <span class="kw">&amp;&amp;</span> <span class="ex">./build/basic_neural</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div></li>
+</ol>
+<p>Da qui si prosegue come gli altri, dal Task 2.</p>
+</section>
 <section id="task-2-sequential.hpp" class="slide level2 smaller">
 <h2>Task 2: <code>sequential.hpp</code></h2>
 <p><strong>Scopo:</strong> la rete possiede i layer con <code>std::unique_ptr</code>, senza distruttore né <code>delete</code>.</p>
@@ -1011,22 +1023,22 @@ tanh:     -0.964028         0  0.964028</code></pre>
 <div class="code-with-filename-file">
 <pre><strong>sequential.hpp</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11" data-filename="sequential.hpp" data-startfrom="18"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp" style="counter-reset: source-line 17;"><span id="cb11-18"><a aria-label="18"></a><span class="kw">template</span> <span class="op">&lt;</span><span class="kw">typename</span> ntype<span class="op">&gt;</span></span>
-<span id="cb11-19"><a aria-label="19"></a><span class="kw">class</span> Sequential <span class="op">:</span> <span class="kw">public</span> Layer<span class="op">&lt;</span>ntype<span class="op">&gt;</span> <span class="op">{</span></span>
-<span id="cb11-20"><a aria-label="20"></a><span class="kw">private</span><span class="op">:</span></span>
-<span id="cb11-21"><a aria-label="21"></a>    <span class="bu">std::</span>vector<span class="op">&lt;</span>Layer<span class="op">&lt;</span>ntype<span class="op">&gt;*&gt;</span> layers<span class="op">;</span>   <span class="co">// i layer, creati con new</span></span>
-<span id="cb11-22"><a aria-label="22"></a></span>
-<span id="cb11-23"><a aria-label="23"></a><span class="kw">public</span><span class="op">:</span></span>
-<span id="cb11-24"><a aria-label="24"></a>    Sequential<span class="op">()</span> <span class="op">{}</span></span>
-<span id="cb11-25"><a aria-label="25"></a>    <span class="op">~</span>Sequential<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb11-26"><a aria-label="26"></a>        <span class="cf">for</span> <span class="op">(</span>Layer<span class="op">&lt;</span>ntype<span class="op">&gt;*</span> l <span class="op">:</span> layers<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb11-27"><a aria-label="27"></a>            <span class="kw">delete</span> l<span class="op">;</span></span>
-<span id="cb11-28"><a aria-label="28"></a>        <span class="op">}</span></span>
-<span id="cb11-29"><a aria-label="29"></a>    <span class="op">}</span></span>
-<span id="cb11-30"><a aria-label="30"></a>    Sequential<span class="op">(</span><span class="at">const</span> Sequential<span class="op">&amp;)</span> <span class="op">=</span> <span class="kw">delete</span><span class="op">;</span>              <span class="co">// copia vietata</span></span>
-<span id="cb11-31"><a aria-label="31"></a>    Sequential<span class="op">&amp;</span> <span class="kw">operator</span><span class="op">=(</span><span class="at">const</span> Sequential<span class="op">&amp;)</span> <span class="op">=</span> <span class="kw">delete</span><span class="op">;</span>   <span class="co">// assegnamento vietato</span></span>
-<span id="cb11-32"><a aria-label="32"></a></span>
-<span id="cb11-33"><a aria-label="33"></a>    <span class="dt">void</span> add<span class="op">(</span>Layer<span class="op">&lt;</span>ntype<span class="op">&gt;*</span> layer<span class="op">)</span> <span class="op">{</span> layers<span class="op">.</span>push_back<span class="op">(</span>layer<span class="op">);</span> <span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12" data-filename="sequential.hpp" data-startfrom="18"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp" style="counter-reset: source-line 17;"><span id="cb12-18"><a aria-label="18"></a><span class="kw">template</span> <span class="op">&lt;</span><span class="kw">typename</span> ntype<span class="op">&gt;</span></span>
+<span id="cb12-19"><a aria-label="19"></a><span class="kw">class</span> Sequential <span class="op">:</span> <span class="kw">public</span> Layer<span class="op">&lt;</span>ntype<span class="op">&gt;</span> <span class="op">{</span></span>
+<span id="cb12-20"><a aria-label="20"></a><span class="kw">private</span><span class="op">:</span></span>
+<span id="cb12-21"><a aria-label="21"></a>    <span class="bu">std::</span>vector<span class="op">&lt;</span>Layer<span class="op">&lt;</span>ntype<span class="op">&gt;*&gt;</span> layers<span class="op">;</span>   <span class="co">// i layer, creati con new</span></span>
+<span id="cb12-22"><a aria-label="22"></a></span>
+<span id="cb12-23"><a aria-label="23"></a><span class="kw">public</span><span class="op">:</span></span>
+<span id="cb12-24"><a aria-label="24"></a>    Sequential<span class="op">()</span> <span class="op">{}</span></span>
+<span id="cb12-25"><a aria-label="25"></a>    <span class="op">~</span>Sequential<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb12-26"><a aria-label="26"></a>        <span class="cf">for</span> <span class="op">(</span>Layer<span class="op">&lt;</span>ntype<span class="op">&gt;*</span> l <span class="op">:</span> layers<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb12-27"><a aria-label="27"></a>            <span class="kw">delete</span> l<span class="op">;</span></span>
+<span id="cb12-28"><a aria-label="28"></a>        <span class="op">}</span></span>
+<span id="cb12-29"><a aria-label="29"></a>    <span class="op">}</span></span>
+<span id="cb12-30"><a aria-label="30"></a>    Sequential<span class="op">(</span><span class="at">const</span> Sequential<span class="op">&amp;)</span> <span class="op">=</span> <span class="kw">delete</span><span class="op">;</span>              <span class="co">// copia vietata</span></span>
+<span id="cb12-31"><a aria-label="31"></a>    Sequential<span class="op">&amp;</span> <span class="kw">operator</span><span class="op">=(</span><span class="at">const</span> Sequential<span class="op">&amp;)</span> <span class="op">=</span> <span class="kw">delete</span><span class="op">;</span>   <span class="co">// assegnamento vietato</span></span>
+<span id="cb12-32"><a aria-label="32"></a></span>
+<span id="cb12-33"><a aria-label="33"></a>    <span class="dt">void</span> add<span class="op">(</span>Layer<span class="op">&lt;</span>ntype<span class="op">&gt;*</span> layer<span class="op">)</span> <span class="op">{</span> layers<span class="op">.</span>push_back<span class="op">(</span>layer<span class="op">);</span> <span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><strong>Da scrivere:</strong> le modifiche dei commenti alle righe 8–17, compreso il <code>for</code> del <code>forward</code> (riga&nbsp;41), spiegate nella slide seguente: è la rete con <code>std::unique_ptr</code> della Lezione 17.</p>
 </section>
@@ -1058,20 +1070,20 @@ tanh:     -0.964028         0  0.964028</code></pre>
 <div class="code-with-filename-file">
 <pre><strong>main.cpp</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12" data-filename="main.cpp" data-startfrom="12"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp" style="counter-reset: source-line 11;"><span id="cb12-12"><a aria-label="12"></a><span class="co">// Laboratorio 10, Task 3: la rete del Laboratorio 09, con std::make_unique</span></span>
-<span id="cb12-13"><a aria-label="13"></a><span class="co">// da completare: al posto di ogni new, std::make_unique (Lezione 17); togliete // davanti a size()</span></span>
-<span id="cb12-14"><a aria-label="14"></a><span class="dt">void</span> prova_rete<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb12-15"><a aria-label="15"></a>    Sequential<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;</span> rete<span class="op">;</span></span>
-<span id="cb12-16"><a aria-label="16"></a>    rete<span class="op">.</span>add<span class="op">(</span><span class="kw">new</span> DenseLayer<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;(</span><span class="dv">128</span><span class="op">,</span> <span class="dv">784</span><span class="op">));</span></span>
-<span id="cb12-17"><a aria-label="17"></a>    rete<span class="op">.</span>add<span class="op">(</span><span class="kw">new</span> SigmoidLayer<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;());</span></span>
-<span id="cb12-18"><a aria-label="18"></a>    rete<span class="op">.</span>add<span class="op">(</span><span class="kw">new</span> DenseLayer<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;(</span><span class="dv">10</span><span class="op">,</span> <span class="dv">128</span><span class="op">,</span> InitType<span class="op">::</span>XAVIER<span class="op">,</span> DistroType<span class="op">::</span>UNIFORM<span class="op">));</span></span>
-<span id="cb12-19"><a aria-label="19"></a>    rete<span class="op">.</span>add<span class="op">(</span><span class="kw">new</span> TanhLayer<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;());</span></span>
-<span id="cb12-20"><a aria-label="20"></a>    <span class="co">// std::cout &lt;&lt; "rete: " &lt;&lt; rete.size() &lt;&lt; " layer" &lt;&lt; std::endl;</span></span>
-<span id="cb12-21"><a aria-label="21"></a>    Matrix<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;</span> x <span class="op">=</span> Matrix<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;::</span>Ones<span class="op">(</span><span class="dv">784</span><span class="op">,</span> <span class="dv">1</span><span class="op">);</span></span>
-<span id="cb12-22"><a aria-label="22"></a>    Matrix<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;&amp;</span> y <span class="op">=</span> rete<span class="op">.</span>forward<span class="op">(</span>x<span class="op">);</span></span>
-<span id="cb12-23"><a aria-label="23"></a>    <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"rete: uscita "</span> <span class="op">&lt;&lt;</span> y<span class="op">.</span>rows<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="st">" x "</span> <span class="op">&lt;&lt;</span> y<span class="op">.</span>cols<span class="op">()</span></span>
-<span id="cb12-24"><a aria-label="24"></a>              <span class="op">&lt;&lt;</span> <span class="st">", min "</span> <span class="op">&lt;&lt;</span> y<span class="op">.</span>minCoeff<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="st">", max "</span> <span class="op">&lt;&lt;</span> y<span class="op">.</span>maxCoeff<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl<span class="op">;</span></span>
-<span id="cb12-25"><a aria-label="25"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13" data-filename="main.cpp" data-startfrom="12"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp" style="counter-reset: source-line 11;"><span id="cb13-12"><a aria-label="12"></a><span class="co">// Laboratorio 10, Task 3: la rete del Laboratorio 09, con std::make_unique</span></span>
+<span id="cb13-13"><a aria-label="13"></a><span class="co">// da completare: al posto di ogni new, std::make_unique (Lezione 17); togliete // davanti a size()</span></span>
+<span id="cb13-14"><a aria-label="14"></a><span class="dt">void</span> prova_rete<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb13-15"><a aria-label="15"></a>    Sequential<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;</span> rete<span class="op">;</span></span>
+<span id="cb13-16"><a aria-label="16"></a>    rete<span class="op">.</span>add<span class="op">(</span><span class="kw">new</span> DenseLayer<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;(</span><span class="dv">128</span><span class="op">,</span> <span class="dv">784</span><span class="op">));</span></span>
+<span id="cb13-17"><a aria-label="17"></a>    rete<span class="op">.</span>add<span class="op">(</span><span class="kw">new</span> SigmoidLayer<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;());</span></span>
+<span id="cb13-18"><a aria-label="18"></a>    rete<span class="op">.</span>add<span class="op">(</span><span class="kw">new</span> DenseLayer<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;(</span><span class="dv">10</span><span class="op">,</span> <span class="dv">128</span><span class="op">,</span> InitType<span class="op">::</span>XAVIER<span class="op">,</span> DistroType<span class="op">::</span>UNIFORM<span class="op">));</span></span>
+<span id="cb13-19"><a aria-label="19"></a>    rete<span class="op">.</span>add<span class="op">(</span><span class="kw">new</span> TanhLayer<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;());</span></span>
+<span id="cb13-20"><a aria-label="20"></a>    <span class="co">// std::cout &lt;&lt; "rete: " &lt;&lt; rete.size() &lt;&lt; " layer" &lt;&lt; std::endl;</span></span>
+<span id="cb13-21"><a aria-label="21"></a>    Matrix<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;</span> x <span class="op">=</span> Matrix<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;::</span>Ones<span class="op">(</span><span class="dv">784</span><span class="op">,</span> <span class="dv">1</span><span class="op">);</span></span>
+<span id="cb13-22"><a aria-label="22"></a>    Matrix<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;&amp;</span> y <span class="op">=</span> rete<span class="op">.</span>forward<span class="op">(</span>x<span class="op">);</span></span>
+<span id="cb13-23"><a aria-label="23"></a>    <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"rete: uscita "</span> <span class="op">&lt;&lt;</span> y<span class="op">.</span>rows<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="st">" x "</span> <span class="op">&lt;&lt;</span> y<span class="op">.</span>cols<span class="op">()</span></span>
+<span id="cb13-24"><a aria-label="24"></a>              <span class="op">&lt;&lt;</span> <span class="st">", min "</span> <span class="op">&lt;&lt;</span> y<span class="op">.</span>minCoeff<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="st">", max "</span> <span class="op">&lt;&lt;</span> y<span class="op">.</span>maxCoeff<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl<span class="op">;</span></span>
+<span id="cb13-25"><a aria-label="25"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><strong>Da scrivere:</strong> al posto di ogni <code>rete.add(new X(...))</code>, <code>rete.add(std::make_unique&lt;X&gt;(...))</code>, con gli stessi argomenti (Lezione 17); poi togliete <code>//</code> davanti alla riga con <code>rete.size()</code>. Stampa <code>rete: 4 layer</code> e la riga di prima, senza <code>new</code> né <code>delete</code>.</p>
 </section>
@@ -1136,23 +1148,23 @@ tanh:     -0.964028         0  0.964028</code></pre>
 <div class="code-with-filename-file">
 <pre><strong>loss.hpp</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13" data-filename="loss.hpp" data-startfrom="19"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp" style="counter-reset: source-line 18;"><span id="cb13-19"><a aria-label="19"></a><span class="co">// E = somma dei (p - t)^2 sulle uscite; il gradiente e' 2 (p - t)</span></span>
-<span id="cb13-20"><a aria-label="20"></a><span class="kw">template</span> <span class="op">&lt;</span><span class="kw">typename</span> ntype<span class="op">&gt;</span></span>
-<span id="cb13-21"><a aria-label="21"></a><span class="kw">class</span> MSELoss <span class="op">:</span> <span class="kw">public</span> Loss<span class="op">&lt;</span>ntype<span class="op">&gt;</span> <span class="op">{</span></span>
-<span id="cb13-22"><a aria-label="22"></a>    Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;</span> d_loss<span class="op">;</span>   <span class="co">// il gradiente, calcolato da backward</span></span>
-<span id="cb13-23"><a aria-label="23"></a></span>
-<span id="cb13-24"><a aria-label="24"></a><span class="kw">public</span><span class="op">:</span></span>
-<span id="cb13-25"><a aria-label="25"></a>    ntype forward<span class="op">(</span><span class="at">const</span> Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> predictions<span class="op">,</span></span>
-<span id="cb13-26"><a aria-label="26"></a>                  <span class="at">const</span> Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> targets<span class="op">)</span> <span class="kw">override</span> <span class="op">{</span></span>
-<span id="cb13-27"><a aria-label="27"></a>        <span class="co">// Task 4, da completare: la somma dei quadrati degli elementi di predictions - targets</span></span>
-<span id="cb13-28"><a aria-label="28"></a>        <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb13-29"><a aria-label="29"></a>    <span class="op">}</span></span>
-<span id="cb13-30"><a aria-label="30"></a>    <span class="at">const</span> Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> backward<span class="op">(</span><span class="at">const</span> Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> predictions<span class="op">,</span></span>
-<span id="cb13-31"><a aria-label="31"></a>                                  <span class="at">const</span> Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> targets<span class="op">)</span> <span class="kw">override</span> <span class="op">{</span></span>
-<span id="cb13-32"><a aria-label="32"></a>        <span class="co">// Task 4, da completare: in d_loss, 2 per (predictions - targets)</span></span>
-<span id="cb13-33"><a aria-label="33"></a>        <span class="cf">return</span> d_loss<span class="op">;</span></span>
-<span id="cb13-34"><a aria-label="34"></a>    <span class="op">}</span></span>
-<span id="cb13-35"><a aria-label="35"></a><span class="op">};</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14" data-filename="loss.hpp" data-startfrom="19"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp" style="counter-reset: source-line 18;"><span id="cb14-19"><a aria-label="19"></a><span class="co">// E = somma dei (p - t)^2 sulle uscite; il gradiente e' 2 (p - t)</span></span>
+<span id="cb14-20"><a aria-label="20"></a><span class="kw">template</span> <span class="op">&lt;</span><span class="kw">typename</span> ntype<span class="op">&gt;</span></span>
+<span id="cb14-21"><a aria-label="21"></a><span class="kw">class</span> MSELoss <span class="op">:</span> <span class="kw">public</span> Loss<span class="op">&lt;</span>ntype<span class="op">&gt;</span> <span class="op">{</span></span>
+<span id="cb14-22"><a aria-label="22"></a>    Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;</span> d_loss<span class="op">;</span>   <span class="co">// il gradiente, calcolato da backward</span></span>
+<span id="cb14-23"><a aria-label="23"></a></span>
+<span id="cb14-24"><a aria-label="24"></a><span class="kw">public</span><span class="op">:</span></span>
+<span id="cb14-25"><a aria-label="25"></a>    ntype forward<span class="op">(</span><span class="at">const</span> Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> predictions<span class="op">,</span></span>
+<span id="cb14-26"><a aria-label="26"></a>                  <span class="at">const</span> Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> targets<span class="op">)</span> <span class="kw">override</span> <span class="op">{</span></span>
+<span id="cb14-27"><a aria-label="27"></a>        <span class="co">// Task 4, da completare: la somma dei quadrati degli elementi di predictions - targets</span></span>
+<span id="cb14-28"><a aria-label="28"></a>        <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb14-29"><a aria-label="29"></a>    <span class="op">}</span></span>
+<span id="cb14-30"><a aria-label="30"></a>    <span class="at">const</span> Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> backward<span class="op">(</span><span class="at">const</span> Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> predictions<span class="op">,</span></span>
+<span id="cb14-31"><a aria-label="31"></a>                                  <span class="at">const</span> Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> targets<span class="op">)</span> <span class="kw">override</span> <span class="op">{</span></span>
+<span id="cb14-32"><a aria-label="32"></a>        <span class="co">// Task 4, da completare: in d_loss, 2 per (predictions - targets)</span></span>
+<span id="cb14-33"><a aria-label="33"></a>        <span class="cf">return</span> d_loss<span class="op">;</span></span>
+<span id="cb14-34"><a aria-label="34"></a>    <span class="op">}</span></span>
+<span id="cb14-35"><a aria-label="35"></a><span class="op">};</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><strong>Da scrivere:</strong> i due corpi. Con Eigen la somma dei quadrati è <code>.array().square().sum()</code> della differenza. <code>backward</code> scrive il gradiente in <code>d_loss</code> e ne restituisce un reference, come <code>forward</code> con <code>outputs</code>. Poi togliete <code>//</code> davanti a <code>prova_loss();</code>.</p>
 </section>
@@ -1170,19 +1182,19 @@ tanh:     -0.964028         0  0.964028</code></pre>
 <div class="code-with-filename-file">
 <pre><strong>optimizers.hpp</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15" data-filename="optimizers.hpp" data-startfrom="18"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp" style="counter-reset: source-line 17;"><span id="cb15-18"><a aria-label="18"></a><span class="co">// la discesa del gradiente con passo fisso: param -= lr * grad</span></span>
-<span id="cb15-19"><a aria-label="19"></a><span class="kw">template</span> <span class="op">&lt;</span><span class="kw">typename</span> ntype<span class="op">&gt;</span></span>
-<span id="cb15-20"><a aria-label="20"></a><span class="kw">class</span> SDOptimizer <span class="op">:</span> <span class="kw">public</span> Optimizer<span class="op">&lt;</span>ntype<span class="op">&gt;</span> <span class="op">{</span></span>
-<span id="cb15-21"><a aria-label="21"></a>    ntype lr<span class="op">;</span></span>
-<span id="cb15-22"><a aria-label="22"></a></span>
-<span id="cb15-23"><a aria-label="23"></a><span class="kw">public</span><span class="op">:</span></span>
-<span id="cb15-24"><a aria-label="24"></a>    SDOptimizer<span class="op">(</span>ntype learning_rate <span class="op">=</span> <span class="fl">0.01</span><span class="op">)</span> <span class="op">:</span> lr<span class="op">(</span>learning_rate<span class="op">)</span> <span class="op">{}</span></span>
-<span id="cb15-25"><a aria-label="25"></a>    <span class="co">// Task 5, da completare: set_lr assegna new_lr a lr, get_lr restituisce lr,</span></span>
-<span id="cb15-26"><a aria-label="26"></a>    <span class="co">// update fa un passo di discesa del gradiente su param</span></span>
-<span id="cb15-27"><a aria-label="27"></a>    <span class="dt">void</span> set_lr<span class="op">(</span>ntype new_lr<span class="op">)</span> <span class="kw">override</span> <span class="op">{}</span></span>
-<span id="cb15-28"><a aria-label="28"></a>    ntype get_lr<span class="op">()</span> <span class="kw">override</span> <span class="op">{</span> <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span> <span class="op">}</span></span>
-<span id="cb15-29"><a aria-label="29"></a>    <span class="dt">void</span> update<span class="op">(</span>Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> param<span class="op">,</span> <span class="at">const</span> Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> grad<span class="op">)</span> <span class="kw">override</span> <span class="op">{}</span></span>
-<span id="cb15-30"><a aria-label="30"></a><span class="op">};</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16" data-filename="optimizers.hpp" data-startfrom="18"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp" style="counter-reset: source-line 17;"><span id="cb16-18"><a aria-label="18"></a><span class="co">// la discesa del gradiente con passo fisso: param -= lr * grad</span></span>
+<span id="cb16-19"><a aria-label="19"></a><span class="kw">template</span> <span class="op">&lt;</span><span class="kw">typename</span> ntype<span class="op">&gt;</span></span>
+<span id="cb16-20"><a aria-label="20"></a><span class="kw">class</span> SDOptimizer <span class="op">:</span> <span class="kw">public</span> Optimizer<span class="op">&lt;</span>ntype<span class="op">&gt;</span> <span class="op">{</span></span>
+<span id="cb16-21"><a aria-label="21"></a>    ntype lr<span class="op">;</span></span>
+<span id="cb16-22"><a aria-label="22"></a></span>
+<span id="cb16-23"><a aria-label="23"></a><span class="kw">public</span><span class="op">:</span></span>
+<span id="cb16-24"><a aria-label="24"></a>    SDOptimizer<span class="op">(</span>ntype learning_rate <span class="op">=</span> <span class="fl">0.01</span><span class="op">)</span> <span class="op">:</span> lr<span class="op">(</span>learning_rate<span class="op">)</span> <span class="op">{}</span></span>
+<span id="cb16-25"><a aria-label="25"></a>    <span class="co">// Task 5, da completare: set_lr assegna new_lr a lr, get_lr restituisce lr,</span></span>
+<span id="cb16-26"><a aria-label="26"></a>    <span class="co">// update fa un passo di discesa del gradiente su param</span></span>
+<span id="cb16-27"><a aria-label="27"></a>    <span class="dt">void</span> set_lr<span class="op">(</span>ntype new_lr<span class="op">)</span> <span class="kw">override</span> <span class="op">{}</span></span>
+<span id="cb16-28"><a aria-label="28"></a>    ntype get_lr<span class="op">()</span> <span class="kw">override</span> <span class="op">{</span> <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span> <span class="op">}</span></span>
+<span id="cb16-29"><a aria-label="29"></a>    <span class="dt">void</span> update<span class="op">(</span>Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> param<span class="op">,</span> <span class="at">const</span> Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> grad<span class="op">)</span> <span class="kw">override</span> <span class="op">{}</span></span>
+<span id="cb16-30"><a aria-label="30"></a><span class="op">};</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><strong>Da scrivere:</strong> i tre corpi, di una riga ciascuno; <code>update</code> è <code>param -= lr * grad;</code>. Poi togliete <code>//</code> davanti a <code>prova_ottimizzatore();</code>: stampa <code>w(0,0) = 0.9, lr = 0.1</code>.</p>
 </section>
@@ -1192,17 +1204,17 @@ tanh:     -0.964028         0  0.964028</code></pre>
 <div class="code-with-filename-file">
 <pre><strong>optimizers.hpp</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16" data-filename="optimizers.hpp" data-startfrom="6"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp" style="counter-reset: source-line 5;"><span id="cb16-6"><a aria-label="6"></a><span class="co">// l'ottimizzatore: come si aggiornano i parametri (Lezione 20)</span></span>
-<span id="cb16-7"><a aria-label="7"></a><span class="kw">template</span> <span class="op">&lt;</span><span class="kw">typename</span> ntype<span class="op">&gt;</span></span>
-<span id="cb16-8"><a aria-label="8"></a><span class="kw">class</span> Optimizer <span class="op">{</span></span>
-<span id="cb16-9"><a aria-label="9"></a><span class="kw">public</span><span class="op">:</span></span>
-<span id="cb16-10"><a aria-label="10"></a>    <span class="kw">virtual</span> <span class="op">~</span>Optimizer<span class="op">()</span> <span class="op">=</span> <span class="cf">default</span><span class="op">;</span></span>
-<span id="cb16-11"><a aria-label="11"></a>    <span class="kw">virtual</span> <span class="dt">void</span> step<span class="op">()</span> <span class="op">{}</span>             <span class="co">// dopo l'aggiornamento di tutti i layer (Laboratorio 13)</span></span>
-<span id="cb16-12"><a aria-label="12"></a>    <span class="kw">virtual</span> <span class="dt">void</span> set_lr<span class="op">(</span>ntype new_lr<span class="op">)</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb16-13"><a aria-label="13"></a>    <span class="kw">virtual</span> ntype get_lr<span class="op">()</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb16-14"><a aria-label="14"></a>    <span class="co">// aggiorna un parametro, dato il suo gradiente</span></span>
-<span id="cb16-15"><a aria-label="15"></a>    <span class="kw">virtual</span> <span class="dt">void</span> update<span class="op">(</span>Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> param<span class="op">,</span> <span class="at">const</span> Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> grad<span class="op">)</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb16-16"><a aria-label="16"></a><span class="op">};</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17" data-filename="optimizers.hpp" data-startfrom="6"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp" style="counter-reset: source-line 5;"><span id="cb17-6"><a aria-label="6"></a><span class="co">// l'ottimizzatore: come si aggiornano i parametri (Lezione 20)</span></span>
+<span id="cb17-7"><a aria-label="7"></a><span class="kw">template</span> <span class="op">&lt;</span><span class="kw">typename</span> ntype<span class="op">&gt;</span></span>
+<span id="cb17-8"><a aria-label="8"></a><span class="kw">class</span> Optimizer <span class="op">{</span></span>
+<span id="cb17-9"><a aria-label="9"></a><span class="kw">public</span><span class="op">:</span></span>
+<span id="cb17-10"><a aria-label="10"></a>    <span class="kw">virtual</span> <span class="op">~</span>Optimizer<span class="op">()</span> <span class="op">=</span> <span class="cf">default</span><span class="op">;</span></span>
+<span id="cb17-11"><a aria-label="11"></a>    <span class="kw">virtual</span> <span class="dt">void</span> step<span class="op">()</span> <span class="op">{}</span>             <span class="co">// dopo l'aggiornamento di tutti i layer (Laboratorio 13)</span></span>
+<span id="cb17-12"><a aria-label="12"></a>    <span class="kw">virtual</span> <span class="dt">void</span> set_lr<span class="op">(</span>ntype new_lr<span class="op">)</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb17-13"><a aria-label="13"></a>    <span class="kw">virtual</span> ntype get_lr<span class="op">()</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb17-14"><a aria-label="14"></a>    <span class="co">// aggiorna un parametro, dato il suo gradiente</span></span>
+<span id="cb17-15"><a aria-label="15"></a>    <span class="kw">virtual</span> <span class="dt">void</span> update<span class="op">(</span>Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> param<span class="op">,</span> <span class="at">const</span> Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> grad<span class="op">)</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb17-16"><a aria-label="16"></a><span class="op">};</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li><code>update</code> non sa che cosa sta aggiornando: riceve una matrice e il suo gradiente. Nel Laboratorio 13 ogni <code>DenseLayer</code> gli passerà i suoi pesi <code>Wt</code> e il loro gradiente.</li>
@@ -1217,26 +1229,26 @@ tanh:     -0.964028         0  0.964028</code></pre>
 <div class="code-with-filename-file">
 <pre><strong>schedulers.hpp</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17" data-filename="schedulers.hpp" data-startfrom="20"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp" style="counter-reset: source-line 19;"><span id="cb17-20"><a aria-label="20"></a><span class="co">// il learning rate resta quello iniziale</span></span>
-<span id="cb17-21"><a aria-label="21"></a><span class="kw">template</span> <span class="op">&lt;</span><span class="kw">typename</span> ntype<span class="op">&gt;</span></span>
-<span id="cb17-22"><a aria-label="22"></a><span class="kw">class</span> fixedScheduler <span class="op">:</span> <span class="kw">public</span> Scheduler<span class="op">&lt;</span>ntype<span class="op">&gt;</span> <span class="op">{</span></span>
-<span id="cb17-23"><a aria-label="23"></a>    <span class="kw">using</span> bc <span class="op">=</span> Scheduler<span class="op">&lt;</span>ntype<span class="op">&gt;;</span></span>
-<span id="cb17-24"><a aria-label="24"></a>    <span class="kw">using</span> bc<span class="op">::</span>optimizer<span class="op">;</span></span>
-<span id="cb17-25"><a aria-label="25"></a>    <span class="kw">using</span> bc<span class="op">::</span>current_lr<span class="op">;</span></span>
-<span id="cb17-26"><a aria-label="26"></a></span>
-<span id="cb17-27"><a aria-label="27"></a><span class="kw">public</span><span class="op">:</span></span>
-<span id="cb17-28"><a aria-label="28"></a>    fixedScheduler<span class="op">(</span>Optimizer<span class="op">&lt;</span>ntype<span class="op">&gt;*</span> opt<span class="op">,</span> ntype lr <span class="op">=</span> <span class="fl">0.001</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb17-29"><a aria-label="29"></a>        <span class="co">// Task 6, da completare: optimizer e current_lr ricevono opt e lr,</span></span>
-<span id="cb17-30"><a aria-label="30"></a>        <span class="co">// e il learning rate dell'ottimizzatore diventa current_lr</span></span>
-<span id="cb17-31"><a aria-label="31"></a>    <span class="op">}</span></span>
-<span id="cb17-32"><a aria-label="32"></a>    ntype get_lr<span class="op">()</span> <span class="at">const</span> <span class="kw">override</span> <span class="op">{</span> <span class="cf">return</span> current_lr<span class="op">;</span> <span class="op">}</span></span>
-<span id="cb17-33"><a aria-label="33"></a>    <span class="dt">void</span> set_lr<span class="op">(</span>ntype lr<span class="op">)</span> <span class="kw">override</span> <span class="op">{</span></span>
-<span id="cb17-34"><a aria-label="34"></a>        <span class="co">// Task 6, da completare: come nel costruttore, per il nuovo lr</span></span>
-<span id="cb17-35"><a aria-label="35"></a>    <span class="op">}</span></span>
-<span id="cb17-36"><a aria-label="36"></a>    <span class="dt">void</span> step<span class="op">(</span><span class="dt">int</span> current_epoch<span class="op">)</span> <span class="kw">override</span> <span class="op">{</span></span>
-<span id="cb17-37"><a aria-label="37"></a>        <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"Current learning rate is "</span> <span class="op">&lt;&lt;</span> current_lr <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
-<span id="cb17-38"><a aria-label="38"></a>    <span class="op">}</span></span>
-<span id="cb17-39"><a aria-label="39"></a><span class="op">};</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18" data-filename="schedulers.hpp" data-startfrom="20"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp" style="counter-reset: source-line 19;"><span id="cb18-20"><a aria-label="20"></a><span class="co">// il learning rate resta quello iniziale</span></span>
+<span id="cb18-21"><a aria-label="21"></a><span class="kw">template</span> <span class="op">&lt;</span><span class="kw">typename</span> ntype<span class="op">&gt;</span></span>
+<span id="cb18-22"><a aria-label="22"></a><span class="kw">class</span> fixedScheduler <span class="op">:</span> <span class="kw">public</span> Scheduler<span class="op">&lt;</span>ntype<span class="op">&gt;</span> <span class="op">{</span></span>
+<span id="cb18-23"><a aria-label="23"></a>    <span class="kw">using</span> bc <span class="op">=</span> Scheduler<span class="op">&lt;</span>ntype<span class="op">&gt;;</span></span>
+<span id="cb18-24"><a aria-label="24"></a>    <span class="kw">using</span> bc<span class="op">::</span>optimizer<span class="op">;</span></span>
+<span id="cb18-25"><a aria-label="25"></a>    <span class="kw">using</span> bc<span class="op">::</span>current_lr<span class="op">;</span></span>
+<span id="cb18-26"><a aria-label="26"></a></span>
+<span id="cb18-27"><a aria-label="27"></a><span class="kw">public</span><span class="op">:</span></span>
+<span id="cb18-28"><a aria-label="28"></a>    fixedScheduler<span class="op">(</span>Optimizer<span class="op">&lt;</span>ntype<span class="op">&gt;*</span> opt<span class="op">,</span> ntype lr <span class="op">=</span> <span class="fl">0.001</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb18-29"><a aria-label="29"></a>        <span class="co">// Task 6, da completare: optimizer e current_lr ricevono opt e lr,</span></span>
+<span id="cb18-30"><a aria-label="30"></a>        <span class="co">// e il learning rate dell'ottimizzatore diventa current_lr</span></span>
+<span id="cb18-31"><a aria-label="31"></a>    <span class="op">}</span></span>
+<span id="cb18-32"><a aria-label="32"></a>    ntype get_lr<span class="op">()</span> <span class="at">const</span> <span class="kw">override</span> <span class="op">{</span> <span class="cf">return</span> current_lr<span class="op">;</span> <span class="op">}</span></span>
+<span id="cb18-33"><a aria-label="33"></a>    <span class="dt">void</span> set_lr<span class="op">(</span>ntype lr<span class="op">)</span> <span class="kw">override</span> <span class="op">{</span></span>
+<span id="cb18-34"><a aria-label="34"></a>        <span class="co">// Task 6, da completare: come nel costruttore, per il nuovo lr</span></span>
+<span id="cb18-35"><a aria-label="35"></a>    <span class="op">}</span></span>
+<span id="cb18-36"><a aria-label="36"></a>    <span class="dt">void</span> step<span class="op">(</span><span class="dt">int</span> current_epoch<span class="op">)</span> <span class="kw">override</span> <span class="op">{</span></span>
+<span id="cb18-37"><a aria-label="37"></a>        <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"Current learning rate is "</span> <span class="op">&lt;&lt;</span> current_lr <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
+<span id="cb18-38"><a aria-label="38"></a>    <span class="op">}</span></span>
+<span id="cb18-39"><a aria-label="39"></a><span class="op">};</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><strong>Da scrivere:</strong> il costruttore e <code>set_lr</code>. Poi togliete <code>//</code> davanti a <code>prova_scheduler();</code>.</p>
 </section>
@@ -1246,18 +1258,18 @@ tanh:     -0.964028         0  0.964028</code></pre>
 <div class="code-with-filename-file">
 <pre><strong>schedulers.hpp</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18" data-filename="schedulers.hpp" data-startfrom="7"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp" style="counter-reset: source-line 6;"><span id="cb18-7"><a aria-label="7"></a><span class="co">// lo scheduler: quale learning rate usare a ogni epoca (Lezione 20)</span></span>
-<span id="cb18-8"><a aria-label="8"></a><span class="kw">template</span> <span class="op">&lt;</span><span class="kw">typename</span> ntype<span class="op">&gt;</span></span>
-<span id="cb18-9"><a aria-label="9"></a><span class="kw">class</span> Scheduler <span class="op">{</span></span>
-<span id="cb18-10"><a aria-label="10"></a><span class="kw">protected</span><span class="op">:</span></span>
-<span id="cb18-11"><a aria-label="11"></a>    ntype current_lr <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb18-12"><a aria-label="12"></a>    Optimizer<span class="op">&lt;</span>ntype<span class="op">&gt;*</span> optimizer <span class="op">=</span> <span class="kw">nullptr</span><span class="op">;</span>   <span class="co">// non lo possiede: lo crea il main</span></span>
-<span id="cb18-13"><a aria-label="13"></a><span class="kw">public</span><span class="op">:</span></span>
-<span id="cb18-14"><a aria-label="14"></a>    <span class="kw">virtual</span> <span class="op">~</span>Scheduler<span class="op">()</span> <span class="op">=</span> <span class="cf">default</span><span class="op">;</span></span>
-<span id="cb18-15"><a aria-label="15"></a>    <span class="kw">virtual</span> ntype get_lr<span class="op">()</span> <span class="at">const</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb18-16"><a aria-label="16"></a>    <span class="kw">virtual</span> <span class="dt">void</span> set_lr<span class="op">(</span>ntype lr<span class="op">)</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb18-17"><a aria-label="17"></a>    <span class="kw">virtual</span> <span class="dt">void</span> step<span class="op">(</span><span class="dt">int</span> current_epoch<span class="op">)</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>   <span class="co">// all'inizio di ogni epoca</span></span>
-<span id="cb18-18"><a aria-label="18"></a><span class="op">};</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19" data-filename="schedulers.hpp" data-startfrom="7"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp" style="counter-reset: source-line 6;"><span id="cb19-7"><a aria-label="7"></a><span class="co">// lo scheduler: quale learning rate usare a ogni epoca (Lezione 20)</span></span>
+<span id="cb19-8"><a aria-label="8"></a><span class="kw">template</span> <span class="op">&lt;</span><span class="kw">typename</span> ntype<span class="op">&gt;</span></span>
+<span id="cb19-9"><a aria-label="9"></a><span class="kw">class</span> Scheduler <span class="op">{</span></span>
+<span id="cb19-10"><a aria-label="10"></a><span class="kw">protected</span><span class="op">:</span></span>
+<span id="cb19-11"><a aria-label="11"></a>    ntype current_lr <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb19-12"><a aria-label="12"></a>    Optimizer<span class="op">&lt;</span>ntype<span class="op">&gt;*</span> optimizer <span class="op">=</span> <span class="kw">nullptr</span><span class="op">;</span>   <span class="co">// non lo possiede: lo crea il main</span></span>
+<span id="cb19-13"><a aria-label="13"></a><span class="kw">public</span><span class="op">:</span></span>
+<span id="cb19-14"><a aria-label="14"></a>    <span class="kw">virtual</span> <span class="op">~</span>Scheduler<span class="op">()</span> <span class="op">=</span> <span class="cf">default</span><span class="op">;</span></span>
+<span id="cb19-15"><a aria-label="15"></a>    <span class="kw">virtual</span> ntype get_lr<span class="op">()</span> <span class="at">const</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb19-16"><a aria-label="16"></a>    <span class="kw">virtual</span> <span class="dt">void</span> set_lr<span class="op">(</span>ntype lr<span class="op">)</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb19-17"><a aria-label="17"></a>    <span class="kw">virtual</span> <span class="dt">void</span> step<span class="op">(</span><span class="dt">int</span> current_epoch<span class="op">)</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>   <span class="co">// all'inizio di ogni epoca</span></span>
+<span id="cb19-18"><a aria-label="18"></a><span class="op">};</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li><code>optimizer</code> è un puntatore che non possiede: l’ottimizzatore lo crea il <code>main</code> (Lezione 17).</li>
@@ -1279,22 +1291,22 @@ lr dell'ottimizzatore: 0.05</code></pre>
 <div class="code-with-filename-file">
 <pre><strong>main.cpp</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20" data-filename="main.cpp" data-startfrom="57"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp" style="counter-reset: source-line 56;"><span id="cb20-57"><a aria-label="57"></a><span class="co">// Laboratorio 10, Task 7: le tre strategie, usate attraverso le classi base</span></span>
-<span id="cb20-58"><a aria-label="58"></a><span class="dt">void</span> addestra<span class="op">(</span>Matrix<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;&amp;</span> p<span class="op">,</span> <span class="at">const</span> Matrix<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;&amp;</span> t<span class="op">,</span> Loss<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;*</span> loss<span class="op">,</span></span>
-<span id="cb20-59"><a aria-label="59"></a>              Optimizer<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;*</span> opt<span class="op">,</span> Scheduler<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;*</span> sch<span class="op">,</span> <span class="dt">int</span> epoche<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb20-60"><a aria-label="60"></a>    <span class="co">// da completare: per ogni epoca e, da 0 a epoche - 1, chiamate lo step dello scheduler,</span></span>
-<span id="cb20-61"><a aria-label="61"></a>    <span class="co">// sch-&gt;step(e); poi aggiornate p con il gradiente della loss e stampate "epoca e: E = ..."</span></span>
-<span id="cb20-62"><a aria-label="62"></a><span class="op">}</span></span>
-<span id="cb20-63"><a aria-label="63"></a></span>
-<span id="cb20-64"><a aria-label="64"></a><span class="dt">void</span> prova_strategie<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb20-65"><a aria-label="65"></a>    Matrix<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;</span> p <span class="op">=</span> Matrix<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;::</span>Zero<span class="op">(</span><span class="dv">3</span><span class="op">,</span> <span class="dv">1</span><span class="op">);</span>   <span class="co">// i parametri da imparare</span></span>
-<span id="cb20-66"><a aria-label="66"></a>    Matrix<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;</span> t <span class="op">=</span> Matrix<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;::</span>Zero<span class="op">(</span><span class="dv">3</span><span class="op">,</span> <span class="dv">1</span><span class="op">);</span></span>
-<span id="cb20-67"><a aria-label="67"></a>    t<span class="op">(</span><span class="dv">0</span><span class="op">)</span> <span class="op">=</span> <span class="fl">1.0</span><span class="op">;</span></span>
-<span id="cb20-68"><a aria-label="68"></a>    MSELoss<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;</span> mse<span class="op">;</span></span>
-<span id="cb20-69"><a aria-label="69"></a>    SDOptimizer<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;</span> sd<span class="op">;</span></span>
-<span id="cb20-70"><a aria-label="70"></a>    fixedScheduler<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;</span> fisso<span class="op">(&amp;</span>sd<span class="op">,</span> <span class="fl">0.1</span><span class="op">);</span></span>
-<span id="cb20-71"><a aria-label="71"></a>    addestra<span class="op">(</span>p<span class="op">,</span> t<span class="op">,</span> <span class="op">&amp;</span>mse<span class="op">,</span> <span class="op">&amp;</span>sd<span class="op">,</span> <span class="op">&amp;</span>fisso<span class="op">,</span> <span class="dv">3</span><span class="op">);</span></span>
-<span id="cb20-72"><a aria-label="72"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21" data-filename="main.cpp" data-startfrom="57"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp" style="counter-reset: source-line 56;"><span id="cb21-57"><a aria-label="57"></a><span class="co">// Laboratorio 10, Task 7: le tre strategie, usate attraverso le classi base</span></span>
+<span id="cb21-58"><a aria-label="58"></a><span class="dt">void</span> addestra<span class="op">(</span>Matrix<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;&amp;</span> p<span class="op">,</span> <span class="at">const</span> Matrix<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;&amp;</span> t<span class="op">,</span> Loss<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;*</span> loss<span class="op">,</span></span>
+<span id="cb21-59"><a aria-label="59"></a>              Optimizer<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;*</span> opt<span class="op">,</span> Scheduler<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;*</span> sch<span class="op">,</span> <span class="dt">int</span> epoche<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb21-60"><a aria-label="60"></a>    <span class="co">// da completare: per ogni epoca e, da 0 a epoche - 1, chiamate lo step dello scheduler,</span></span>
+<span id="cb21-61"><a aria-label="61"></a>    <span class="co">// sch-&gt;step(e); poi aggiornate p con il gradiente della loss e stampate "epoca e: E = ..."</span></span>
+<span id="cb21-62"><a aria-label="62"></a><span class="op">}</span></span>
+<span id="cb21-63"><a aria-label="63"></a></span>
+<span id="cb21-64"><a aria-label="64"></a><span class="dt">void</span> prova_strategie<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb21-65"><a aria-label="65"></a>    Matrix<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;</span> p <span class="op">=</span> Matrix<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;::</span>Zero<span class="op">(</span><span class="dv">3</span><span class="op">,</span> <span class="dv">1</span><span class="op">);</span>   <span class="co">// i parametri da imparare</span></span>
+<span id="cb21-66"><a aria-label="66"></a>    Matrix<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;</span> t <span class="op">=</span> Matrix<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;::</span>Zero<span class="op">(</span><span class="dv">3</span><span class="op">,</span> <span class="dv">1</span><span class="op">);</span></span>
+<span id="cb21-67"><a aria-label="67"></a>    t<span class="op">(</span><span class="dv">0</span><span class="op">)</span> <span class="op">=</span> <span class="fl">1.0</span><span class="op">;</span></span>
+<span id="cb21-68"><a aria-label="68"></a>    MSELoss<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;</span> mse<span class="op">;</span></span>
+<span id="cb21-69"><a aria-label="69"></a>    SDOptimizer<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;</span> sd<span class="op">;</span></span>
+<span id="cb21-70"><a aria-label="70"></a>    fixedScheduler<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;</span> fisso<span class="op">(&amp;</span>sd<span class="op">,</span> <span class="fl">0.1</span><span class="op">);</span></span>
+<span id="cb21-71"><a aria-label="71"></a>    addestra<span class="op">(</span>p<span class="op">,</span> t<span class="op">,</span> <span class="op">&amp;</span>mse<span class="op">,</span> <span class="op">&amp;</span>sd<span class="op">,</span> <span class="op">&amp;</span>fisso<span class="op">,</span> <span class="dv">3</span><span class="op">);</span></span>
+<span id="cb21-72"><a aria-label="72"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><strong>Da scrivere:</strong> il corpo di <code>addestra</code>, come nel commento; poi togliete <code>//</code> davanti a <code>prova_strategie();</code>. I parametri da imparare sono le tre uscite <code>p</code>, senza una rete.</p>
 </section>
@@ -1317,22 +1329,22 @@ epoca 2: E = 0.262144</code></pre>
 <div class="code-with-filename-file">
 <pre><strong>main.cpp</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22" data-filename="main.cpp" data-startfrom="74"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp" style="counter-reset: source-line 73;"><span id="cb22-74"><a aria-label="74"></a><span class="co">// Laboratorio 10, Task 8 (facoltativo): quante epoche servono per arrivare a E &lt; 1e-6</span></span>
-<span id="cb22-75"><a aria-label="75"></a><span class="dt">int</span> epoche_necessarie<span class="op">(</span><span class="dt">float</span> eta<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb22-76"><a aria-label="76"></a>    <span class="co">// da completare: dichiarate p e t, 3 x 1, come in prova_strategie (p a zero, t = (1, 0, 0));</span></span>
-<span id="cb22-77"><a aria-label="77"></a>    <span class="co">// finche' E &gt;= 1e-6, e al massimo 100 volte, aggiornate p con la discesa del gradiente</span></span>
-<span id="cb22-78"><a aria-label="78"></a>    <span class="co">// di passo eta; restituite il numero di aggiornamenti</span></span>
-<span id="cb22-79"><a aria-label="79"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb22-80"><a aria-label="80"></a><span class="op">}</span></span>
-<span id="cb22-81"><a aria-label="81"></a></span>
-<span id="cb22-82"><a aria-label="82"></a><span class="dt">void</span> prova_convergenza<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb22-83"><a aria-label="83"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">float</span> eta <span class="op">:</span> <span class="op">{</span><span class="fl">0.1</span><span class="bu">f</span><span class="op">,</span> <span class="fl">0.2</span><span class="bu">f</span><span class="op">,</span> <span class="fl">0.3</span><span class="bu">f</span><span class="op">,</span> <span class="fl">0.4</span><span class="bu">f</span><span class="op">})</span> <span class="op">{</span></span>
-<span id="cb22-84"><a aria-label="84"></a>        <span class="co">// la previsione: E_n = (1 - 2 eta)^(2n) &lt; 1e-6</span></span>
-<span id="cb22-85"><a aria-label="85"></a>        <span class="dt">double</span> previste <span class="op">=</span> <span class="bu">std::</span>ceil<span class="op">(</span><span class="bu">std::</span>log<span class="op">(</span><span class="fl">1e-6</span><span class="op">)</span> <span class="op">/</span> <span class="op">(</span><span class="dv">2</span> <span class="op">*</span> <span class="bu">std::</span>log<span class="op">(</span><span class="bu">std::</span>fabs<span class="op">(</span><span class="dv">1</span> <span class="op">-</span> <span class="dv">2</span> <span class="op">*</span> eta<span class="op">))));</span></span>
-<span id="cb22-86"><a aria-label="86"></a>        <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"eta = "</span> <span class="op">&lt;&lt;</span> eta <span class="op">&lt;&lt;</span> <span class="st">": "</span> <span class="op">&lt;&lt;</span> epoche_necessarie<span class="op">(</span>eta<span class="op">)</span></span>
-<span id="cb22-87"><a aria-label="87"></a>                  <span class="op">&lt;&lt;</span> <span class="st">" epoche, previste "</span> <span class="op">&lt;&lt;</span> previste <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl<span class="op">;</span></span>
-<span id="cb22-88"><a aria-label="88"></a>    <span class="op">}</span></span>
-<span id="cb22-89"><a aria-label="89"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23" data-filename="main.cpp" data-startfrom="74"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp" style="counter-reset: source-line 73;"><span id="cb23-74"><a aria-label="74"></a><span class="co">// Laboratorio 10, Task 8 (facoltativo): quante epoche servono per arrivare a E &lt; 1e-6</span></span>
+<span id="cb23-75"><a aria-label="75"></a><span class="dt">int</span> epoche_necessarie<span class="op">(</span><span class="dt">float</span> eta<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb23-76"><a aria-label="76"></a>    <span class="co">// da completare: dichiarate p e t, 3 x 1, come in prova_strategie (p a zero, t = (1, 0, 0));</span></span>
+<span id="cb23-77"><a aria-label="77"></a>    <span class="co">// finche' E &gt;= 1e-6, e al massimo 100 volte, aggiornate p con la discesa del gradiente</span></span>
+<span id="cb23-78"><a aria-label="78"></a>    <span class="co">// di passo eta; restituite il numero di aggiornamenti</span></span>
+<span id="cb23-79"><a aria-label="79"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb23-80"><a aria-label="80"></a><span class="op">}</span></span>
+<span id="cb23-81"><a aria-label="81"></a></span>
+<span id="cb23-82"><a aria-label="82"></a><span class="dt">void</span> prova_convergenza<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb23-83"><a aria-label="83"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">float</span> eta <span class="op">:</span> <span class="op">{</span><span class="fl">0.1</span><span class="bu">f</span><span class="op">,</span> <span class="fl">0.2</span><span class="bu">f</span><span class="op">,</span> <span class="fl">0.3</span><span class="bu">f</span><span class="op">,</span> <span class="fl">0.4</span><span class="bu">f</span><span class="op">})</span> <span class="op">{</span></span>
+<span id="cb23-84"><a aria-label="84"></a>        <span class="co">// la previsione: E_n = (1 - 2 eta)^(2n) &lt; 1e-6</span></span>
+<span id="cb23-85"><a aria-label="85"></a>        <span class="dt">double</span> previste <span class="op">=</span> <span class="bu">std::</span>ceil<span class="op">(</span><span class="bu">std::</span>log<span class="op">(</span><span class="fl">1e-6</span><span class="op">)</span> <span class="op">/</span> <span class="op">(</span><span class="dv">2</span> <span class="op">*</span> <span class="bu">std::</span>log<span class="op">(</span><span class="bu">std::</span>fabs<span class="op">(</span><span class="dv">1</span> <span class="op">-</span> <span class="dv">2</span> <span class="op">*</span> eta<span class="op">))));</span></span>
+<span id="cb23-86"><a aria-label="86"></a>        <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"eta = "</span> <span class="op">&lt;&lt;</span> eta <span class="op">&lt;&lt;</span> <span class="st">": "</span> <span class="op">&lt;&lt;</span> epoche_necessarie<span class="op">(</span>eta<span class="op">)</span></span>
+<span id="cb23-87"><a aria-label="87"></a>                  <span class="op">&lt;&lt;</span> <span class="st">" epoche, previste "</span> <span class="op">&lt;&lt;</span> previste <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl<span class="op">;</span></span>
+<span id="cb23-88"><a aria-label="88"></a>    <span class="op">}</span></span>
+<span id="cb23-89"><a aria-label="89"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><strong>Da scrivere:</strong> il corpo di <code>epoche_necessarie</code>, come nel commento, con <code>MSELoss</code> e <code>SDOptimizer</code> (Task 4 e 5); poi togliete <code>//</code> davanti a <code>prova_convergenza();</code>.</p>
 </section>

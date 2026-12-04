@@ -1425,9 +1425,25 @@ fine</code></pre>
 \boldsymbol\theta &amp;\leftarrow \boldsymbol\theta - \eta\,\frac{\hat{\mathbf{m}}}{\sqrt{\hat{\mathbf{s}}}+\epsilon} .
 \end{aligned} \]</span></p>
 <ul>
-<li><span class="math inline">\(\mathbf{m}\)</span> (primo momento) è la media mobile del gradiente, <span class="math inline">\(\mathbf{s}\)</span> (secondo momento) quella dei suoi quadrati: <span class="math inline">\(\sqrt{\hat{\mathbf{s}}}\)</span> è il valore assoluto tipico del gradiente.</li>
-<li>Svolgendo la ricorsione da zero: <span class="math inline">\(\;\mathbf{m} = (1-\beta_1)\sum_{k=0}^{t-1}\beta_1^{\,k}\,\mathbf{g}_{t-k}\)</span>, con pesi che sommano a <span class="math inline">\(1-\beta_1^{\,t} \to 1\)</span> per <span class="math inline">\(t\)</span> grande: <span class="math inline">\(\hat{\mathbf{m}}\)</span> è una media pesata per ogni <span class="math inline">\(t\)</span>, e così <span class="math inline">\(\hat{\mathbf{s}}\)</span>.</li>
+<li><span class="math inline">\(\hat{\mathbf{m}}\)</span> (primo momento) è la media mobile del gradiente, <span class="math inline">\(\hat{\mathbf{s}}\)</span> (secondo momento) quella dei suoi quadrati: <span class="math inline">\(\sqrt{\hat{\mathbf{s}}}\)</span> è il valore assoluto tipico del gradiente.</li>
 </ul>
+</section>
+<section id="le-medie-di-adam" class="slide level2 smaller">
+<h2>Le medie di Adam</h2>
+<p>Svolgendo la ricorsione da <span class="math inline">\(\mathbf{m} = 0\)</span>, dopo <span class="math inline">\(t\)</span> passi:</p>
+<p><span class="math display">\[ \mathbf{m} = (1-\beta_1)\sum_{k=0}^{t-1}\beta_1^{\,k}\,\mathbf{g}_{t-k},
+\qquad (1-\beta_1)\sum_{k=0}^{t-1}\beta_1^{\,k} = 1-\beta_1^{\,t} . \]</span></p>
+<ul>
+<li>I pesi decrescono esponenzialmente verso il passato e sommano a <span class="math inline">\(1-\beta_1^{\,t}\)</span>, non a 1. Il peso che manca, <span class="math inline">\(\beta_1^{\,t}\)</span>, è quello del valore iniziale: <span class="math inline">\(\mathbf{m}\)</span> è la media pesata dei gradienti <strong>e dello zero di partenza</strong>, e ne è tirata verso zero.</li>
+<li>Lo zero conta poco solo quando <span class="math inline">\(\beta_1^{\,t} \ll 1\)</span>, cioè per <span class="math inline">\(t \gg 1/(1-\beta_1)\)</span>: una decina di passi con <span class="math inline">\(\beta_1 = 0{,}9\)</span>, migliaia per <span class="math inline">\(\mathbf{s}\)</span> con <span class="math inline">\(\beta_2 = 0{,}999\)</span>.</li>
+<li>Divisi per <span class="math inline">\(1-\beta_1^{\,t}\)</span>, i pesi sommano a 1: <span class="math inline">\(\hat{\mathbf{m}}\)</span> è una media pesata esatta a ogni passo, e così <span class="math inline">\(\hat{\mathbf{s}}\)</span>. Con un gradiente costante <span class="math inline">\(\hat{\mathbf{m}} = \mathbf{g}\)</span> e <span class="math inline">\(\hat{\mathbf{s}} = \mathbf{g}\odot\mathbf{g}\)</span> fin dal primo passo.</li>
+</ul>
+</section>
+<section id="perché-serve-la-correzione" class="slide level2 smaller">
+<h2>Perché serve la correzione</h2>
+<p>Con un gradiente costante <span class="math inline">\(\mathbf{g}\)</span>, senza correzione <span class="math inline">\(\mathbf{m} = (1-\beta_1^{\,t})\,\mathbf{g}\)</span> e <span class="math inline">\(\sqrt{\mathbf{s}} = \sqrt{1-\beta_2^{\,t}}\,|\mathbf{g}|\)</span>: la prima media si assesta in qualche decina di passi, la seconda in migliaia.</p>
+
+<img data-src="images/ottimizzatori_correzione.png" class="quarto-figure quarto-figure-center r-stretch" style="width:88.0%"><p>Ogni componente si sposterebbe di <span class="math inline">\(\eta\,(1-\beta_1^{\,t})/\sqrt{1-\beta_2^{\,t}}\)</span>: circa <span class="math inline">\(3\eta\)</span> al primo passo, <span class="math inline">\(6{,}6\,\eta\)</span> al dodicesimo, e sotto <span class="math inline">\(1{,}1\,\eta\)</span> solo dopo circa 1750 passi. Con la correzione lo spostamento è <span class="math inline">\(\eta\)</span> da subito.</p>
 </section>
 <section id="adam-in-pratica" class="slide level2 smaller">
 <h2>Adam in pratica</h2>

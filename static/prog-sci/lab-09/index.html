@@ -934,6 +934,7 @@ tanh: min -0.93399, max 0.688687</code></pre>
 <section id="task-1-i-file-del-laboratorio-09" class="slide level2 smaller scrollable">
 <h2>Task 1: i file del Laboratorio 09</h2>
 <p><strong>Scopo:</strong> sostituire le classi del Laboratorio 08 con le versioni template, tutte negli header.</p>
+<p><strong>Chi ha completato il Laboratorio 08</strong> lavora nella cartella del suo progetto; chi no, segue la slide «Task 1: chi riparte dalla soluzione».</p>
 <ol type="1">
 <li>Fate una copia della cartella del progetto, o un commit: oggi cambiano quasi tutti i file.</li>
 <li>Scaricate <a href="file-laboratorio-09.zip" download="file-laboratorio-09.zip"><code>file-laboratorio-09.zip</code></a>, estraetelo e copiate nella cartella del progetto i sei file che contiene, al posto di quelli con lo stesso nome: <code>eigen_wrap.hpp</code>, <code>layer.hpp</code>, <code>parametricLayer.hpp</code>, <code>activation_layers.hpp</code>, <code>sequential.hpp</code>, <code>main.cpp</code>.</li>
@@ -976,22 +977,33 @@ tanh: min -0.93399, max 0.688687</code></pre>
 </ol>
 </div></div>
 </section>
+<section id="task-1-chi-riparte-dalla-soluzione" class="slide level2 smaller scrollable">
+<h2>Task 1: chi riparte dalla soluzione</h2>
+<p>Si parte dalla soluzione del Laboratorio 08, al posto del proprio progetto:</p>
+<ol type="1">
+<li><p>Scaricate <a href="../lab-08/soluzioni-lab-08.zip" download="soluzioni-lab-08.zip"><code>soluzioni-lab-08.zip</code></a> ed estraetelo: si crea la cartella <code>soluzioni-lab-08</code>, che da oggi è la cartella del progetto.</p></li>
+<li><p>Dentro <code>soluzioni-lab-08</code> fate i punti 2–4 del Task 1: i sei file nuovi, i tre <code>.cpp</code> da cancellare, la riga di <code>add_executable</code>.</p></li>
+<li><p>Dalla cartella <code>soluzioni-lab-08</code>, la prima volta, configurate, compilate ed eseguite:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a aria-label="1"></a><span class="fu">cmake</span> <span class="at">-B</span> build <span class="kw">&amp;&amp;</span> <span class="fu">cmake</span> <span class="at">--build</span> build <span class="kw">&amp;&amp;</span> <span class="ex">./build/basic_neural</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div></li>
+</ol>
+<p>Da qui si prosegue come gli altri, dal Task 2.</p>
+</section>
 <section id="un-nome-per-le-matrici" class="slide level2 smaller">
 <h2>Un nome per le matrici</h2>
 <div class="code-with-filename">
 <div class="code-with-filename-file">
 <pre><strong>eigen_wrap.hpp</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-filename="eigen_wrap.hpp"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb7-1"><a aria-label="1"></a><span class="pp">#ifndef EIGEN_WRAP_HPP</span></span>
-<span id="cb7-2"><a aria-label="2"></a><span class="pp">#define EIGEN_WRAP_HPP</span></span>
-<span id="cb7-3"><a aria-label="3"></a></span>
-<span id="cb7-4"><a aria-label="4"></a><span class="pp">#include </span><span class="im">&lt;Eigen/Dense&gt;</span></span>
-<span id="cb7-5"><a aria-label="5"></a></span>
-<span id="cb7-6"><a aria-label="6"></a><span class="co">// Matrix&lt;ntype&gt;: una matrice di Eigen con elementi di tipo ntype (float o double)</span></span>
-<span id="cb7-7"><a aria-label="7"></a><span class="kw">template</span> <span class="op">&lt;</span><span class="kw">typename</span> ntype<span class="op">&gt;</span></span>
-<span id="cb7-8"><a aria-label="8"></a><span class="kw">using</span> Matrix <span class="op">=</span> Eigen<span class="op">::</span>Matrix<span class="op">&lt;</span>ntype<span class="op">,</span> Eigen<span class="op">::</span>Dynamic<span class="op">,</span> Eigen<span class="op">::</span>Dynamic<span class="op">&gt;;</span></span>
-<span id="cb7-9"><a aria-label="9"></a></span>
-<span id="cb7-10"><a aria-label="10"></a><span class="pp">#endif</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" data-filename="eigen_wrap.hpp"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb8-1"><a aria-label="1"></a><span class="pp">#ifndef EIGEN_WRAP_HPP</span></span>
+<span id="cb8-2"><a aria-label="2"></a><span class="pp">#define EIGEN_WRAP_HPP</span></span>
+<span id="cb8-3"><a aria-label="3"></a></span>
+<span id="cb8-4"><a aria-label="4"></a><span class="pp">#include </span><span class="im">&lt;Eigen/Dense&gt;</span></span>
+<span id="cb8-5"><a aria-label="5"></a></span>
+<span id="cb8-6"><a aria-label="6"></a><span class="co">// Matrix&lt;ntype&gt;: una matrice di Eigen con elementi di tipo ntype (float o double)</span></span>
+<span id="cb8-7"><a aria-label="7"></a><span class="kw">template</span> <span class="op">&lt;</span><span class="kw">typename</span> ntype<span class="op">&gt;</span></span>
+<span id="cb8-8"><a aria-label="8"></a><span class="kw">using</span> Matrix <span class="op">=</span> Eigen<span class="op">::</span>Matrix<span class="op">&lt;</span>ntype<span class="op">,</span> Eigen<span class="op">::</span>Dynamic<span class="op">,</span> Eigen<span class="op">::</span>Dynamic<span class="op">&gt;;</span></span>
+<span id="cb8-9"><a aria-label="9"></a></span>
+<span id="cb8-10"><a aria-label="10"></a><span class="pp">#endif</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><code>using Nome = tipo;</code> dà un secondo nome a un tipo: dopo <code>using Reale = double;</code> si può scrivere <code>Reale x = 1.5;</code>. Qui il nome ha un parametro, <code>ntype</code>, come un template di classe (Lezione 16): <code>Matrix&lt;double&gt;</code> è <code>Eigen::Matrix&lt;double, Eigen::Dynamic, Eigen::Dynamic&gt;</code>, che Eigen chiama anche <code>Eigen::MatrixXd</code> (la <code>X</code> sta per dimensione dinamica, la <code>d</code> per <code>double</code>); allo stesso modo <code>Matrix&lt;float&gt;</code> è <code>Eigen::Matrix&lt;float, Eigen::Dynamic, Eigen::Dynamic&gt;</code>, cioè <code>Eigen::MatrixXf</code>. <code>Eigen::Dynamic</code> vuol dire che righe e colonne si scelgono durante l’esecuzione.</p>
 </section>
@@ -1002,33 +1014,33 @@ tanh: min -0.93399, max 0.688687</code></pre>
 <div class="code-with-filename-file">
 <pre><strong>layer.hpp</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" data-filename="layer.hpp"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb8-1"><a aria-label="1"></a><span class="pp">#ifndef LAYER_HPP</span></span>
-<span id="cb8-2"><a aria-label="2"></a><span class="pp">#define LAYER_HPP</span></span>
-<span id="cb8-3"><a aria-label="3"></a></span>
-<span id="cb8-4"><a aria-label="4"></a><span class="pp">#include </span><span class="im">&lt;Eigen/Dense&gt;</span></span>
-<span id="cb8-5"><a aria-label="5"></a></span>
-<span id="cb8-6"><a aria-label="6"></a><span class="kw">enum</span> <span class="kw">class</span> InitType   <span class="op">{</span> HE<span class="op">,</span> XAVIER <span class="op">};</span>            <span class="co">// come inizializzare i pesi (Laboratorio 08)</span></span>
-<span id="cb8-7"><a aria-label="7"></a><span class="kw">enum</span> <span class="kw">class</span> DistroType <span class="op">{</span> UNIFORM<span class="op">,</span> GAUSSIAN <span class="op">};</span></span>
-<span id="cb8-8"><a aria-label="8"></a></span>
-<span id="cb8-9"><a aria-label="9"></a><span class="co">// Task 2, da completare: Layer diventa un template sul tipo dei numeri, ntype.</span></span>
-<span id="cb8-10"><a aria-label="10"></a><span class="co">// - al posto di &lt;Eigen/Dense&gt; includete "eigen_wrap.hpp", che definisce Matrix&lt;ntype&gt;;</span></span>
-<span id="cb8-11"><a aria-label="11"></a><span class="co">// - davanti a class Layer scrivete la riga del template, con il parametro ntype;</span></span>
-<span id="cb8-12"><a aria-label="12"></a><span class="co">// - aggiungete un attributo protected, outputs, di tipo Matrix&lt;ntype&gt;;</span></span>
-<span id="cb8-13"><a aria-label="13"></a><span class="co">// - forward riceve un const Matrix&lt;ntype&gt;&amp; e restituisce un Matrix&lt;ntype&gt;&amp;</span></span>
-<span id="cb8-14"><a aria-label="14"></a><span class="kw">class</span> Layer <span class="op">{</span></span>
-<span id="cb8-15"><a aria-label="15"></a><span class="kw">public</span><span class="op">:</span></span>
-<span id="cb8-16"><a aria-label="16"></a>    <span class="kw">virtual</span> <span class="op">~</span>Layer<span class="op">()</span> <span class="op">{}</span></span>
-<span id="cb8-17"><a aria-label="17"></a>    <span class="kw">virtual</span> Eigen<span class="op">::</span>MatrixXd forward<span class="op">(</span><span class="at">const</span> Eigen<span class="op">::</span>MatrixXd<span class="op">&amp;</span> input<span class="op">)</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb8-18"><a aria-label="18"></a><span class="op">};</span></span>
-<span id="cb8-19"><a aria-label="19"></a><span class="pp">#endif</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" data-filename="layer.hpp"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb9-1"><a aria-label="1"></a><span class="pp">#ifndef LAYER_HPP</span></span>
+<span id="cb9-2"><a aria-label="2"></a><span class="pp">#define LAYER_HPP</span></span>
+<span id="cb9-3"><a aria-label="3"></a></span>
+<span id="cb9-4"><a aria-label="4"></a><span class="pp">#include </span><span class="im">&lt;Eigen/Dense&gt;</span></span>
+<span id="cb9-5"><a aria-label="5"></a></span>
+<span id="cb9-6"><a aria-label="6"></a><span class="kw">enum</span> <span class="kw">class</span> InitType   <span class="op">{</span> HE<span class="op">,</span> XAVIER <span class="op">};</span>            <span class="co">// come inizializzare i pesi (Laboratorio 08)</span></span>
+<span id="cb9-7"><a aria-label="7"></a><span class="kw">enum</span> <span class="kw">class</span> DistroType <span class="op">{</span> UNIFORM<span class="op">,</span> GAUSSIAN <span class="op">};</span></span>
+<span id="cb9-8"><a aria-label="8"></a></span>
+<span id="cb9-9"><a aria-label="9"></a><span class="co">// Task 2, da completare: Layer diventa un template sul tipo dei numeri, ntype.</span></span>
+<span id="cb9-10"><a aria-label="10"></a><span class="co">// - al posto di &lt;Eigen/Dense&gt; includete "eigen_wrap.hpp", che definisce Matrix&lt;ntype&gt;;</span></span>
+<span id="cb9-11"><a aria-label="11"></a><span class="co">// - davanti a class Layer scrivete la riga del template, con il parametro ntype;</span></span>
+<span id="cb9-12"><a aria-label="12"></a><span class="co">// - aggiungete un attributo protected, outputs, di tipo Matrix&lt;ntype&gt;;</span></span>
+<span id="cb9-13"><a aria-label="13"></a><span class="co">// - forward riceve un const Matrix&lt;ntype&gt;&amp; e restituisce un Matrix&lt;ntype&gt;&amp;</span></span>
+<span id="cb9-14"><a aria-label="14"></a><span class="kw">class</span> Layer <span class="op">{</span></span>
+<span id="cb9-15"><a aria-label="15"></a><span class="kw">public</span><span class="op">:</span></span>
+<span id="cb9-16"><a aria-label="16"></a>    <span class="kw">virtual</span> <span class="op">~</span>Layer<span class="op">()</span> <span class="op">{}</span></span>
+<span id="cb9-17"><a aria-label="17"></a>    <span class="kw">virtual</span> Eigen<span class="op">::</span>MatrixXd forward<span class="op">(</span><span class="at">const</span> Eigen<span class="op">::</span>MatrixXd<span class="op">&amp;</span> input<span class="op">)</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb9-18"><a aria-label="18"></a><span class="op">};</span></span>
+<span id="cb9-19"><a aria-label="19"></a><span class="pp">#endif</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><strong>Da scrivere:</strong> le quattro modifiche nei commenti. Poi compilate ed eseguite: compila e non stampa niente.</p>
 </section>
 <section id="forward-e-il-reference" class="slide level2 smaller">
 <h2><code>forward</code> e il reference</h2>
 <p>Prima e dopo:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb9-1"><a aria-label="1"></a>Eigen<span class="op">::</span>MatrixXd forward<span class="op">(</span><span class="at">const</span> Eigen<span class="op">::</span>MatrixXd<span class="op">&amp;</span> input<span class="op">);</span>    <span class="co">// Laboratorio 08</span></span>
-<span id="cb9-2"><a aria-label="2"></a>Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> forward<span class="op">(</span><span class="at">const</span> Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> input<span class="op">);</span>       <span class="co">// da oggi</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb10-1"><a aria-label="1"></a>Eigen<span class="op">::</span>MatrixXd forward<span class="op">(</span><span class="at">const</span> Eigen<span class="op">::</span>MatrixXd<span class="op">&amp;</span> input<span class="op">);</span>    <span class="co">// Laboratorio 08</span></span>
+<span id="cb10-2"><a aria-label="2"></a>Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> forward<span class="op">(</span><span class="at">const</span> Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> input<span class="op">);</span>       <span class="co">// da oggi</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Nel Laboratorio 08 <code>forward</code> restituiva una matrice nuova a ogni chiamata. Da oggi ogni layer scrive la sua uscita in <code>outputs</code> e ne restituisce un reference:</p>
 <ul>
 <li>il layer conserva la sua uscita, che servirà alla backpropagation (Laboratorio 13);</li>
@@ -1039,54 +1051,54 @@ tanh: min -0.93399, max 0.688687</code></pre>
 <section id="task-3-parametriclayer.hpp" class="slide level2 smaller">
 <h2>Task 3: <code>parametricLayer.hpp</code></h2>
 <p><strong>Scopo:</strong> <code>DenseLayer</code> diventa un template. Da scrivere: il suo <code>forward</code>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb10-1"><a aria-label="1"></a><span class="co">// la classe base dei layer con pesi</span></span>
-<span id="cb10-2"><a aria-label="2"></a><span class="kw">template</span> <span class="op">&lt;</span><span class="kw">typename</span> ntype<span class="op">&gt;</span></span>
-<span id="cb10-3"><a aria-label="3"></a><span class="kw">class</span> ParametricLayer <span class="op">:</span> <span class="kw">public</span> Layer<span class="op">&lt;</span>ntype<span class="op">&gt;</span> <span class="op">{</span></span>
-<span id="cb10-4"><a aria-label="4"></a><span class="kw">protected</span><span class="op">:</span></span>
-<span id="cb10-5"><a aria-label="5"></a>    <span class="co">// un numero gaussiano di media 0 e varianza 1 (Box-Muller, Laboratorio 08)</span></span>
-<span id="cb10-6"><a aria-label="6"></a>    ntype gauss<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb10-7"><a aria-label="7"></a>        <span class="dt">double</span> x1<span class="op">,</span> x2<span class="op">;</span></span>
-<span id="cb10-8"><a aria-label="8"></a>        <span class="cf">do</span> <span class="op">{</span></span>
-<span id="cb10-9"><a aria-label="9"></a>            x1 <span class="op">=</span> rng<span class="op">.</span>ranf<span class="op">();</span></span>
-<span id="cb10-10"><a aria-label="10"></a>            x2 <span class="op">=</span> rng<span class="op">.</span>ranf<span class="op">();</span></span>
-<span id="cb10-11"><a aria-label="11"></a>        <span class="op">}</span> <span class="cf">while</span> <span class="op">(</span>x1 <span class="op">==</span> <span class="dv">0</span> <span class="op">||</span> x2 <span class="op">==</span> <span class="dv">0</span><span class="op">);</span></span>
-<span id="cb10-12"><a aria-label="12"></a>        <span class="cf">return</span> <span class="bu">std::</span>cos<span class="op">(</span><span class="dv">2</span> <span class="op">*</span> M_PI <span class="op">*</span> x2<span class="op">)</span> <span class="op">*</span> <span class="bu">std::</span>sqrt<span class="op">(-</span><span class="fl">2.0</span> <span class="op">*</span> <span class="bu">std::</span>log<span class="op">(</span>x1<span class="op">));</span></span>
-<span id="cb10-13"><a aria-label="13"></a>    <span class="op">}</span></span>
-<span id="cb10-14"><a aria-label="14"></a><span class="op">};</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb11-1"><a aria-label="1"></a><span class="co">// la classe base dei layer con pesi</span></span>
+<span id="cb11-2"><a aria-label="2"></a><span class="kw">template</span> <span class="op">&lt;</span><span class="kw">typename</span> ntype<span class="op">&gt;</span></span>
+<span id="cb11-3"><a aria-label="3"></a><span class="kw">class</span> ParametricLayer <span class="op">:</span> <span class="kw">public</span> Layer<span class="op">&lt;</span>ntype<span class="op">&gt;</span> <span class="op">{</span></span>
+<span id="cb11-4"><a aria-label="4"></a><span class="kw">protected</span><span class="op">:</span></span>
+<span id="cb11-5"><a aria-label="5"></a>    <span class="co">// un numero gaussiano di media 0 e varianza 1 (Box-Muller, Laboratorio 08)</span></span>
+<span id="cb11-6"><a aria-label="6"></a>    ntype gauss<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb11-7"><a aria-label="7"></a>        <span class="dt">double</span> x1<span class="op">,</span> x2<span class="op">;</span></span>
+<span id="cb11-8"><a aria-label="8"></a>        <span class="cf">do</span> <span class="op">{</span></span>
+<span id="cb11-9"><a aria-label="9"></a>            x1 <span class="op">=</span> rng<span class="op">.</span>ranf<span class="op">();</span></span>
+<span id="cb11-10"><a aria-label="10"></a>            x2 <span class="op">=</span> rng<span class="op">.</span>ranf<span class="op">();</span></span>
+<span id="cb11-11"><a aria-label="11"></a>        <span class="op">}</span> <span class="cf">while</span> <span class="op">(</span>x1 <span class="op">==</span> <span class="dv">0</span> <span class="op">||</span> x2 <span class="op">==</span> <span class="dv">0</span><span class="op">);</span></span>
+<span id="cb11-12"><a aria-label="12"></a>        <span class="cf">return</span> <span class="bu">std::</span>cos<span class="op">(</span><span class="dv">2</span> <span class="op">*</span> M_PI <span class="op">*</span> x2<span class="op">)</span> <span class="op">*</span> <span class="bu">std::</span>sqrt<span class="op">(-</span><span class="fl">2.0</span> <span class="op">*</span> <span class="bu">std::</span>log<span class="op">(</span>x1<span class="op">));</span></span>
+<span id="cb11-13"><a aria-label="13"></a>    <span class="op">}</span></span>
+<span id="cb11-14"><a aria-label="14"></a><span class="op">};</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Nel Laboratorio 08 <code>gauss</code> era una funzione <code>static</code> di <code>parametricLayer.cpp</code>; ora è un metodo <code>protected</code> di <code>ParametricLayer</code>, la classe base dei layer con pesi, come nel framework. <code>DenseLayer</code> deriva da <code>ParametricLayer&lt;ntype&gt;</code>, e il suo metodo privato <code>randfunc</code> contiene lo <code>switch</code> del Laboratorio 08 e restituisce un peso alla volta.</p>
 </section>
 <section id="task-3-segue-denselayer" class="slide level2 smaller">
 <h2>Task 3 (segue): <code>DenseLayer</code></h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb11-1"><a aria-label="1"></a><span class="kw">public</span><span class="op">:</span></span>
-<span id="cb11-2"><a aria-label="2"></a>    Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;</span> Wt<span class="op">;</span>   <span class="co">// W: Nnodes x Nin</span></span>
-<span id="cb11-3"><a aria-label="3"></a>    <span class="dt">int</span> Nnodes<span class="op">,</span> Nin<span class="op">;</span></span>
-<span id="cb11-4"><a aria-label="4"></a></span>
-<span id="cb11-5"><a aria-label="5"></a>    DenseLayer<span class="op">(</span><span class="dt">int</span> Nn<span class="op">,</span> <span class="dt">int</span> Ni<span class="op">,</span> InitType type <span class="op">=</span> InitType<span class="op">::</span>HE<span class="op">,</span></span>
-<span id="cb11-6"><a aria-label="6"></a>               DistroType distro <span class="op">=</span> DistroType<span class="op">::</span>GAUSSIAN<span class="op">)</span></span>
-<span id="cb11-7"><a aria-label="7"></a>        <span class="op">:</span> Nnodes<span class="op">(</span>Nn<span class="op">),</span> Nin<span class="op">(</span>Ni<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb11-8"><a aria-label="8"></a>        Wt <span class="op">=</span> Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;(</span>Nn<span class="op">,</span> Ni<span class="op">);</span></span>
-<span id="cb11-9"><a aria-label="9"></a>        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> Nn<span class="op">;</span> i<span class="op">++)</span></span>
-<span id="cb11-10"><a aria-label="10"></a>            <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> Ni<span class="op">;</span> j<span class="op">++)</span></span>
-<span id="cb11-11"><a aria-label="11"></a>                Wt<span class="op">(</span>i<span class="op">,</span> j<span class="op">)</span> <span class="op">=</span> randfunc<span class="op">(</span>type<span class="op">,</span> distro<span class="op">);</span></span>
-<span id="cb11-12"><a aria-label="12"></a>    <span class="op">}</span></span>
-<span id="cb11-13"><a aria-label="13"></a></span>
-<span id="cb11-14"><a aria-label="14"></a>    Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> forward<span class="op">(</span><span class="at">const</span> Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> input<span class="op">)</span> <span class="kw">override</span> <span class="op">{</span></span>
-<span id="cb11-15"><a aria-label="15"></a>        <span class="cf">if</span> <span class="op">(</span>input<span class="op">.</span>rows<span class="op">()</span> <span class="op">!=</span> Nin<span class="op">)</span></span>
-<span id="cb11-16"><a aria-label="16"></a>            <span class="cf">throw</span> <span class="bu">std::</span>runtime_error<span class="op">(</span><span class="st">"[DenseLayer] l'ingresso ha "</span></span>
-<span id="cb11-17"><a aria-label="17"></a>                <span class="op">+</span> <span class="bu">std::</span>to_string<span class="op">(</span>input<span class="op">.</span>rows<span class="op">())</span> <span class="op">+</span> <span class="st">" righe, ne servono "</span></span>
-<span id="cb11-18"><a aria-label="18"></a>                <span class="op">+</span> <span class="bu">std::</span>to_string<span class="op">(</span>Nin<span class="op">));</span></span>
-<span id="cb11-19"><a aria-label="19"></a>        <span class="co">// Task 3, da completare: il prodotto di Wt per input, in outputs</span></span>
-<span id="cb11-20"><a aria-label="20"></a>        <span class="cf">return</span> outputs<span class="op">;</span></span>
-<span id="cb11-21"><a aria-label="21"></a>    <span class="op">}</span></span>
-<span id="cb11-22"><a aria-label="22"></a><span class="op">};</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb12-1"><a aria-label="1"></a><span class="kw">public</span><span class="op">:</span></span>
+<span id="cb12-2"><a aria-label="2"></a>    Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;</span> Wt<span class="op">;</span>   <span class="co">// W: Nnodes x Nin</span></span>
+<span id="cb12-3"><a aria-label="3"></a>    <span class="dt">int</span> Nnodes<span class="op">,</span> Nin<span class="op">;</span></span>
+<span id="cb12-4"><a aria-label="4"></a></span>
+<span id="cb12-5"><a aria-label="5"></a>    DenseLayer<span class="op">(</span><span class="dt">int</span> Nn<span class="op">,</span> <span class="dt">int</span> Ni<span class="op">,</span> InitType type <span class="op">=</span> InitType<span class="op">::</span>HE<span class="op">,</span></span>
+<span id="cb12-6"><a aria-label="6"></a>               DistroType distro <span class="op">=</span> DistroType<span class="op">::</span>GAUSSIAN<span class="op">)</span></span>
+<span id="cb12-7"><a aria-label="7"></a>        <span class="op">:</span> Nnodes<span class="op">(</span>Nn<span class="op">),</span> Nin<span class="op">(</span>Ni<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb12-8"><a aria-label="8"></a>        Wt <span class="op">=</span> Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;(</span>Nn<span class="op">,</span> Ni<span class="op">);</span></span>
+<span id="cb12-9"><a aria-label="9"></a>        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> Nn<span class="op">;</span> i<span class="op">++)</span></span>
+<span id="cb12-10"><a aria-label="10"></a>            <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> Ni<span class="op">;</span> j<span class="op">++)</span></span>
+<span id="cb12-11"><a aria-label="11"></a>                Wt<span class="op">(</span>i<span class="op">,</span> j<span class="op">)</span> <span class="op">=</span> randfunc<span class="op">(</span>type<span class="op">,</span> distro<span class="op">);</span></span>
+<span id="cb12-12"><a aria-label="12"></a>    <span class="op">}</span></span>
+<span id="cb12-13"><a aria-label="13"></a></span>
+<span id="cb12-14"><a aria-label="14"></a>    Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> forward<span class="op">(</span><span class="at">const</span> Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> input<span class="op">)</span> <span class="kw">override</span> <span class="op">{</span></span>
+<span id="cb12-15"><a aria-label="15"></a>        <span class="cf">if</span> <span class="op">(</span>input<span class="op">.</span>rows<span class="op">()</span> <span class="op">!=</span> Nin<span class="op">)</span></span>
+<span id="cb12-16"><a aria-label="16"></a>            <span class="cf">throw</span> <span class="bu">std::</span>runtime_error<span class="op">(</span><span class="st">"[DenseLayer] l'ingresso ha "</span></span>
+<span id="cb12-17"><a aria-label="17"></a>                <span class="op">+</span> <span class="bu">std::</span>to_string<span class="op">(</span>input<span class="op">.</span>rows<span class="op">())</span> <span class="op">+</span> <span class="st">" righe, ne servono "</span></span>
+<span id="cb12-18"><a aria-label="18"></a>                <span class="op">+</span> <span class="bu">std::</span>to_string<span class="op">(</span>Nin<span class="op">));</span></span>
+<span id="cb12-19"><a aria-label="19"></a>        <span class="co">// Task 3, da completare: il prodotto di Wt per input, in outputs</span></span>
+<span id="cb12-20"><a aria-label="20"></a>        <span class="cf">return</span> outputs<span class="op">;</span></span>
+<span id="cb12-21"><a aria-label="21"></a>    <span class="op">}</span></span>
+<span id="cb12-22"><a aria-label="22"></a><span class="op">};</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>forward</code> controlla le dimensioni dell’ingresso: se non sono quelle di <code>Wt</code>, lancia un’eccezione (Lezione 10). <code>std::to_string</code> trasforma un numero in una stringa.</p>
 </section>
 <section id="i-nomi-della-classe-base-using" class="slide level2 smaller">
 <h2>I nomi della classe base: <code>using</code></h2>
 <p>All’inizio di <code>DenseLayer</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb12-1"><a aria-label="1"></a><span class="kw">using</span> bc <span class="op">=</span> ParametricLayer<span class="op">&lt;</span>ntype<span class="op">&gt;;</span>   <span class="co">// bc: la classe base</span></span>
-<span id="cb12-2"><a aria-label="2"></a><span class="kw">using</span> bc<span class="op">::</span>gauss<span class="op">;</span></span>
-<span id="cb12-3"><a aria-label="3"></a><span class="kw">using</span> bc<span class="op">::</span>outputs<span class="op">;</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb13-1"><a aria-label="1"></a><span class="kw">using</span> bc <span class="op">=</span> ParametricLayer<span class="op">&lt;</span>ntype<span class="op">&gt;;</span>   <span class="co">// bc: la classe base</span></span>
+<span id="cb13-2"><a aria-label="2"></a><span class="kw">using</span> bc<span class="op">::</span>gauss<span class="op">;</span></span>
+<span id="cb13-3"><a aria-label="3"></a><span class="kw">using</span> bc<span class="op">::</span>outputs<span class="op">;</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Quando un template di classe deriva da una classe che dipende da <code>ntype</code>, il compilatore non cerca i nomi nella classe base: finché <code>ntype</code> non è scelto, non sa che cosa la classe base contenga. Scritto da solo, <code>outputs</code> non lo trova.</p>
 <p>Due modi per indicargli dove cercare:</p>
 <ul>
@@ -1099,13 +1111,13 @@ tanh: min -0.93399, max 0.688687</code></pre>
 <h2>Task 3 (segue): da scrivere e provare</h2>
 <p><strong>Da scrivere:</strong> in <code>forward</code>, al posto del commento, l’assegnamento a <code>outputs</code> del prodotto di <code>Wt</code> per <code>input</code>. Il <code>return outputs;</code> c’è già.</p>
 <p>Poi nel <code>main</code> togliete <code>//</code> davanti a <code>prova_dense();</code>, compilate ed eseguite:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb13-1"><a aria-label="1"></a><span class="dt">void</span> prova_dense<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb13-2"><a aria-label="2"></a>    DenseLayer<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;</span> d<span class="op">(</span><span class="dv">128</span><span class="op">,</span> <span class="dv">784</span><span class="op">);</span></span>
-<span id="cb13-3"><a aria-label="3"></a>    Matrix<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;</span> x <span class="op">=</span> Matrix<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;::</span>Ones<span class="op">(</span><span class="dv">784</span><span class="op">,</span> <span class="dv">1</span><span class="op">);</span></span>
-<span id="cb13-4"><a aria-label="4"></a>    Matrix<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;&amp;</span> z <span class="op">=</span> d<span class="op">.</span>forward<span class="op">(</span>x<span class="op">);</span></span>
-<span id="cb13-5"><a aria-label="5"></a>    <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"DenseLayer&lt;float&gt;: uscita "</span> <span class="op">&lt;&lt;</span> z<span class="op">.</span>rows<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="st">" x "</span> <span class="op">&lt;&lt;</span> z<span class="op">.</span>cols<span class="op">()</span></span>
-<span id="cb13-6"><a aria-label="6"></a>              <span class="op">&lt;&lt;</span> <span class="st">", z(0) = "</span> <span class="op">&lt;&lt;</span> z<span class="op">(</span><span class="dv">0</span><span class="op">)</span> <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl<span class="op">;</span></span>
-<span id="cb13-7"><a aria-label="7"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb14-1"><a aria-label="1"></a><span class="dt">void</span> prova_dense<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb14-2"><a aria-label="2"></a>    DenseLayer<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;</span> d<span class="op">(</span><span class="dv">128</span><span class="op">,</span> <span class="dv">784</span><span class="op">);</span></span>
+<span id="cb14-3"><a aria-label="3"></a>    Matrix<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;</span> x <span class="op">=</span> Matrix<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;::</span>Ones<span class="op">(</span><span class="dv">784</span><span class="op">,</span> <span class="dv">1</span><span class="op">);</span></span>
+<span id="cb14-4"><a aria-label="4"></a>    Matrix<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;&amp;</span> z <span class="op">=</span> d<span class="op">.</span>forward<span class="op">(</span>x<span class="op">);</span></span>
+<span id="cb14-5"><a aria-label="5"></a>    <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"DenseLayer&lt;float&gt;: uscita "</span> <span class="op">&lt;&lt;</span> z<span class="op">.</span>rows<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="st">" x "</span> <span class="op">&lt;&lt;</span> z<span class="op">.</span>cols<span class="op">()</span></span>
+<span id="cb14-6"><a aria-label="6"></a>              <span class="op">&lt;&lt;</span> <span class="st">", z(0) = "</span> <span class="op">&lt;&lt;</span> z<span class="op">(</span><span class="dv">0</span><span class="op">)</span> <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl<span class="op">;</span></span>
+<span id="cb14-7"><a aria-label="7"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Output atteso: <code>DenseLayer&lt;float&gt;: uscita 128 x 1, z(0) = -2.38111</code>. <code>Matrix&lt;float&gt;::Ones(784, 1)</code> è una colonna di 784 uni, e <code>z</code> è un reference all’<code>outputs</code> di <code>d</code>.</p>
 </section>
 <section id="task-3-segue-provate" class="slide level2 smaller scrollable">
@@ -1120,32 +1132,32 @@ tanh: min -0.93399, max 0.688687</code></pre>
 <section id="task-4-activation_layers.hpp" class="slide level2 smaller">
 <h2>Task 4: <code>activation_layers.hpp</code></h2>
 <p><strong>Scopo:</strong> le attivazioni diventano template. Da scrivere: <code>TanhLayer::forward</code>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb14-1"><a aria-label="1"></a><span class="kw">template</span> <span class="op">&lt;</span><span class="kw">typename</span> ntype<span class="op">&gt;</span></span>
-<span id="cb14-2"><a aria-label="2"></a><span class="kw">class</span> SigmoidLayer <span class="op">:</span> <span class="kw">public</span> ActivationLayer<span class="op">&lt;</span>ntype<span class="op">&gt;</span> <span class="op">{</span></span>
-<span id="cb14-3"><a aria-label="3"></a>    <span class="kw">using</span> bc <span class="op">=</span> ActivationLayer<span class="op">&lt;</span>ntype<span class="op">&gt;;</span></span>
-<span id="cb14-4"><a aria-label="4"></a>    <span class="kw">using</span> bc<span class="op">::</span>outputs<span class="op">;</span></span>
-<span id="cb14-5"><a aria-label="5"></a></span>
-<span id="cb14-6"><a aria-label="6"></a><span class="kw">public</span><span class="op">:</span></span>
-<span id="cb14-7"><a aria-label="7"></a>    <span class="co">// sigma(z) = 1 / (1 + exp(-z)), elemento per elemento</span></span>
-<span id="cb14-8"><a aria-label="8"></a>    Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> forward<span class="op">(</span><span class="at">const</span> Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> input<span class="op">)</span> <span class="kw">override</span> <span class="op">{</span></span>
-<span id="cb14-9"><a aria-label="9"></a>        <span class="at">const</span> ntype uno <span class="op">=</span> <span class="kw">static_cast</span><span class="op">&lt;</span>ntype<span class="op">&gt;(</span><span class="fl">1.0</span><span class="op">);</span></span>
-<span id="cb14-10"><a aria-label="10"></a>        outputs <span class="op">=</span> uno <span class="op">/</span> <span class="op">(</span>uno <span class="op">+</span> <span class="op">(-</span>input<span class="op">.</span>array<span class="op">()).</span>exp<span class="op">());</span></span>
-<span id="cb14-11"><a aria-label="11"></a>        <span class="cf">return</span> outputs<span class="op">;</span></span>
-<span id="cb14-12"><a aria-label="12"></a>    <span class="op">}</span></span>
-<span id="cb14-13"><a aria-label="13"></a><span class="op">};</span></span>
-<span id="cb14-14"><a aria-label="14"></a></span>
-<span id="cb14-15"><a aria-label="15"></a><span class="kw">template</span> <span class="op">&lt;</span><span class="kw">typename</span> ntype<span class="op">&gt;</span></span>
-<span id="cb14-16"><a aria-label="16"></a><span class="kw">class</span> TanhLayer <span class="op">:</span> <span class="kw">public</span> ActivationLayer<span class="op">&lt;</span>ntype<span class="op">&gt;</span> <span class="op">{</span></span>
-<span id="cb14-17"><a aria-label="17"></a>    <span class="kw">using</span> bc <span class="op">=</span> ActivationLayer<span class="op">&lt;</span>ntype<span class="op">&gt;;</span></span>
-<span id="cb14-18"><a aria-label="18"></a>    <span class="kw">using</span> bc<span class="op">::</span>outputs<span class="op">;</span></span>
-<span id="cb14-19"><a aria-label="19"></a></span>
-<span id="cb14-20"><a aria-label="20"></a><span class="kw">public</span><span class="op">:</span></span>
-<span id="cb14-21"><a aria-label="21"></a>    <span class="co">// tanh(z), elemento per elemento</span></span>
-<span id="cb14-22"><a aria-label="22"></a>    Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> forward<span class="op">(</span><span class="at">const</span> Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> input<span class="op">)</span> <span class="kw">override</span> <span class="op">{</span></span>
-<span id="cb14-23"><a aria-label="23"></a>        <span class="co">// Task 4, da completare: la tanh di ogni elemento di input, in outputs</span></span>
-<span id="cb14-24"><a aria-label="24"></a>        <span class="cf">return</span> outputs<span class="op">;</span></span>
-<span id="cb14-25"><a aria-label="25"></a>    <span class="op">}</span></span>
-<span id="cb14-26"><a aria-label="26"></a><span class="op">};</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb15-1"><a aria-label="1"></a><span class="kw">template</span> <span class="op">&lt;</span><span class="kw">typename</span> ntype<span class="op">&gt;</span></span>
+<span id="cb15-2"><a aria-label="2"></a><span class="kw">class</span> SigmoidLayer <span class="op">:</span> <span class="kw">public</span> ActivationLayer<span class="op">&lt;</span>ntype<span class="op">&gt;</span> <span class="op">{</span></span>
+<span id="cb15-3"><a aria-label="3"></a>    <span class="kw">using</span> bc <span class="op">=</span> ActivationLayer<span class="op">&lt;</span>ntype<span class="op">&gt;;</span></span>
+<span id="cb15-4"><a aria-label="4"></a>    <span class="kw">using</span> bc<span class="op">::</span>outputs<span class="op">;</span></span>
+<span id="cb15-5"><a aria-label="5"></a></span>
+<span id="cb15-6"><a aria-label="6"></a><span class="kw">public</span><span class="op">:</span></span>
+<span id="cb15-7"><a aria-label="7"></a>    <span class="co">// sigma(z) = 1 / (1 + exp(-z)), elemento per elemento</span></span>
+<span id="cb15-8"><a aria-label="8"></a>    Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> forward<span class="op">(</span><span class="at">const</span> Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> input<span class="op">)</span> <span class="kw">override</span> <span class="op">{</span></span>
+<span id="cb15-9"><a aria-label="9"></a>        <span class="at">const</span> ntype uno <span class="op">=</span> <span class="kw">static_cast</span><span class="op">&lt;</span>ntype<span class="op">&gt;(</span><span class="fl">1.0</span><span class="op">);</span></span>
+<span id="cb15-10"><a aria-label="10"></a>        outputs <span class="op">=</span> uno <span class="op">/</span> <span class="op">(</span>uno <span class="op">+</span> <span class="op">(-</span>input<span class="op">.</span>array<span class="op">()).</span>exp<span class="op">());</span></span>
+<span id="cb15-11"><a aria-label="11"></a>        <span class="cf">return</span> outputs<span class="op">;</span></span>
+<span id="cb15-12"><a aria-label="12"></a>    <span class="op">}</span></span>
+<span id="cb15-13"><a aria-label="13"></a><span class="op">};</span></span>
+<span id="cb15-14"><a aria-label="14"></a></span>
+<span id="cb15-15"><a aria-label="15"></a><span class="kw">template</span> <span class="op">&lt;</span><span class="kw">typename</span> ntype<span class="op">&gt;</span></span>
+<span id="cb15-16"><a aria-label="16"></a><span class="kw">class</span> TanhLayer <span class="op">:</span> <span class="kw">public</span> ActivationLayer<span class="op">&lt;</span>ntype<span class="op">&gt;</span> <span class="op">{</span></span>
+<span id="cb15-17"><a aria-label="17"></a>    <span class="kw">using</span> bc <span class="op">=</span> ActivationLayer<span class="op">&lt;</span>ntype<span class="op">&gt;;</span></span>
+<span id="cb15-18"><a aria-label="18"></a>    <span class="kw">using</span> bc<span class="op">::</span>outputs<span class="op">;</span></span>
+<span id="cb15-19"><a aria-label="19"></a></span>
+<span id="cb15-20"><a aria-label="20"></a><span class="kw">public</span><span class="op">:</span></span>
+<span id="cb15-21"><a aria-label="21"></a>    <span class="co">// tanh(z), elemento per elemento</span></span>
+<span id="cb15-22"><a aria-label="22"></a>    Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> forward<span class="op">(</span><span class="at">const</span> Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> input<span class="op">)</span> <span class="kw">override</span> <span class="op">{</span></span>
+<span id="cb15-23"><a aria-label="23"></a>        <span class="co">// Task 4, da completare: la tanh di ogni elemento di input, in outputs</span></span>
+<span id="cb15-24"><a aria-label="24"></a>        <span class="cf">return</span> outputs<span class="op">;</span></span>
+<span id="cb15-25"><a aria-label="25"></a>    <span class="op">}</span></span>
+<span id="cb15-26"><a aria-label="26"></a><span class="op">};</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="task-4-segue-da-scrivere-e-provare" class="slide level2 smaller">
 <h2>Task 4 (segue): da scrivere e provare</h2>
@@ -1158,38 +1170,38 @@ tanh:     -0.964028         0  0.964028</code></pre>
 <section id="task-5-sequential.hpp" class="slide level2 smaller">
 <h2>Task 5: <code>sequential.hpp</code></h2>
 <p><strong>Scopo:</strong> la rete diventa un template e un <code>Layer&lt;ntype&gt;</code>. Da scrivere: nel <code>forward</code>, il passaggio da un layer al successivo.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb16-1"><a aria-label="1"></a><span class="kw">template</span> <span class="op">&lt;</span><span class="kw">typename</span> ntype<span class="op">&gt;</span></span>
-<span id="cb16-2"><a aria-label="2"></a><span class="kw">class</span> Sequential <span class="op">:</span> <span class="kw">public</span> Layer<span class="op">&lt;</span>ntype<span class="op">&gt;</span> <span class="op">{</span></span>
-<span id="cb16-3"><a aria-label="3"></a><span class="kw">private</span><span class="op">:</span></span>
-<span id="cb16-4"><a aria-label="4"></a>    <span class="bu">std::</span>vector<span class="op">&lt;</span>Layer<span class="op">&lt;</span>ntype<span class="op">&gt;*&gt;</span> layers<span class="op">;</span>   <span class="co">// i layer, creati con new</span></span>
-<span id="cb16-5"><a aria-label="5"></a></span>
-<span id="cb16-6"><a aria-label="6"></a><span class="kw">public</span><span class="op">:</span></span>
-<span id="cb16-7"><a aria-label="7"></a>    Sequential<span class="op">()</span> <span class="op">{}</span></span>
-<span id="cb16-8"><a aria-label="8"></a>    <span class="op">~</span>Sequential<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb16-9"><a aria-label="9"></a>        <span class="cf">for</span> <span class="op">(</span>Layer<span class="op">&lt;</span>ntype<span class="op">&gt;*</span> l <span class="op">:</span> layers<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb16-10"><a aria-label="10"></a>            <span class="kw">delete</span> l<span class="op">;</span></span>
-<span id="cb16-11"><a aria-label="11"></a>        <span class="op">}</span></span>
-<span id="cb16-12"><a aria-label="12"></a>    <span class="op">}</span></span>
-<span id="cb16-13"><a aria-label="13"></a>    Sequential<span class="op">(</span><span class="at">const</span> Sequential<span class="op">&amp;)</span> <span class="op">=</span> <span class="kw">delete</span><span class="op">;</span>              <span class="co">// copia vietata</span></span>
-<span id="cb16-14"><a aria-label="14"></a>    Sequential<span class="op">&amp;</span> <span class="kw">operator</span><span class="op">=(</span><span class="at">const</span> Sequential<span class="op">&amp;)</span> <span class="op">=</span> <span class="kw">delete</span><span class="op">;</span>   <span class="co">// assegnamento vietato</span></span>
-<span id="cb16-15"><a aria-label="15"></a></span>
-<span id="cb16-16"><a aria-label="16"></a>    <span class="dt">void</span> add<span class="op">(</span>Layer<span class="op">&lt;</span>ntype<span class="op">&gt;*</span> layer<span class="op">)</span> <span class="op">{</span> layers<span class="op">.</span>push_back<span class="op">(</span>layer<span class="op">);</span> <span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb17-1"><a aria-label="1"></a><span class="kw">template</span> <span class="op">&lt;</span><span class="kw">typename</span> ntype<span class="op">&gt;</span></span>
+<span id="cb17-2"><a aria-label="2"></a><span class="kw">class</span> Sequential <span class="op">:</span> <span class="kw">public</span> Layer<span class="op">&lt;</span>ntype<span class="op">&gt;</span> <span class="op">{</span></span>
+<span id="cb17-3"><a aria-label="3"></a><span class="kw">private</span><span class="op">:</span></span>
+<span id="cb17-4"><a aria-label="4"></a>    <span class="bu">std::</span>vector<span class="op">&lt;</span>Layer<span class="op">&lt;</span>ntype<span class="op">&gt;*&gt;</span> layers<span class="op">;</span>   <span class="co">// i layer, creati con new</span></span>
+<span id="cb17-5"><a aria-label="5"></a></span>
+<span id="cb17-6"><a aria-label="6"></a><span class="kw">public</span><span class="op">:</span></span>
+<span id="cb17-7"><a aria-label="7"></a>    Sequential<span class="op">()</span> <span class="op">{}</span></span>
+<span id="cb17-8"><a aria-label="8"></a>    <span class="op">~</span>Sequential<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb17-9"><a aria-label="9"></a>        <span class="cf">for</span> <span class="op">(</span>Layer<span class="op">&lt;</span>ntype<span class="op">&gt;*</span> l <span class="op">:</span> layers<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb17-10"><a aria-label="10"></a>            <span class="kw">delete</span> l<span class="op">;</span></span>
+<span id="cb17-11"><a aria-label="11"></a>        <span class="op">}</span></span>
+<span id="cb17-12"><a aria-label="12"></a>    <span class="op">}</span></span>
+<span id="cb17-13"><a aria-label="13"></a>    Sequential<span class="op">(</span><span class="at">const</span> Sequential<span class="op">&amp;)</span> <span class="op">=</span> <span class="kw">delete</span><span class="op">;</span>              <span class="co">// copia vietata</span></span>
+<span id="cb17-14"><a aria-label="14"></a>    Sequential<span class="op">&amp;</span> <span class="kw">operator</span><span class="op">=(</span><span class="at">const</span> Sequential<span class="op">&amp;)</span> <span class="op">=</span> <span class="kw">delete</span><span class="op">;</span>   <span class="co">// assegnamento vietato</span></span>
+<span id="cb17-15"><a aria-label="15"></a></span>
+<span id="cb17-16"><a aria-label="16"></a>    <span class="dt">void</span> add<span class="op">(</span>Layer<span class="op">&lt;</span>ntype<span class="op">&gt;*</span> layer<span class="op">)</span> <span class="op">{</span> layers<span class="op">.</span>push_back<span class="op">(</span>layer<span class="op">);</span> <span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>È la <code>Sequential</code> del Laboratorio 08 con <code>Layer&lt;ntype&gt;</code> al posto di <code>Layer</code>; distruttore e <code>add</code> stanno dentro la classe. Ora è anche lei un <code>Layer&lt;ntype&gt;</code>: un gruppo di layer è un layer, come uno strato nei diagrammi delle reti (Lezione 15).</p>
 </section>
 <section id="task-5-segue-il-forward-della-rete" class="slide level2 smaller">
 <h2>Task 5 (segue): il <code>forward</code> della rete</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb17-1"><a aria-label="1"></a>    <span class="co">// l'uscita di ogni layer e' l'ingresso del successivo, senza copie</span></span>
-<span id="cb17-2"><a aria-label="2"></a>    Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> forward<span class="op">(</span><span class="at">const</span> Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> input<span class="op">)</span> <span class="kw">override</span> <span class="op">{</span></span>
-<span id="cb17-3"><a aria-label="3"></a>        <span class="cf">if</span> <span class="op">(</span>layers<span class="op">.</span>size<span class="op">()</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span></span>
-<span id="cb17-4"><a aria-label="4"></a>            <span class="cf">throw</span> <span class="bu">std::</span>runtime_error<span class="op">(</span><span class="st">"[Sequential] la rete non ha layer"</span><span class="op">);</span></span>
-<span id="cb17-5"><a aria-label="5"></a>        <span class="at">const</span> Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;*</span> ingresso <span class="op">=</span> <span class="op">&amp;</span>input<span class="op">;</span>   <span class="co">// l'ingresso del prossimo layer</span></span>
-<span id="cb17-6"><a aria-label="6"></a>        Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;*</span> uscita <span class="op">=</span> <span class="kw">nullptr</span><span class="op">;</span>          <span class="co">// l'uscita dell'ultimo layer</span></span>
-<span id="cb17-7"><a aria-label="7"></a>        <span class="cf">for</span> <span class="op">(</span>Layer<span class="op">&lt;</span>ntype<span class="op">&gt;*</span> l <span class="op">:</span> layers<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb17-8"><a aria-label="8"></a>            uscita <span class="op">=</span> <span class="op">&amp;</span>l<span class="op">-&gt;</span>forward<span class="op">(*</span>ingresso<span class="op">);</span></span>
-<span id="cb17-9"><a aria-label="9"></a>            <span class="co">// Task 5, da completare: l'uscita di l diventa l'ingresso del prossimo layer</span></span>
-<span id="cb17-10"><a aria-label="10"></a>        <span class="op">}</span></span>
-<span id="cb17-11"><a aria-label="11"></a>        <span class="cf">return</span> <span class="op">*</span>uscita<span class="op">;</span></span>
-<span id="cb17-12"><a aria-label="12"></a>    <span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb18-1"><a aria-label="1"></a>    <span class="co">// l'uscita di ogni layer e' l'ingresso del successivo, senza copie</span></span>
+<span id="cb18-2"><a aria-label="2"></a>    Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> forward<span class="op">(</span><span class="at">const</span> Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> input<span class="op">)</span> <span class="kw">override</span> <span class="op">{</span></span>
+<span id="cb18-3"><a aria-label="3"></a>        <span class="cf">if</span> <span class="op">(</span>layers<span class="op">.</span>size<span class="op">()</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span></span>
+<span id="cb18-4"><a aria-label="4"></a>            <span class="cf">throw</span> <span class="bu">std::</span>runtime_error<span class="op">(</span><span class="st">"[Sequential] la rete non ha layer"</span><span class="op">);</span></span>
+<span id="cb18-5"><a aria-label="5"></a>        <span class="at">const</span> Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;*</span> ingresso <span class="op">=</span> <span class="op">&amp;</span>input<span class="op">;</span>   <span class="co">// l'ingresso del prossimo layer</span></span>
+<span id="cb18-6"><a aria-label="6"></a>        Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;*</span> uscita <span class="op">=</span> <span class="kw">nullptr</span><span class="op">;</span>          <span class="co">// l'uscita dell'ultimo layer</span></span>
+<span id="cb18-7"><a aria-label="7"></a>        <span class="cf">for</span> <span class="op">(</span>Layer<span class="op">&lt;</span>ntype<span class="op">&gt;*</span> l <span class="op">:</span> layers<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb18-8"><a aria-label="8"></a>            uscita <span class="op">=</span> <span class="op">&amp;</span>l<span class="op">-&gt;</span>forward<span class="op">(*</span>ingresso<span class="op">);</span></span>
+<span id="cb18-9"><a aria-label="9"></a>            <span class="co">// Task 5, da completare: l'uscita di l diventa l'ingresso del prossimo layer</span></span>
+<span id="cb18-10"><a aria-label="10"></a>        <span class="op">}</span></span>
+<span id="cb18-11"><a aria-label="11"></a>        <span class="cf">return</span> <span class="op">*</span>uscita<span class="op">;</span></span>
+<span id="cb18-12"><a aria-label="12"></a>    <span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>ingresso</code> e <code>uscita</code> sono puntatori a matrici; <code>ingresso</code> è un puntatore a una matrice costante (Lezione 06), perché la matrice d’ingresso si legge e non si modifica. <code>l-&gt;forward(*ingresso)</code> restituisce un reference all’<code>outputs</code> di <code>l</code>, e con <code>&amp;</code> se ne prende l’indirizzo: da un layer al successivo passa un indirizzo, nessuna matrice viene copiata.</p>
 <p><strong>Da scrivere:</strong> al posto del commento, una riga che fa puntare <code>ingresso</code> dove punta <code>uscita</code>.</p>
 </section>
@@ -1205,30 +1217,30 @@ tanh:     -0.964028         0  0.964028</code></pre>
 <section id="task-6-float-e-double" class="slide level2 smaller">
 <h2>Task 6: <code>float</code> e <code>double</code></h2>
 <p><strong>Scopo:</strong> la stessa rete in <code>float</code> e in <code>double</code>, e la differenza fra le uscite. Le due reti devono differire solo nel tipo degli elementi.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb18-1"><a aria-label="1"></a><span class="dt">void</span> confronto_precisione<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb18-2"><a aria-label="2"></a>    rng<span class="op">.</span>seed<span class="op">(</span><span class="dv">42</span><span class="op">);</span></span>
-<span id="cb18-3"><a aria-label="3"></a>    Sequential<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;</span> rete32<span class="op">;</span></span>
-<span id="cb18-4"><a aria-label="4"></a>    rete32<span class="op">.</span>add<span class="op">(</span><span class="kw">new</span> DenseLayer<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;(</span><span class="dv">128</span><span class="op">,</span> <span class="dv">784</span><span class="op">));</span></span>
-<span id="cb18-5"><a aria-label="5"></a>    rete32<span class="op">.</span>add<span class="op">(</span><span class="kw">new</span> SigmoidLayer<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;());</span></span>
-<span id="cb18-6"><a aria-label="6"></a>    rete32<span class="op">.</span>add<span class="op">(</span><span class="kw">new</span> DenseLayer<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;(</span><span class="dv">10</span><span class="op">,</span> <span class="dv">128</span><span class="op">));</span></span>
-<span id="cb18-7"><a aria-label="7"></a>    rete32<span class="op">.</span>add<span class="op">(</span><span class="kw">new</span> TanhLayer<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;());</span></span>
-<span id="cb18-8"><a aria-label="8"></a></span>
-<span id="cb18-9"><a aria-label="9"></a>    rng<span class="op">.</span>seed<span class="op">(</span><span class="dv">42</span><span class="op">);</span>                        <span class="co">// di nuovo: gli stessi pesi</span></span>
-<span id="cb18-10"><a aria-label="10"></a>    Sequential<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;</span> rete64<span class="op">;</span></span>
-<span id="cb18-11"><a aria-label="11"></a>    rete64<span class="op">.</span>add<span class="op">(</span><span class="kw">new</span> DenseLayer<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;(</span><span class="dv">128</span><span class="op">,</span> <span class="dv">784</span><span class="op">));</span></span>
-<span id="cb18-12"><a aria-label="12"></a>    rete64<span class="op">.</span>add<span class="op">(</span><span class="kw">new</span> SigmoidLayer<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;());</span></span>
-<span id="cb18-13"><a aria-label="13"></a>    rete64<span class="op">.</span>add<span class="op">(</span><span class="kw">new</span> DenseLayer<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;(</span><span class="dv">10</span><span class="op">,</span> <span class="dv">128</span><span class="op">));</span></span>
-<span id="cb18-14"><a aria-label="14"></a>    rete64<span class="op">.</span>add<span class="op">(</span><span class="kw">new</span> TanhLayer<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;());</span></span>
-<span id="cb18-15"><a aria-label="15"></a></span>
-<span id="cb18-16"><a aria-label="16"></a>    Matrix<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;</span> x32<span class="op">(</span><span class="dv">784</span><span class="op">,</span> <span class="dv">1</span><span class="op">);</span></span>
-<span id="cb18-17"><a aria-label="17"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="dv">784</span><span class="op">;</span> i<span class="op">++)</span> x32<span class="op">(</span>i<span class="op">)</span> <span class="op">=</span> rng<span class="op">.</span>ranf<span class="op">();</span></span>
-<span id="cb18-18"><a aria-label="18"></a>    Matrix<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;</span> x64 <span class="op">=</span> x32<span class="op">.</span>cast<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;();</span>   <span class="co">// lo stesso ingresso, in double</span></span>
-<span id="cb18-19"><a aria-label="19"></a></span>
-<span id="cb18-20"><a aria-label="20"></a>    Matrix<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;&amp;</span> y32 <span class="op">=</span> rete32<span class="op">.</span>forward<span class="op">(</span>x32<span class="op">);</span></span>
-<span id="cb18-21"><a aria-label="21"></a>    Matrix<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;&amp;</span> y64 <span class="op">=</span> rete64<span class="op">.</span>forward<span class="op">(</span>x64<span class="op">);</span></span>
-<span id="cb18-22"><a aria-label="22"></a>    <span class="dt">double</span> scarto <span class="op">=</span> <span class="op">(</span>y32<span class="op">.</span>cast<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;()</span> <span class="op">-</span> y64<span class="op">).</span>cwiseAbs<span class="op">().</span>maxCoeff<span class="op">();</span></span>
-<span id="cb18-23"><a aria-label="23"></a>    <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"scarto massimo float/double: "</span> <span class="op">&lt;&lt;</span> scarto <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl<span class="op">;</span></span>
-<span id="cb18-24"><a aria-label="24"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb19-1"><a aria-label="1"></a><span class="dt">void</span> confronto_precisione<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb19-2"><a aria-label="2"></a>    rng<span class="op">.</span>seed<span class="op">(</span><span class="dv">42</span><span class="op">);</span></span>
+<span id="cb19-3"><a aria-label="3"></a>    Sequential<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;</span> rete32<span class="op">;</span></span>
+<span id="cb19-4"><a aria-label="4"></a>    rete32<span class="op">.</span>add<span class="op">(</span><span class="kw">new</span> DenseLayer<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;(</span><span class="dv">128</span><span class="op">,</span> <span class="dv">784</span><span class="op">));</span></span>
+<span id="cb19-5"><a aria-label="5"></a>    rete32<span class="op">.</span>add<span class="op">(</span><span class="kw">new</span> SigmoidLayer<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;());</span></span>
+<span id="cb19-6"><a aria-label="6"></a>    rete32<span class="op">.</span>add<span class="op">(</span><span class="kw">new</span> DenseLayer<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;(</span><span class="dv">10</span><span class="op">,</span> <span class="dv">128</span><span class="op">));</span></span>
+<span id="cb19-7"><a aria-label="7"></a>    rete32<span class="op">.</span>add<span class="op">(</span><span class="kw">new</span> TanhLayer<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;());</span></span>
+<span id="cb19-8"><a aria-label="8"></a></span>
+<span id="cb19-9"><a aria-label="9"></a>    rng<span class="op">.</span>seed<span class="op">(</span><span class="dv">42</span><span class="op">);</span>                        <span class="co">// di nuovo: gli stessi pesi</span></span>
+<span id="cb19-10"><a aria-label="10"></a>    Sequential<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;</span> rete64<span class="op">;</span></span>
+<span id="cb19-11"><a aria-label="11"></a>    rete64<span class="op">.</span>add<span class="op">(</span><span class="kw">new</span> DenseLayer<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;(</span><span class="dv">128</span><span class="op">,</span> <span class="dv">784</span><span class="op">));</span></span>
+<span id="cb19-12"><a aria-label="12"></a>    rete64<span class="op">.</span>add<span class="op">(</span><span class="kw">new</span> SigmoidLayer<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;());</span></span>
+<span id="cb19-13"><a aria-label="13"></a>    rete64<span class="op">.</span>add<span class="op">(</span><span class="kw">new</span> DenseLayer<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;(</span><span class="dv">10</span><span class="op">,</span> <span class="dv">128</span><span class="op">));</span></span>
+<span id="cb19-14"><a aria-label="14"></a>    rete64<span class="op">.</span>add<span class="op">(</span><span class="kw">new</span> TanhLayer<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;());</span></span>
+<span id="cb19-15"><a aria-label="15"></a></span>
+<span id="cb19-16"><a aria-label="16"></a>    Matrix<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;</span> x32<span class="op">(</span><span class="dv">784</span><span class="op">,</span> <span class="dv">1</span><span class="op">);</span></span>
+<span id="cb19-17"><a aria-label="17"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="dv">784</span><span class="op">;</span> i<span class="op">++)</span> x32<span class="op">(</span>i<span class="op">)</span> <span class="op">=</span> rng<span class="op">.</span>ranf<span class="op">();</span></span>
+<span id="cb19-18"><a aria-label="18"></a>    Matrix<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;</span> x64 <span class="op">=</span> x32<span class="op">.</span>cast<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;();</span>   <span class="co">// lo stesso ingresso, in double</span></span>
+<span id="cb19-19"><a aria-label="19"></a></span>
+<span id="cb19-20"><a aria-label="20"></a>    Matrix<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;&amp;</span> y32 <span class="op">=</span> rete32<span class="op">.</span>forward<span class="op">(</span>x32<span class="op">);</span></span>
+<span id="cb19-21"><a aria-label="21"></a>    Matrix<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;&amp;</span> y64 <span class="op">=</span> rete64<span class="op">.</span>forward<span class="op">(</span>x64<span class="op">);</span></span>
+<span id="cb19-22"><a aria-label="22"></a>    <span class="dt">double</span> scarto <span class="op">=</span> <span class="op">(</span>y32<span class="op">.</span>cast<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;()</span> <span class="op">-</span> y64<span class="op">).</span>cwiseAbs<span class="op">().</span>maxCoeff<span class="op">();</span></span>
+<span id="cb19-23"><a aria-label="23"></a>    <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"scarto massimo float/double: "</span> <span class="op">&lt;&lt;</span> scarto <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl<span class="op">;</span></span>
+<span id="cb19-24"><a aria-label="24"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="task-6-segue-lo-scarto" class="slide level2 smaller">
 <h2>Task 6 (segue): lo scarto</h2>
@@ -1246,8 +1258,8 @@ tanh:     -0.964028         0  0.964028</code></pre>
 <li><p>In <code>confronto_precisione</code> cancellate il secondo <code>rng.seed(42);</code>. Quanto vale lo scarto?<br>
 <span class="fragment"><code>1.49253</code>: le due reti hanno pesi diversi, e lo scarto non dice più niente sulla precisione.</span></p></li>
 <li><p>Rimettete la riga, e al posto della riga con <code>cast</code> scrivete queste due. Quanto vale lo scarto?</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb19-1"><a aria-label="1"></a>Matrix<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;</span> x64<span class="op">(</span><span class="dv">784</span><span class="op">,</span> <span class="dv">1</span><span class="op">);</span></span>
-<span id="cb19-2"><a aria-label="2"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="dv">784</span><span class="op">;</span> i<span class="op">++)</span> x64<span class="op">(</span>i<span class="op">)</span> <span class="op">=</span> rng<span class="op">.</span>ranf<span class="op">();</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb20-1"><a aria-label="1"></a>Matrix<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;</span> x64<span class="op">(</span><span class="dv">784</span><span class="op">,</span> <span class="dv">1</span><span class="op">);</span></span>
+<span id="cb20-2"><a aria-label="2"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="dv">784</span><span class="op">;</span> i<span class="op">++)</span> x64<span class="op">(</span>i<span class="op">)</span> <span class="op">=</span> rng<span class="op">.</span>ranf<span class="op">();</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p><span class="fragment"><code>0.273594</code>: le due reti ricevono ingressi diversi.</span></p></li>
 </ol>
 <p>I due programmi girano senza errori e stampano numeri plausibili, eppure non misurano la differenza fra <code>float</code> e <code>double</code>: un confronto ha senso solo se le due misure differiscono per una cosa sola.</p>
@@ -1260,17 +1272,17 @@ tanh:     -0.964028         0  0.964028</code></pre>
 <section id="task-7-facoltativo-il-tempo" class="slide level2 smaller">
 <h2>Task 7 (facoltativo): il tempo</h2>
 <p><strong>Scopo:</strong> misurare quanto è più veloce la rete del Task 6 in <code>float</code> che in <code>double</code>, con una sola funzione template usata per i due tipi (Lezione 16).</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb20-1"><a aria-label="1"></a><span class="kw">template</span> <span class="op">&lt;</span><span class="kw">typename</span> ntype<span class="op">&gt;</span></span>
-<span id="cb20-2"><a aria-label="2"></a><span class="dt">double</span> tempo_forward<span class="op">(</span><span class="dt">int</span> n<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb20-3"><a aria-label="3"></a>    <span class="cf">return</span> <span class="fl">0.0</span><span class="op">;</span></span>
-<span id="cb20-4"><a aria-label="4"></a><span class="op">}</span></span>
-<span id="cb20-5"><a aria-label="5"></a></span>
-<span id="cb20-6"><a aria-label="6"></a><span class="dt">void</span> prova_tempo<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb20-7"><a aria-label="7"></a>    <span class="dt">double</span> tf <span class="op">=</span> tempo_forward<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;(</span><span class="dv">10000</span><span class="op">);</span></span>
-<span id="cb20-8"><a aria-label="8"></a>    <span class="dt">double</span> td <span class="op">=</span> tempo_forward<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;(</span><span class="dv">10000</span><span class="op">);</span></span>
-<span id="cb20-9"><a aria-label="9"></a>    <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"10000 forward: float "</span> <span class="op">&lt;&lt;</span> tf <span class="op">&lt;&lt;</span> <span class="st">" ms, double "</span> <span class="op">&lt;&lt;</span> td <span class="op">&lt;&lt;</span> <span class="st">" ms, rapporto "</span></span>
-<span id="cb20-10"><a aria-label="10"></a>              <span class="op">&lt;&lt;</span> td <span class="op">/</span> tf <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl<span class="op">;</span></span>
-<span id="cb20-11"><a aria-label="11"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb21-1"><a aria-label="1"></a><span class="kw">template</span> <span class="op">&lt;</span><span class="kw">typename</span> ntype<span class="op">&gt;</span></span>
+<span id="cb21-2"><a aria-label="2"></a><span class="dt">double</span> tempo_forward<span class="op">(</span><span class="dt">int</span> n<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb21-3"><a aria-label="3"></a>    <span class="cf">return</span> <span class="fl">0.0</span><span class="op">;</span></span>
+<span id="cb21-4"><a aria-label="4"></a><span class="op">}</span></span>
+<span id="cb21-5"><a aria-label="5"></a></span>
+<span id="cb21-6"><a aria-label="6"></a><span class="dt">void</span> prova_tempo<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb21-7"><a aria-label="7"></a>    <span class="dt">double</span> tf <span class="op">=</span> tempo_forward<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;(</span><span class="dv">10000</span><span class="op">);</span></span>
+<span id="cb21-8"><a aria-label="8"></a>    <span class="dt">double</span> td <span class="op">=</span> tempo_forward<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;(</span><span class="dv">10000</span><span class="op">);</span></span>
+<span id="cb21-9"><a aria-label="9"></a>    <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"10000 forward: float "</span> <span class="op">&lt;&lt;</span> tf <span class="op">&lt;&lt;</span> <span class="st">" ms, double "</span> <span class="op">&lt;&lt;</span> td <span class="op">&lt;&lt;</span> <span class="st">" ms, rapporto "</span></span>
+<span id="cb21-10"><a aria-label="10"></a>              <span class="op">&lt;&lt;</span> td <span class="op">/</span> tf <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl<span class="op">;</span></span>
+<span id="cb21-11"><a aria-label="11"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Da scrivere:</strong> in <code>main.cpp</code>, il corpo di <code>tempo_forward</code>: la rete del Task 6 con <code>Sequential&lt;ntype&gt;</code>, un ingresso <code>Matrix&lt;ntype&gt;::Random(784, 1)</code> e gli <code>n</code> forward misurati con <code>std::chrono</code>, come nel Task 4 del Laboratorio 07. Poi nel <code>main</code> togliete <code>//</code> davanti a <code>prova_tempo();</code>.</p>
 </section>
 <section id="task-7-segue-il-rapporto" class="slide level2 smaller">
