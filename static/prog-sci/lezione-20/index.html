@@ -1002,9 +1002,18 @@ Cristiano De Michele
 <li><strong>Svantaggio</strong>: supera il minimo per inerzia e oscilla intorno a esso; l’attrito smorza le oscillazioni (a sinistra, dopo il passo 20).</li>
 </ul>
 </section>
+<section id="perché-cambiare-eta" class="slide level2 smaller">
+<h2>Perché cambiare <span class="math inline">\(\eta\)</span></h2>
+<p>Con lo SGD, con o senza momentum, un <span class="math inline">\(\eta\)</span> fisso è un compromesso:</p>
+<ul>
+<li><strong>all’inizio</strong> un <span class="math inline">\(\eta\)</span> grande avanza in fretta e porta verso i minimi larghi, che generalizzano meglio: in quelli stretti, cioè molto curvi, un passo grande non è stabile, e il rumore dello SGD, che con <span class="math inline">\(\eta\)</span> grande sposta di più i pesi, li fa uscire;</li>
+<li><strong>alla fine</strong> serve un <span class="math inline">\(\eta\)</span> piccolo: vicino al minimo il gradiente di un solo elemento del dataset non si annulla, e con <span class="math inline">\(\eta\)</span> grande i pesi oscillano invece di scendere sul fondo.</li>
+</ul>
+<p>Nelle reti grandi, nei primi passi si fa spesso il contrario: <span class="math inline">\(\eta\)</span> cresce da quasi zero in qualche centinaio di passi (<em>warmup</em>), perché all’inizio la loss può essere molto ripida e un <span class="math inline">\(\eta\)</span> grande da subito può far divergere l’addestramento.</p>
+</section>
 <section id="i-learning-rate-scheduler" class="slide level2 smaller">
 <h2>I learning rate scheduler</h2>
-<p>Con lo SGD un <span class="math inline">\(\eta\)</span> fisso è un compromesso: deve essere abbastanza grande per avanzare in fretta all’inizio, ma abbastanza piccolo per fermarsi sul minimo alla fine. Vicino al minimo il gradiente di un solo elemento del dataset non si annulla, e con <span class="math inline">\(\eta\)</span> grande i pesi oscillano. Un <strong>learning rate scheduler</strong> cambia <span class="math inline">\(\eta\)</span> a ogni epoca; <span class="math inline">\(\mu\)</span> no, perché regola anche la memoria:</p>
+<p>Un <strong>learning rate scheduler</strong> cambia <span class="math inline">\(\eta\)</span> a ogni epoca; <span class="math inline">\(\mu\)</span> no, perché regola anche la memoria:</p>
 <ul>
 <li><strong>ReduceLROnPlateau</strong> — reattiva: si tiene la loss di validation migliore finora, <span class="math inline">\(E_{\text{best}}\)</span>; se per <code>patience</code> epoche (per esempio 5) la loss non scende sotto <span class="math inline">\(E_{\text{best}}\,(1 - 10^{-4})\)</span>, <span class="math inline">\(\eta \leftarrow \eta/10\)</span> e si ricomincia a contare.</li>
 <li><strong>Cosine annealing</strong> — programmata: <span class="math inline">\(\eta(t) = \eta_{\min} + \tfrac{1}{2}(\eta_{\max} - \eta_{\min})\big[1 + \cos(\pi t/T)\big]\)</span> nelle epoche <span class="math inline">\(t \le T\)</span>. È mezzo periodo di coseno: <span class="math inline">\(\eta\)</span> scende sempre, più in fretta a metà.</li>
