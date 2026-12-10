@@ -1100,7 +1100,7 @@ Cristiano De Michele
 <span data-code-cell="annotated-cell-8" data-code-lines="6" data-code-annotation="3">Si costruisce un temporaneo con <code>Datum(double)</code> e lo si assegna a <code>d1</code> con <code>operator=</code>.</span>
 </dd>
 </dl>
-<p>Le conversioni implicite possono nascondere errori. Con <code>explicit Datum(double v)</code> le tre righe sopra non compilano; restano ammessi <code>Datum d1(2.0);</code> e <code>static_cast&lt;Datum&gt;(2.0)</code>.</p>
+<p>Le conversioni implicite possono nascondere errori. Con <code>explicit Datum(double v)</code> le tre righe sopra non compilano; restano ammessi <code>Datum d1(2.0);</code> e <code>static_cast&lt;Datum&gt;(2.0)</code>. La conversione opposta, da <code>Datum</code> a <code>double</code>, la definisce un operatore di conversione (Lezione 10).</p>
 </section>
 <section id="esercizio-veloce-il-setter" class="slide level2 smaller">
 <h2>Esercizio veloce: il setter</h2>

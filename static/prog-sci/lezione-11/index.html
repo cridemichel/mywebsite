@@ -1158,7 +1158,7 @@ Cristiano De Michele
 </dd>
 </dl>
 </div><div class="column" style="width:40%;">
-<p><code>std::getline</code> restituisce lo stream, che come condizione vale <code>false</code> quando l’ultima lettura è fallita: alla fine del file il ciclo termina. È lo stato che nella Lezione 04 si controllava con <code>std::cin.fail()</code>.</p>
+<p><code>std::getline</code> restituisce lo stream, che come condizione vale <code>false</code> quando l’ultima lettura è fallita: alla fine del file il ciclo termina. Lo fa l’<code>operator bool</code> dello stream (Lezione 10), che restituisce <code>!fail()</code> (Lezione 04).</p>
 <p>Con <code>mnist_test.csv</code> il programma stampa <code>Lette 10001 righe</code>: l’intestazione e le 10 000 immagini.</p>
 </div></div>
 </section>

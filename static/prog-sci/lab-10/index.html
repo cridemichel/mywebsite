@@ -995,15 +995,15 @@ tanh:     -0.964028         0  0.964028</code></pre>
 <section id="task-1-i-file-del-laboratorio-10" class="slide level2 smaller scrollable">
 <h2>Task 1: i file del Laboratorio 10</h2>
 <p><strong>Scopo:</strong> aggiungere al progetto le tre strategie e il <code>main</code> di oggi.</p>
-<p><strong>Chi non ha completato il Laboratorio 09</strong> passa alla slide seguente.</p>
+<p><strong>Chi non ha completato il Laboratorio 09</strong> passa alla slide seguente, <strong>chi vuole tenere il suo <code>sequential.hpp</code></strong> alla slide «Task 1: chi tiene i suoi file».</p>
 <ol type="1">
 <li><p>Fate una copia della cartella del progetto, o un commit.</p></li>
-<li><p>Scaricate <a href="file-laboratorio-10.zip" download="file-laboratorio-10.zip"><code>file-laboratorio-10.zip</code></a>, estraetelo e copiate nella cartella del progetto i cinque file che contiene: <code>sequential.hpp</code> e <code>main.cpp</code> al posto dei vostri, e i nuovi <code>loss.hpp</code>, <code>optimizers.hpp</code> e <code>schedulers.hpp</code>.</p></li>
+<li><p>Scaricate <a href="file-laboratorio-10.zip" download="file-laboratorio-10.zip"><code>file-laboratorio-10.zip</code></a>, estraetelo e copiate nella cartella del progetto i cinque file che contiene: <code>sequential.hpp</code> e <code>main.cpp</code> al posto dei vostri, e i tre file nuovi delle strategie.</p></li>
 <li><p>Compilate ed eseguite, dalla cartella del progetto:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a aria-label="1"></a><span class="fu">cmake</span> <span class="at">--build</span> build <span class="kw">&amp;&amp;</span> <span class="ex">./build/basic_neural</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Stampa <code>rete: uscita 10 x 1, min -0.906766, max 0.854103</code>.</p></li>
 </ol>
-<p><code>sequential.hpp</code> è quello della soluzione del Laboratorio 09, con i commenti del Task 2; <code>main.cpp</code> contiene le prove di oggi, con le chiamate dei Task 4–8 commentate.</p>
+<p><code>sequential.hpp</code> è quello della soluzione del Laboratorio 09, con i commenti del Task 2; nel <code>main</code> le prove dei Task 4–8 sono commentate.</p>
 </section>
 <section id="task-1-chi-riparte-dalla-soluzione" class="slide level2 smaller scrollable">
 <h2>Task 1: chi riparte dalla soluzione</h2>
@@ -1015,6 +1015,18 @@ tanh:     -0.964028         0  0.964028</code></pre>
 <li><p>Dalla cartella <code>basic_neural_plusplus</code>, la prima volta, configurate, compilate ed eseguite:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a aria-label="1"></a><span class="fu">cmake</span> <span class="at">-B</span> build <span class="kw">&amp;&amp;</span> <span class="fu">cmake</span> <span class="at">--build</span> build <span class="kw">&amp;&amp;</span> <span class="ex">./build/basic_neural</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div></li>
 </ol>
+<p>Da qui si prosegue come gli altri, dal Task 2.</p>
+</section>
+<section id="task-1-chi-tiene-i-suoi-file" class="slide level2 smaller scrollable">
+<h2>Task 1: chi tiene i suoi file</h2>
+<p>Per chi ha completato il Laboratorio 09 e vuole continuare con il suo <code>sequential.hpp</code>:</p>
+<ol type="1">
+<li>Fate una copia della cartella del progetto, o un commit.</li>
+<li>Dallo zip copiate nella cartella del progetto <code>main.cpp</code>, al posto del vostro, e i tre file nuovi: <code>loss.hpp</code>, <code>optimizers.hpp</code> e <code>schedulers.hpp</code>.</li>
+<li>Compilate ed eseguite come nel Task 1.</li>
+</ol>
+<p>Il <code>sequential.hpp</code> dello zip non copiatelo: serve a leggere l’elenco delle modifiche del Task 2, nel commento alle righe 8–17. Le modifiche le fate nel vostro.</p>
+<p>Il <code>main</code> usa le classi e i metodi con i nomi e gli argomenti del Laboratorio 09, per esempio <code>DenseLayer&lt;float&gt;(128, 784)</code>, <code>add</code> e <code>forward</code>: se i vostri sono diversi, va adattato.</p>
 <p>Da qui si prosegue come gli altri, dal Task 2.</p>
 </section>
 <section id="task-2-sequential.hpp" class="slide level2 smaller">
