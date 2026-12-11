@@ -1335,7 +1335,7 @@ scarto massimo: 0</code></pre>
 <p>Attivate l’AddressSanitizer: le due righe del <code>CMakeLists.txt</code> (Laboratorio 04). In <code>load_model</code> mettete il risultato di <code>create_layer</code> in un <code>Layer&lt;ntype&gt;* raw_l</code>, e create il <code>std::unique_ptr</code> da <code>raw_l</code> solo dopo il primo <code>if (!is)</code>. Nel file <code>modello.txt</code>, al posto di <code>128 784</code>, scrivete <code>128 x</code>.</p>
 <p>Cosa stampa il programma?</p>
 <p><span class="fragment"><em><code>Errore: [load_model] modello.txt: configurazione del layer DenseLayer mancante o illeggibile</code></em>, e poi l’AddressSanitizer: <em><code>Direct leak of 64 byte(s) in 1 object(s)</code></em>, allocati in <code>create_from_stream</code>. L’eccezione è partita quando il layer non aveva ancora un proprietario: il <code>DenseLayer</code> creato con <code>new</code> non viene mai distrutto. Con il <code>std::unique_ptr</code> creato subito il leak sparisce. Sul Mac l’AddressSanitizer non cerca i leak: si usa <code>leaks --atExit -- ./build/basic_neural</code>, senza le due righe (Lezione 17).</span></p>
-<p>Alla fine rimettete tutto com’era: i due <code>save_model</code>, <code>load_model</code> e il <code>CMakeLists.txt</code>; il file si riscrive da sé alla prossima esecuzione.</p>
+<p>Alla fine rimettete tutto com’era: i due <code>save_model</code>, <code>load_model</code> e il <code>CMakeLists.txt</code>; il file <code>modello.txt</code> si riscrive da sé alla prossima esecuzione.</p>
 </section>
 <section id="task-6-facoltativo-le-cifre" class="slide level2 smaller">
 <h2>Task 6 (facoltativo): le cifre</h2>
@@ -1346,26 +1346,19 @@ scarto massimo: 0</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29" data-filename="main.cpp" data-startfrom="67"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp" style="counter-reset: source-line 66;"><span id="cb29-67"><a aria-label="67"></a><span class="co">// Laboratorio 11, Task 6 (facoltativo): la rete scritta con le cifre scelte</span></span>
 <span id="cb29-68"><a aria-label="68"></a><span class="dt">void</span> salva_con_cifre<span class="op">(</span><span class="at">const</span> Sequential<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;&amp;</span> rete<span class="op">,</span> <span class="at">const</span> <span class="bu">std::</span>string<span class="op">&amp;</span> nome<span class="op">,</span> <span class="dt">int</span> cifre<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb29-69"><a aria-label="69"></a>    <span class="co">// da completare: come save_model, ma con le cifre date e senza il messaggio;</span></span>
-<span id="cb29-70"><a aria-label="70"></a>    <span class="co">// i layer si scorrono con rete.get_layers()</span></span>
-<span id="cb29-71"><a aria-label="71"></a><span class="op">}</span></span>
-<span id="cb29-72"><a aria-label="72"></a></span>
-<span id="cb29-73"><a aria-label="73"></a><span class="dt">void</span> prova_cifre<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb29-74"><a aria-label="74"></a>    rng<span class="op">.</span>seed<span class="op">(</span><span class="dv">42</span><span class="op">);</span></span>
-<span id="cb29-75"><a aria-label="75"></a>    Sequential<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;</span> rete<span class="op">;</span></span>
-<span id="cb29-76"><a aria-label="76"></a>    costruisci_rete<span class="op">(</span>rete<span class="op">);</span></span>
-<span id="cb29-77"><a aria-label="77"></a>    Matrix<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;</span> x <span class="op">=</span> Matrix<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;::</span>Ones<span class="op">(</span><span class="dv">784</span><span class="op">,</span> <span class="dv">1</span><span class="op">);</span></span>
-<span id="cb29-78"><a aria-label="78"></a>    Matrix<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;</span> y1 <span class="op">=</span> rete<span class="op">.</span>forward<span class="op">(</span>x<span class="op">);</span></span>
-<span id="cb29-79"><a aria-label="79"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> cifre <span class="op">:</span> <span class="op">{</span><span class="dv">6</span><span class="op">,</span> <span class="dv">7</span><span class="op">,</span> <span class="dv">8</span><span class="op">,</span> <span class="dv">9</span><span class="op">})</span> <span class="op">{</span></span>
-<span id="cb29-80"><a aria-label="80"></a>        salva_con_cifre<span class="op">(</span>rete<span class="op">,</span> <span class="st">"cifre.txt"</span><span class="op">,</span> cifre<span class="op">);</span></span>
-<span id="cb29-81"><a aria-label="81"></a>        Sequential<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;</span> ricaricata<span class="op">;</span></span>
-<span id="cb29-82"><a aria-label="82"></a>        ricaricata<span class="op">.</span>load_model<span class="op">(</span><span class="st">"cifre.txt"</span><span class="op">);</span></span>
-<span id="cb29-83"><a aria-label="83"></a>        <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> cifre <span class="op">&lt;&lt;</span> <span class="st">" cifre: scarto "</span></span>
-<span id="cb29-84"><a aria-label="84"></a>                  <span class="op">&lt;&lt;</span> <span class="op">(</span>y1 <span class="op">-</span> ricaricata<span class="op">.</span>forward<span class="op">(</span>x<span class="op">)).</span>cwiseAbs<span class="op">().</span>maxCoeff<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl<span class="op">;</span></span>
-<span id="cb29-85"><a aria-label="85"></a>    <span class="op">}</span></span>
-<span id="cb29-86"><a aria-label="86"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb29-69"><a aria-label="69"></a>    <span class="co">// da completare: come save_model, ma con le cifre date e senza il messaggio, cioe'</span></span>
+<span id="cb29-70"><a aria-label="70"></a>    <span class="co">// std::ofstream os(nome), os.precision(cifre) e, per ogni layer, il nome dato da</span></span>
+<span id="cb29-71"><a aria-label="71"></a>    <span class="co">// get_type() e un a capo, poi save_config(os) e save_weights(os).</span></span>
+<span id="cb29-72"><a aria-label="72"></a>    <span class="co">// I layer si scorrono in uno di questi due modi:</span></span>
+<span id="cb29-73"><a aria-label="73"></a>    <span class="co">// - for (const auto&amp; l : rete.get_layers()), poi l-&gt;get_type() e cosi' via; per mettere</span></span>
+<span id="cb29-74"><a aria-label="74"></a>    <span class="co">//   il vettore in una variabile, const auto&amp; ls = rete.get_layers(): con auto ls, senza</span></span>
+<span id="cb29-75"><a aria-label="75"></a>    <span class="co">//   &amp;, il vettore si copierebbe, e un std::unique_ptr non si copia;</span></span>
+<span id="cb29-76"><a aria-label="76"></a>    <span class="co">// - for (size_t i = 0; i &lt; rete.size(); i++), poi rete.get_layer(i)-&gt;get_type() e cosi'</span></span>
+<span id="cb29-77"><a aria-label="77"></a>    <span class="co">//   via, come in prova_ricarica; con int i, -Wall avverte del confronto fra int e size_t.</span></span>
+<span id="cb29-78"><a aria-label="78"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><strong>Da scrivere:</strong> il corpo di <code>salva_con_cifre</code>, come nel commento, con il <code>for</code> per riferimento sul vettore di <code>get_layers()</code>. Poi togliete <code>//</code> davanti a <code>prova_cifre();</code>.</p>
+<p><code>prova_cifre</code>, subito sotto, salva la rete con 6, 7, 8 e 9 cifre, ogni volta la ricarica e stampa lo scarto massimo fra le uscite, come <code>prova_ricarica</code>.</p>
+<p><strong>Da scrivere:</strong> il corpo di <code>salva_con_cifre</code>, come nel commento, in uno dei due modi. Poi togliete <code>//</code> davanti a <code>prova_cifre();</code>.</p>
 </section>
 <section id="task-6-segue-loutput" class="slide level2 smaller">
 <h2>Task 6 (segue): l’output</h2>
@@ -1380,7 +1373,7 @@ scarto massimo: 0</code></pre>
 <section id="task-da-completare" class="slide level2 smaller">
 <h2>Task da completare</h2>
 <ul class="task-list">
-<li><label><input type="checkbox">I cinque file del Laboratorio 11; il programma compila e non stampa niente</label></li>
+<li><label><input type="checkbox">I file del Laboratorio 11, o per chi tiene i suoi file <code>main.cpp</code> e le righe da aggiungere; il programma compila e non stampa niente</label></li>
 <li><label><input type="checkbox"><code>DenseLayer</code>: <code>get_type</code>, <code>save_config</code>, <code>save_weights</code>, <code>load_weights</code>; <code>prova_layer</code> stampa <code>DenseLayer</code> e <code>2 3</code></label></li>
 <li><label><input type="checkbox"><code>get_type</code> e <code>save_config</code> nelle attivazioni, <code>get_type</code> nella <code>Sequential</code>, <code>save_model</code>; <code>modello.txt</code> con 101 640 righe</label></li>
 <li><label><input type="checkbox"><code>create_from_stream</code> nei tre layer e <code>create_layer</code>; <code>prova_fabbrica</code> stampa <code>DenseLayer, configurazione: 3 5</code></label></li>
