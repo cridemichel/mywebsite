@@ -931,7 +931,8 @@ rete: uscita 10 x 1, min -0.906766, max 0.854103</code></pre>
 <span id="cb7-63"><a aria-label="63"></a>    <span class="op">}</span></span>
 <span id="cb7-64"><a aria-label="64"></a><span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Con <span class="math inline">\(\eta = 0{,}1\)</span>, <code>E</code> scende a 0.64, 0.4096 e 0.262144: ogni passo moltiplica la distanza dal bersaglio per <span class="math inline">\(1 - 2\eta = 0{,}8\)</span>.</p>
+<p>Qui l’ottimizzatore aggiorna direttamente le previsioni <code>p</code>, non i pesi di un layer: le uscite della «rete» sono i suoi parametri. I pesi li aggiornerà nel Laboratorio 13.</p>
+<p>Con <span class="math inline">\(\eta = 0{,}1\)</span>, <code>E</code> scende a 0.64, 0.4096 e 0.262144. Il gradiente di <span class="math inline">\(E = \sum_i (p_i - t_i)^2\)</span> è <span class="math inline">\(2(\mathbf{p} - \mathbf{t})\)</span>, quindi il passo <span class="math inline">\(\mathbf{p} \leftarrow \mathbf{p} - 2\eta\,(\mathbf{p} - \mathbf{t})\)</span> moltiplica <span class="math inline">\(\mathbf{p} - \mathbf{t}\)</span> per <span class="math inline">\(1 - 2\eta = 0{,}8\)</span>.</p>
 </section>
 <section id="soluzione-del-laboratorio-10-task-8" class="slide level2 smaller">
 <h2>Soluzione del Laboratorio 10, Task 8</h2>

@@ -1323,15 +1323,22 @@ lr dell'ottimizzatore: 0.05</code></pre>
 </div>
 <p><strong>Da scrivere:</strong> il corpo di <code>addestra</code>, come nel commento; poi togliete <code>//</code> davanti a <code>prova_strategie();</code>. I parametri da imparare sono le tre uscite <code>p</code>, senza una rete.</p>
 </section>
-<section id="task-7-segue-loutput-e-le-prove" class="slide level2 smaller">
-<h2>Task 7 (segue): l’output e le prove</h2>
+<section id="task-7-segue-loutput" class="slide level2 smaller">
+<h2>Task 7 (segue): l’output</h2>
 <pre><code>Current learning rate is 0.1
 epoca 0: E = 0.64
 Current learning rate is 0.1
 epoca 1: E = 0.4096
 Current learning rate is 0.1
 epoca 2: E = 0.262144</code></pre>
-<p>Con <span class="math inline">\(\eta = 0{,}1\)</span> ogni passo è <span class="math inline">\(\mathbf{p} \leftarrow \mathbf{p} - 0{,}2\,(\mathbf{p} - \mathbf{t})\)</span>: la distanza dal bersaglio si riduce di un fattore 0,8, e <span class="math inline">\(E\)</span> di 0,64.</p>
+<p>In <code>addestra</code> l’ottimizzatore aggiorna direttamente le previsioni <span class="math inline">\(\mathbf{p}\)</span>, non i pesi di un layer: i pesi li aggiornerà nel Laboratorio 13. Con <span class="math inline">\(\eta = 0{,}1\)</span>, a ogni epoca <span class="math inline">\(E\)</span> si moltiplica per 0,64: la slide seguente spiega perché.</p>
+</section>
+<section id="task-7-segue-il-passo-e-le-prove" class="slide level2 smaller">
+<h2>Task 7 (segue): il passo e le prove</h2>
+<p>Qui la «rete» è la più semplice possibile: le sue uscite sono i suoi parametri, <span class="math inline">\(\mathbf{y} = \mathbf{p}\)</span>. Per questo <code>loss-&gt;backward(p, t)</code>, il gradiente della loss rispetto alle uscite, è anche quello rispetto ai parametri.</p>
+<p>Con <span class="math inline">\(E = \sum_i (p_i - t_i)^2\)</span> il gradiente è <span class="math inline">\(2(\mathbf{p} - \mathbf{t})\)</span>, e un passo dello SD è <span class="math inline">\(\mathbf{p} \leftarrow \mathbf{p} - 2\eta\,(\mathbf{p} - \mathbf{t})\)</span>. Sottraendo <span class="math inline">\(\mathbf{t}\)</span> a sinistra e a destra:</p>
+<p><span class="math display">\[\mathbf{p} - \mathbf{t} \;\leftarrow\; (1 - 2\eta)\,(\mathbf{p} - \mathbf{t})\]</span></p>
+<p>Con <span class="math inline">\(\eta = 0{,}1\)</span> la distanza dal bersaglio si moltiplica per 0,8 a ogni passo, ed <span class="math inline">\(E\)</span>, che ne è il quadrato, per 0,64.</p>
 <p><strong>Provate:</strong> in <code>prova_strategie</code> scrivete <code>0.5</code> al posto di <code>0.1</code>, poi <code>1.0</code>. Cosa stampa?</p>
 <p><span class="fragment">Con 0,5 <code>E = 0</code> dalla prima epoca: il passo porta <span class="math inline">\(\mathbf{p}\)</span> esattamente su <span class="math inline">\(\mathbf{t}\)</span>. Con 1,0 <code>E = 1</code> sempre: <span class="math inline">\(\mathbf{p}\)</span> salta fra 2 e 0 da una parte all’altra del bersaglio, senza avvicinarsi, come il passo troppo lungo della Lezione 03.</span></p>
 </section>
