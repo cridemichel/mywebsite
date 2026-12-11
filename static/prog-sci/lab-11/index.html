@@ -1292,11 +1292,11 @@ TanhLayer</code></pre>
 <h2>Task 5 (segue): i controlli</h2>
 <p>I tre controlli dei commenti lanciano le tre eccezioni della slide precedente:</p>
 <ul>
-<li><code>if (!is)</code> dopo <code>create_layer</code> lancia se la lettura della configurazione è fallita: per esempio <code>128 x</code> al posto di <code>128 784</code>.</li>
-<li><code>if (!is)</code> dopo <code>load_weights</code> lancia se la lettura di un peso è fallita: <code>abc</code> al posto di un numero, o un file che finisce prima dell’ultimo peso.</li>
-<li><code>if (!is.eof())</code> dopo il ciclo non lancia mai. Il ciclo <code>while (is &gt;&gt; type)</code> finisce quando la lettura del nome fallisce, come <code>while (std::cin &gt;&gt; x)</code> (Lezione 04). Un nome è una parola qualsiasi, e una parola si legge sempre, tranne alla fine del file: se i due controlli dentro il ciclo non hanno lanciato, a fine ciclo lo stream è alla fine del file. Il terzo controllo è solo una rete di sicurezza.</li>
+<li><code>if (!is)</code> dopo <code>create_layer</code> lancia un’eccezione se la lettura della configurazione è fallita: per esempio <code>128 x</code> al posto di <code>128 784</code>.</li>
+<li><code>if (!is)</code> dopo <code>load_weights</code> lancia un’eccezione se la lettura di un peso è fallita: <code>abc</code> al posto di un numero, o un file che finisce prima dell’ultimo peso.</li>
+<li><code>if (!is.eof())</code> dopo il ciclo non lancia mai un’eccezione. Il ciclo <code>while (is &gt;&gt; type)</code> finisce quando la lettura del nome fallisce, come <code>while (std::cin &gt;&gt; x)</code> (Lezione 04). Un nome, cioè una parola qualsiasi, si legge sempre, tranne alla fine del file: se i due controlli dentro il ciclo non hanno lanciato un’eccezione, il ciclo finisce proprio lì. Il terzo controllo è solo una rete di sicurezza.</li>
 </ul>
-<p>Il risultato di <code>create_layer</code> va in un <code>std::unique_ptr</code> <strong>prima</strong> dei controlli. Se un controllo lancia l’eccezione, uscendo da <code>load_model</code> lo srotolamento dello stack (Lezione 19) distrugge il <code>std::unique_ptr</code>, e con lui il layer: nessun leak.</p>
+<p>Il risultato di <code>create_layer</code> va in un <code>std::unique_ptr</code> <strong>prima</strong> dei controlli. Se un controllo lancia un’eccezione, uscendo da <code>load_model</code> lo srotolamento dello stack (Lezione 19) distrugge il <code>std::unique_ptr</code>, e con lui il layer: nessun leak.</p>
 </section>
 <section id="task-5-segue-loutput" class="slide level2 smaller">
 <h2>Task 5 (segue): l’output</h2>
@@ -1307,7 +1307,7 @@ layer ricaricati: DenseLayer SigmoidLayer DenseLayer TanhLayer
 scarto massimo: 0</code></pre>
 <ul>
 <li>La rete ricaricata è nata vuota: i quattro layer, del tipo e delle dimensioni giusti, li ha creati il Factory Method.</li>
-<li>Lo scarto è esattamente 0: le 17 cifre bastano a rileggere ogni peso identico.</li>
+<li>Lo scarto massimo è la più grande differenza, in valore assoluto, fra le uscite delle due reti con lo stesso ingresso, un vettore di 784 uni. È esattamente 0: le 17 cifre bastano a rileggere ogni peso identico.</li>
 </ul>
 </section>
 <section id="task-5-segue-laccesso-ai-layer" class="slide level2 smaller">
@@ -1322,7 +1322,7 @@ scarto massimo: 0</code></pre>
 </section>
 <section id="task-5-segue-provate" class="slide level2 smaller scrollable">
 <h2>Task 5 (segue): provate</h2>
-<p>In <code>prova_ricarica</code> commentate <code>rete.save_model("modello.txt");</code>: il programma rilegge il file che modificate con l’editor, qui e nella slide seguente.</p>
+<p>In <code>prova_salvataggio</code> e in <code>prova_ricarica</code> commentate <code>rete.save_model("modello.txt");</code>: altrimenti <code>modello.txt</code> si riscrive prima di essere ricaricato. Così il programma rilegge il file che modificate con l’editor, qui e nella slide seguente.</p>
 <ol type="1">
 <li>In <code>modello.txt</code> scrivete <code>SigmaLayer</code> al posto di <code>SigmoidLayer</code>. Cosa stampa? E poi <code>echo $?</code>?<br>
 <span class="fragment"><em><code>Errore: [load_model] modello.txt: tipo di layer sconosciuto: 'SigmaLayer'</code></em>; <code>echo $?</code> stampa 1: il <code>main</code> ha ricevuto l’eccezione e ha restituito 1 (Lezione 20).</span></li>
@@ -1335,7 +1335,7 @@ scarto massimo: 0</code></pre>
 <p>Attivate l’AddressSanitizer: le due righe del <code>CMakeLists.txt</code> (Laboratorio 04). In <code>load_model</code> mettete il risultato di <code>create_layer</code> in un <code>Layer&lt;ntype&gt;* raw_l</code>, e create il <code>std::unique_ptr</code> da <code>raw_l</code> solo dopo il primo <code>if (!is)</code>. Nel file, al posto di <code>128 784</code>, scrivete <code>128 x</code>.</p>
 <p>Cosa stampa il programma?</p>
 <p><span class="fragment"><em><code>Errore: [load_model] modello.txt: configurazione del layer DenseLayer mancante o illeggibile</code></em>, e poi l’AddressSanitizer: <em><code>Direct leak of 64 byte(s) in 1 object(s)</code></em>, allocati in <code>create_from_stream</code>. L’eccezione è partita quando il layer non aveva ancora un proprietario: il <code>DenseLayer</code> creato con <code>new</code> non viene mai distrutto. Con il <code>std::unique_ptr</code> creato subito il leak sparisce. Sul Mac l’AddressSanitizer non cerca i leak: si usa <code>leaks --atExit -- ./build/basic_neural</code>, senza le due righe (Lezione 17).</span></p>
-<p>Alla fine rimettete tutto com’era: <code>save_model</code> in <code>prova_ricarica</code>, <code>load_model</code>, il <code>CMakeLists.txt</code>; il file si riscrive da sé alla prossima esecuzione.</p>
+<p>Alla fine rimettete tutto com’era: i due <code>save_model</code>, <code>load_model</code> e il <code>CMakeLists.txt</code>; il file si riscrive da sé alla prossima esecuzione.</p>
 </section>
 <section id="task-6-facoltativo-le-cifre" class="slide level2 smaller">
 <h2>Task 6 (facoltativo): le cifre</h2>
