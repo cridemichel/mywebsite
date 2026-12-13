@@ -1138,6 +1138,15 @@ pixel accesi nel primo elemento: 166</code></pre>
 <li>Per una rete densa l’ordine conta poco. Se in tutti gli elementi i pixel sono scambiati allo stesso modo, basta scambiare allo stesso modo le colonne di <span class="math inline">\(\mathbf{W}\)</span> perché <span class="math inline">\(\mathbf{W}\mathbf{x}\)</span> non cambi: la rete impara altrettanto bene (Lezione 15). L’ordine conta invece per le rotazioni del progetto sull’augmentation e per le vostre cifre del Laboratorio 16.</li>
 </ul>
 </section>
+<section id="task-3-segue-i-comandi-di-opencv" class="slide level2 smaller">
+<h2>Task 3 (segue): i comandi di OpenCV</h2>
+<p><code>show_elem</code> e <code>save_elem</code> usano la classe <code>opencv_wrap</code>, già scritta in <code>opencv_wrap.hpp</code>, con i comandi di OpenCV del Laboratorio 01:</p>
+<ul>
+<li><strong>L’immagine.</strong> <code>from_buffer</code> copia i 784 pixel in una <code>cv::Mat</code> di 28 × 28 pixel di tipo <code>CV_8UC1</code>: un byte per pixel, da 0 a 255, in scala di grigi (8 bit senza segno, un canale). I byte stanno in <code>img.data</code>, una riga di pixel dopo l’altra, come nel CSV.</li>
+<li><strong>La finestra.</strong> <code>display</code> ingrandisce l’immagine a 280 × 280 con <code>cv::resize</code> e <code>cv::INTER_NEAREST</code>, che fa di ogni pixel un quadrato 10 × 10, e la inverte con <code>cv::bitwise_not</code>, che sostituisce ogni p con 255 − p.&nbsp;Poi la mostra con <code>cv::imshow</code> e ripete <code>cv::waitKey(100)</code>, che aspetta un tasto per 100 ms, finché non premete Esc o chiudete la finestra.</li>
+<li><strong>Il file.</strong> <code>save_elem</code> scrive il PNG con <code>cv::imwrite</code>; se non ci riesce, lancia un’eccezione.</li>
+</ul>
+</section>
 <section id="task-4-ingressi-e-bersaglio" class="slide level2 smaller">
 <h2>Task 4: ingressi e bersaglio</h2>
 <p><strong>Scopo:</strong> trasformare un elemento del dataset nella coppia che la rete riceve, gli ingressi normalizzati e il bersaglio.</p>
