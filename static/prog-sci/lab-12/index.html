@@ -742,7 +742,7 @@
 
 <section id="title-slide" class="quarto-title-block center">
   <h1 class="title">Laboratorio 12</h1>
-  <p class="subtitle">Il dataset MNIST: leggere, guardare, preparare</p>
+  <p class="subtitle">La rete riceve dati veri: il dataset MNIST</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -980,7 +980,7 @@ Cristiano De Michele
 </section>
 <section id="task-2-il-batch" class="slide level2 smaller">
 <h2>Task 2: il batch</h2>
-<p><code>dataset.hpp</code> è già scritto. Contiene prima la struttura che il dataset consegna alla rete:</p>
+<p><code>dataset.hpp</code> è già scritto e contiene due definizioni. La prima è <code>Batch</code>, ciò che il dataset fornisce a ogni passo: gli ingressi della rete e le uscite che dovrebbe dare.</p>
 <div class="code-with-filename">
 <div class="code-with-filename-file">
 <pre><strong>dataset.hpp</strong></pre>
@@ -1000,7 +1000,7 @@ Cristiano De Michele
 </section>
 <section id="task-2-segue-basedataset" class="slide level2 smaller">
 <h2>Task 2 (segue): <code>BaseDataset</code></h2>
-<p>Poi l’interfaccia di un dataset, come <code>Layer</code> per i layer (Lezione 12):</p>
+<p>La seconda è l’interfaccia di un dataset, come <code>Layer</code> per i layer (Lezione 12):</p>
 <div class="code-with-filename">
 <div class="code-with-filename-file">
 <pre><strong>dataset.hpp</strong></pre>
