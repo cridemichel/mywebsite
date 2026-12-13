@@ -1356,9 +1356,9 @@ Kinetic energy=1379.6903 T=1.7999874</code></pre>
 <ul>
 <li><strong>A smaller time step</strong>: <code>dt = 0.005</code> and <code>totsteps = 10000</code> (the same simulated time). The fluctuations of the total energy go from 0.45 to 0.11 (standard deviations), about 4 times smaller: the error of the velocity Verlet algorithm scales as <span class="math inline">\(\Delta t^2\)</span>.</li>
 </ul>
-<p><img data-src="images/energy_dt.png" class="" style="width:56.0%"></p>
+<p><img data-src="images/energy_dt.png" class="" style="width:48.0%"></p>
 <ul>
-<li><strong>The pressure</strong>: <span class="math inline">\(P = (2K + W)/(3V) + P_\mathrm{tail}\)</span>, with <span class="math inline">\(W = \sum_{i&lt;j} w_{ij}\)</span> (sum it in <code>calc_forces()</code>) and <span class="math inline">\(P_\mathrm{tail}\)</span> of Lab #8. Averages over steps 200–5000: <span class="math inline">\(P \simeq 0.84\)</span>, and <span class="math inline">\(0.90\)</span> without <span class="math inline">\(P_\mathrm{tail}\)</span>.</li>
+<li><strong>The pressure</strong>: add a member <code>W</code> to <code>mdsim</code>, set it to 0 in <code>calc_forces()</code> and sum <code>wij</code> in it, then write <code>t</code> and <span class="math inline">\((2K + W)/(3V)\)</span> in <code>pressure.dat</code> in <code>save_measures()</code>. This is the pressure of the simulated system: average over steps 200–5000, <span class="math inline">\(P \simeq 0.90\)</span>. Adding <span class="math inline">\(P_\mathrm{tail}\)</span> of Lab #8 gives an estimate for the full Lennard-Jones fluid, <span class="math inline">\(P \simeq 0.84\)</span>.</li>
 </ul>
 </section>
 <section id="checklist-for-today" class="slide level2 smaller scrollable">
