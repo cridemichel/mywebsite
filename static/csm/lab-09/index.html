@@ -759,7 +759,7 @@ Cristiano De Michele
 <li><strong>Lab #8: the solution</strong> — the volume moves of <code>mcsim</code> in the NPT ensemble.</li>
 <li><strong>The class <code>mdsim</code></strong> — molecular dynamics in the NVE ensemble: the velocity Verlet algorithm, forces and shifted potential, initial velocities, energy conservation.</li>
 <li><strong>Task: molecular dynamics with the velocity Verlet algorithm</strong> — forces, initial velocities, kinetic energy, the integration step, the total energy as a measure.</li>
-<li><strong>For those who finish early</strong> — a smaller time step, the pressure.</li>
+<li><strong>For those who finish early</strong> — a smaller time step, the pressure, the Nosé–Hoover thermostat.</li>
 </ol>
 </section>
 <section>
@@ -982,7 +982,7 @@ Cristiano De Michele
 <li>Maxwell–Boltzmann distribution: each component of the velocity is Gaussian, with zero mean and standard deviation <span class="math inline">\(\sqrt{T/m}\)</span>.</li>
 <li>Box–Muller algorithm: with <span class="math inline">\(\xi_1\)</span>, <span class="math inline">\(\xi_2\)</span> uniform in <span class="math inline">\((0,1)\)</span>, <span class="math display">\[z = \sqrt{-2\ln\xi_1}\,\cos(2\pi\xi_2)\]</span> is Gaussian with zero mean and variance 1: <code>gauss()</code>.</li>
 <li>Then the velocity of the center of mass, <span class="math inline">\(\mathbf{V}_\mathrm{cm} = \sum_i m_i\mathbf{v}_i / \sum_i m_i\)</span>, is subtracted from every velocity: the total momentum is zero and the system does not drift.</li>
-<li>The simple cubic lattice has a lower potential energy than the liquid: while it melts, kinetic energy becomes potential energy, and <span class="math inline">\(T\)</span> goes from about 2 to about 1.82.</li>
+<li>The simple cubic lattice has a lower potential energy than the liquid: while it melts, kinetic energy becomes potential energy, and <span class="math inline">\(T\)</span> goes from about 2 to about 1.82. In the NVE ensemble the energy is fixed, not <span class="math inline">\(T\)</span>: to fix <span class="math inline">\(T\)</span> one needs a thermostat (see “For those who finish early”).</li>
 </ul>
 </section>
 <section id="mdsim-the-skeletons" class="slide level2 smaller codice-intero codice-nano">
@@ -1361,6 +1361,15 @@ Kinetic energy=1379.6903 T=1.7999874</code></pre>
 <li><strong>The pressure</strong>: add a member <code>W</code> to <code>mdsim</code>, set it to 0 in <code>calc_forces()</code> and sum <code>wij</code> in it, then write <code>t</code> and <span class="math inline">\((2K + W)/(3V)\)</span> in <code>pressure.dat</code> in <code>save_measures()</code>. This is the pressure of the simulated system: average over steps 200–5000, <span class="math inline">\(P \simeq 0.90\)</span>. Adding <span class="math inline">\(P_\mathrm{tail}\)</span> of Lab #8 gives an estimate for the full Lennard-Jones fluid, <span class="math inline">\(P \simeq 0.84\)</span>.</li>
 </ul>
 </section>
+<section id="the-noséhoover-thermostat" class="slide level2 smaller">
+<h2>The Nosé–Hoover thermostat</h2>
+<ul>
+<li><strong>For those who finish early</strong>: fix <span class="math inline">\(T\)</span> with the Nosé–Hoover thermostat (see the lectures), with a variable <span class="math inline">\(\eta\)</span>, its momentum <span class="math inline">\(p_\eta\)</span> and its mass <span class="math inline">\(Q\)</span>: <span class="math display">\[e^{iL_{NH}\Delta t} \simeq e^{iL_{p_\eta}\frac{\Delta t}{2}}\,e^{iL_{FNH}\frac{\Delta t}{2}}\,e^{iL_\eta\frac{\Delta t}{2}}\,e^{iL_{vv}\Delta t}\,e^{iL_\eta\frac{\Delta t}{2}}\,e^{iL_{FNH}\frac{\Delta t}{2}}\,e^{iL_{p_\eta}\frac{\Delta t}{2}}\]</span> (<span class="math inline">\(e^{iL_{vv}\Delta t}\)</span>: today’s velocity Verlet step).</li>
+<li>Three methods of <code>mdsim</code> like <code>expiLp(dt)</code>, called with <code>pars.dt*0.5</code>: <code>peta += (2*calcK()-g*pars.T)*dt</code> for <span class="math inline">\(iL_{p_\eta}\)</span>, every velocity times <code>exp(-peta/Q*dt)</code> for <span class="math inline">\(iL_{FNH}\)</span>, <code>eta += peta/Q*dt</code> for <span class="math inline">\(iL_\eta\)</span>.</li>
+<li><span class="math inline">\(g = 3N_p - 3\)</span> (as for <span class="math inline">\(T\)</span> in <code>run()</code>), <span class="math inline">\(Q = g\,T\tau^2\)</span> with <span class="math inline">\(\tau = 0.1\)</span>, and <code>eta = peta = 0</code> at the start; <span class="math inline">\(E_{NH} = K + U_s + p_\eta^2/(2Q) + g\,T\eta\)</span> is conserved.</li>
+<li>Steps 1000–5000: <span class="math inline">\(\langle T\rangle \simeq 2.00\)</span>, with standard deviation 0.07 as in the canonical ensemble; with <span class="math inline">\(\tau = 2\)</span>, slow oscillations of <span class="math inline">\(T\)</span>.</li>
+</ul>
+</section>
 <section id="checklist-for-today" class="slide level2 smaller scrollable">
 <h2>Checklist for today</h2>
 <ul class="task-list">
@@ -1372,7 +1381,7 @@ Kinetic energy=1379.6903 T=1.7999874</code></pre>
 <li><label><input type="checkbox"><code>run()</code>: the velocity Verlet step</label></li>
 <li><label><input type="checkbox"><code>init_measures()</code>, <code>save_measures()</code>: <code>totenergy.dat</code></label></li>
 <li><label><input type="checkbox"><code>project/mdsim.cpp</code>, compiled with <code>-O2</code>: the output of the slides, and the total energy conserved</label></li>
-<li><label><input type="checkbox">(if you finish early) a smaller time step, the pressure</label></li>
+<li><label><input type="checkbox">(if you finish early) a smaller time step, the pressure, Nosé–Hoover</label></li>
 </ul>
 
 

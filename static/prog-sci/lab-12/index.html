@@ -956,7 +956,7 @@ Cristiano De Michele
 <section id="task-1-i-file-del-laboratorio-12" class="slide level2 smaller scrollable">
 <h2>Task 1: i file del Laboratorio 12</h2>
 <p><strong>Scopo:</strong> aggiungere al progetto il dataset, i file di MNIST e le prove di oggi.</p>
-<p><strong>Chi non ha completato il Laboratorio 11</strong> passa alla slide seguente.</p>
+<p>Va bene anche se non avete finito il Laboratorio 11: lo zip non tocca i vostri header e oggi i suoi metodi non servono. <strong>Chi vuole ripartire dalla soluzione</strong> passa alla slide seguente.</p>
 <ol type="1">
 <li><p>Fate una copia della cartella del progetto, o un commit.</p></li>
 <li><p>Scaricate <a href="file-laboratorio-12.zip" download="file-laboratorio-12.zip"><code>file-laboratorio-12.zip</code></a>, estraetelo e copiate nella cartella del progetto i quattro file che contiene: <code>main.cpp</code> sostituisce il vostro, gli altri tre sono nuovi.</p></li>
@@ -968,7 +968,7 @@ Cristiano De Michele
 </section>
 <section id="task-1-chi-riparte-dalla-soluzione" class="slide level2 smaller scrollable">
 <h2>Task 1: chi riparte dalla soluzione</h2>
-<p>Per chi non ha completato il Laboratorio 11:</p>
+<p>Per chi vuole ripartire dalla soluzione del Laboratorio 11:</p>
 <ol type="1">
 <li><p>Rinominate la vostra cartella <code>basic_neural_plusplus</code>, se c’è, in <code>basic_neural_plusplus_vecchia</code>: resta come copia.</p></li>
 <li><p>Scaricate <a href="../lab-11/soluzioni-lab-11.zip" download="soluzioni-lab-11.zip"><code>soluzioni-lab-11.zip</code></a> ed estraetelo; la cartella <code>soluzioni-lab-11</code> che si crea, rinominata <code>basic_neural_plusplus</code>, da oggi è il progetto.</p></li>
@@ -1187,7 +1187,7 @@ pixel accesi nel primo elemento: 166</code></pre>
 </section>
 <section id="task-4-segue-perché-001-e-099" class="slide level2 smaller">
 <h2>Task 4 (segue): perché 0,01 e 0,99</h2>
-<p><strong>Gli ingressi in [0,01, 1].</strong> Nel Laboratorio 02 la derivata della loss rispetto a un peso era <span class="math inline">\(\partial E/\partial w_1 = \delta_1\, x\)</span>: con un ingresso <span class="math inline">\(x = 0\)</span> il peso non cambia. In MNIST 67 pixel valgono 0 in tutte le 60 000 immagini e i pixel del bordo nel 99,9% di esse: con ingressi esattamente nulli i loro pesi non si aggiornerebbero mai. Con lo 0,01 del libro di Rashid ogni ingresso è positivo. In alto non si taglia niente: <span class="math inline">\(255/255 \cdot 0{,}99 + 0{,}01 = 1\)</span>.</p>
+<p><strong>Gli ingressi in [0,01, 1].</strong> Nel Laboratorio 02 la derivata della loss rispetto a un peso era <span class="math inline">\(\partial E/\partial w_1 = \delta_1\, x\)</span>: con un ingresso <span class="math inline">\(x = 0\)</span> il peso non cambia. In MNIST 67 pixel, tutti vicino al bordo, valgono 0 in tutte le 60 000 immagini, e ognuno dei 108 pixel del bordo vale 0 in almeno il 99,5% di esse: con ingressi esattamente nulli, i pesi che li moltiplicano nel primo <code>DenseLayer</code>, una colonna di <span class="math inline">\(\mathbf{W}\)</span> (128 pesi) per pixel, non si aggiornerebbero mai, o quasi mai. Con lo 0,01 del libro di Rashid ogni ingresso è positivo. In alto non si taglia niente: <span class="math inline">\(255/255 \cdot 0{,}99 + 0{,}01 = 1\)</span>.</p>
 <p><strong>I bersagli 0,01 e 0,99.</strong> Nel Laboratorio 02, Task 5, con il bersaglio <span class="math inline">\(y = 1\)</span> i pesi crescevano senza fermarsi, perché la sigmoide vale 1 solo per <span class="math inline">\(z \to \infty\)</span>; con <span class="math inline">\(y = 0{,}8\)</span> convergevano. Per questo il bersaglio è 0,99 nella riga della cifra e 0,01 nelle altre: valori che la sigmoide raggiunge con pesi finiti.</p>
 <p><strong>La tanh.</strong> Una rete che finisce con una <code>TanhLayer</code> dà uscite fra −1 e 1: con <code>set_targ_pm_one(true)</code> i bersagli diventano −0,99 e 0,99, per la stessa ragione.</p>
 </section>
