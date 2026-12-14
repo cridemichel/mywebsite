@@ -1134,7 +1134,7 @@ pixel accesi nel primo elemento: 166</code></pre>
 
 <img data-src="images/lab12_quattro.png" class="quarto-figure quarto-figure-center r-stretch" style="width:70.0%"><p>Nella finestra le cifre sono nere su bianco; nei file PNG di <code>save_elem</code> bianche su nero, come nel CSV.</p>
 <ul>
-<li>Le prime tre sono un 5, uno 0 e un 4, come le etichette stampate. Una croce ben dritta conferma la formula riga × 28 + colonna.</li>
+<li>Le prime tre sono un 5, uno 0 e un 4, come le etichette stampate. La quarta è la croce: <code>add_element</code> chiede anche un’etichetta e il <code>main</code> le dà 0, che qui non conta. Una croce ben dritta conferma la formula riga × 28 + colonna.</li>
 <li>Per una rete densa l’ordine conta poco. Se in tutti gli elementi i pixel sono scambiati allo stesso modo, basta scambiare allo stesso modo le colonne di <span class="math inline">\(\mathbf{W}\)</span> perché <span class="math inline">\(\mathbf{W}\mathbf{x}\)</span> non cambi: la rete impara altrettanto bene (Lezione 15). L’ordine conta invece per le rotazioni del progetto sull’augmentation e per le vostre cifre del Laboratorio 16.</li>
 </ul>
 </section>
