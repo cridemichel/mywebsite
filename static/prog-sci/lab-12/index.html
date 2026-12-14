@@ -1240,6 +1240,15 @@ bersaglio: 0.01 0.01 0.01 0.01 0.01 0.99 0.01 0.01 0.01 0.01</code></pre>
 </div>
 <p><strong>Da scrivere:</strong> i tre corpi, come nei commenti. <code>std::swap(a, b)</code> (da <code>&lt;utility&gt;</code>) scambia i valori di due variabili. Poi togliete <code>//</code> davanti a <code>prova_epoca();</code>.</p>
 </section>
+<section id="task-5-segue-perché-mescolare" class="slide level2 smaller">
+<h2>Task 5 (segue): perché mescolare</h2>
+<p>Il training vuole rendere piccola la loss media su tutto il dataset, <span class="math inline">\(E_{\text{tot}} = \frac{1}{N}\sum_{k} E_k\)</span> (Lezione 03).</p>
+<ul>
+<li>Lo SGD fa un passo con il gradiente di un solo elemento, <span class="math inline">\(\nabla E_k\)</span>: se l’elemento è scelto a caso, quel gradiente è in media <span class="math inline">\(\nabla E_{\text{tot}}\)</span>.</li>
+<li>Mescolando a ogni epoca, ogni passo vede un elemento a caso e nessuna sequenza di elementi simili spinge i pesi a lungo nella stessa direzione. Con l’ordine fisso lo stesso scarto da <span class="math inline">\(\nabla E_{\text{tot}}\)</span> si ripeterebbe a ogni epoca.</li>
+<li>Un caso estremo: 6000 elementi ordinati per cifra e la rete del Task 6 addestrata un’epoca con lo SD (<span class="math inline">\(\eta = 0{,}1\)</span>, Laboratorio 13). Senza shuffle risponde sempre 9, l’ultima cifra vista: 9,6% di risposte giuste su 2000 elementi di prova. Con lo shuffle, 88%. <code>mnist_train.csv</code> è già in ordine misto, ma così l’ordine del file non conta.</li>
+</ul>
+</section>
 <section id="task-5-segue-gli-indici" class="slide level2 smaller">
 <h2>Task 5 (segue): gli indici</h2>
 <ul>
