@@ -817,7 +817,7 @@ Cristiano De Michele
 </section>
 <section id="soluzione-del-laboratorio-11-task-3" class="slide level2 smaller">
 <h2>Soluzione del Laboratorio 11, Task 3</h2>
-<p><strong>Il task.</strong> Il nome e la riga vuota delle attivazioni, il nome della rete e <code>save_model</code>: 17 cifre significative, poi per ogni layer il nome, la configurazione e i pesi.</p>
+<p><strong>Il task.</strong> Le attivazioni e la <code>Sequential</code> restituiscono il loro nome con <code>get_type</code>; le attivazioni scrivono come configurazione una riga vuota, perché il costruttore non ha argomenti. <code>save_model</code> imposta 17 cifre significative, poi per ogni layer scrive il nome, la configurazione e i pesi.</p>
 <div class="code-with-filename">
 <div class="code-with-filename-file">
 <pre><strong>activation_layers.hpp</strong></pre>
@@ -869,7 +869,7 @@ Cristiano De Michele
 </section>
 <section id="soluzione-del-laboratorio-11-task-5" class="slide level2 smaller">
 <h2>Soluzione del Laboratorio 11, Task 5</h2>
-<p><strong>Il task.</strong> <code>load_model</code>: per ogni nome letto, il layer creato da <code>create_layer</code>, subito in un <code>std::unique_ptr</code>, i suoi pesi e tre controlli sullo stream.</p>
+<p><strong>Il task.</strong> <code>load_model</code> ricostruisce la rete dal file: per ogni nome letto, <code>create_layer</code> crea il layer, che va subito in un <code>std::unique_ptr</code>, legge i suoi pesi e passa alla rete con <code>add</code>.</p>
 <div class="code-with-filename">
 <div class="code-with-filename-file">
 <pre><strong>sequential.hpp</strong></pre>
@@ -892,7 +892,7 @@ Cristiano De Michele
 <span id="cb6-94"><a aria-label="94"></a>            <span class="cf">throw</span> <span class="bu">std::</span>runtime_error<span class="op">(</span><span class="st">"[load_model] "</span> <span class="op">+</span> filename <span class="op">+</span> <span class="st">": file corrotto"</span><span class="op">);</span></span>
 <span id="cb6-95"><a aria-label="95"></a>        <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"[Sequential] modello caricato da '"</span> <span class="op">&lt;&lt;</span> filename <span class="op">&lt;&lt;</span> <span class="st">"'</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><code>prova_ricarica</code> stampa i quattro layer e <code>scarto massimo: 0</code>. L’ultimo controllo non lancia mai un’eccezione: <code>is &gt;&gt; type</code> fallisce solo alla fine del file.</p>
+<p><code>prova_ricarica</code> stampa i quattro layer e <code>scarto massimo: 0</code>. I due <code>if (!is)</code> lanciano un’eccezione se la configurazione o i pesi non si leggono. Il terzo controllo non scatta mai: <code>is &gt;&gt; type</code> legge una parola qualsiasi, quindi fallisce solo alla fine del file.</p>
 </section>
 <section id="soluzione-del-laboratorio-11-task-6" class="slide level2 smaller">
 <h2>Soluzione del Laboratorio 11, Task 6</h2>
@@ -955,12 +955,12 @@ Cristiano De Michele
 </section>
 <section id="task-1-i-file-del-laboratorio-12" class="slide level2 smaller scrollable">
 <h2>Task 1: i file del Laboratorio 12</h2>
-<p><strong>Scopo:</strong> aggiungere al progetto il dataset, i file di MNIST e le prove di oggi.</p>
-<p>Va bene anche se non avete finito il Laboratorio 11: lo zip non tocca i vostri header e oggi i suoi metodi non servono. <strong>Chi vuole ripartire dalla soluzione</strong> passa alla slide seguente.</p>
+<p><strong>Scopo:</strong> aggiungere al progetto le classi del dataset, i CSV di MNIST e le prove di oggi.</p>
+<p>Va bene per tutti, con gli header che avete nel progetto, anche se non avete finito il Laboratorio 11: lo zip non li tocca e oggi i suoi metodi non servono. <strong>Chi preferisce ripartire dalla soluzione del Laboratorio 11</strong> passa alla slide seguente.</p>
 <ol type="1">
 <li><p>Fate una copia della cartella del progetto, o un commit.</p></li>
 <li><p>Scaricate <a href="file-laboratorio-12.zip" download="file-laboratorio-12.zip"><code>file-laboratorio-12.zip</code></a>, estraetelo e copiate nella cartella del progetto i quattro file che contiene: <code>main.cpp</code> sostituisce il vostro, gli altri tre sono nuovi.</p></li>
-<li><p>Mettete nella cartella del progetto <code>mnist_train.csv</code> e <code>mnist_test.csv</code>, da <code>mnist_csv.zip</code> nella home del corso («Dataset MNIST»).</p></li>
+<li><p>In <code>basic_neural_plusplus</code> estraete <code>mnist_train.csv</code> e <code>mnist_test.csv</code> da <code>mnist_csv.zip</code>: quello della Lezione 11, o dalla home del corso («Dataset MNIST»).</p></li>
 <li><p>Compilate ed eseguite, dalla cartella del progetto:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a aria-label="1"></a><span class="fu">cmake</span> <span class="at">--build</span> build <span class="kw">&amp;&amp;</span> <span class="ex">./build/basic_neural</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Non stampa niente: nel <code>main</code> le prove dei task sono commentate. Il <code>CMakeLists.txt</code> non cambia: collega già OpenCV.</p></li>
@@ -980,7 +980,7 @@ Cristiano De Michele
 </section>
 <section id="task-2-il-batch" class="slide level2 smaller">
 <h2>Task 2: il batch</h2>
-<p><code>dataset.hpp</code> è già scritto e contiene due definizioni. La prima è <code>Batch</code>, ciò che il dataset fornisce a ogni passo: gli ingressi della rete e le uscite che dovrebbe dare.</p>
+<p><code>dataset.hpp</code> è già scritto e contiene due definizioni. La prima è <code>Batch</code>, ciò che il dataset fornisce a ogni passo:</p>
 <div class="code-with-filename">
 <div class="code-with-filename-file">
 <pre><strong>dataset.hpp</strong></pre>
@@ -1025,7 +1025,7 @@ Cristiano De Michele
 <span id="cb13-31"><a aria-label="31"></a>    <span class="dt">void</span> set_z_score<span class="op">(</span><span class="dt">bool</span> b<span class="op">)</span> <span class="op">{</span> z_score <span class="op">=</span> b<span class="op">;</span> <span class="op">}</span></span>
 <span id="cb13-32"><a aria-label="32"></a><span class="op">};</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>I metodi virtuali puri li definisce <code>MnistDataset</code>, in <code>mnist_dataset.hpp</code>. Il <code>Trainer</code> del Laboratorio 14 usa solo questi: addestrerebbe la rete anche su un altro dataset di immagini, con un’altra classe derivata.</p>
+<p>I metodi virtuali puri li definisce <code>MnistDataset</code>, in <code>mnist_dataset.hpp</code>. Il <code>Trainer</code> del Laboratorio 14 usa solo questi: per un altro dataset basta fornire una classe derivata diversa.</p>
 </section>
 <section id="task-2-segue-gli-elementi" class="slide level2 smaller">
 <h2>Task 2 (segue): gli elementi</h2>
@@ -1046,8 +1046,8 @@ Cristiano De Michele
 <span id="cb14-26"><a aria-label="26"></a><span class="op">};</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
-<li>Il costruttore dà a <code>pixels</code> <code>N</code> righe e una colonna. <code>MnistDataset</code> tiene gli elementi nel vettore <code>ds</code>, nell’ordine del file: <code>add_element(pixs, val)</code> ne aggiunge uno in fondo, <code>getelem(i)</code> restituisce l’elemento <code>i</code> con <code>ds.at(i)</code>, che con un indice sbagliato lancia un’eccezione, <code>std::out_of_range</code> (Lezione 18).</li>
-<li>I pixel restano gli interi del file, da 0 a 255: la normalizzazione si fa quando un elemento diventa un batch, e si può scegliere (Task 4 e 7). OpenCV (Task 3) e le trasformazioni del progetto sull’augmentation lavorano sugli stessi interi.</li>
+<li>Il costruttore dimensiona <code>pixels</code> a <code>N</code> righe e una colonna. <code>MnistDataset</code> tiene gli elementi nel vettore <code>ds</code>, memorizzati nello stesso ordine del file: <code>add_element(pixs, val)</code> ne aggiunge uno in fondo, <code>getelem(i)</code> restituisce l’elemento <code>i</code> con <code>ds.at(i)</code>, che con un indice sbagliato lancia un’eccezione, <code>std::out_of_range</code> (Lezione 18).</li>
+<li>I pixel si memorizzano come interi, così come sono nel file, da 0 a 255: la normalizzazione si fa quando un elemento diventa un batch, e si può scegliere (Task 4 e 7). OpenCV (Task 3) e le trasformazioni di augmentation lavorano sugli stessi interi.</li>
 </ul>
 </section>
 <section id="task-2-segue-load_csv" class="slide level2 smaller">
@@ -1106,7 +1106,7 @@ pixel accesi nel primo elemento: 166</code></pre>
 </section>
 <section id="task-3-guardare-le-cifre" class="slide level2 smaller">
 <h2>Task 3: guardare le cifre</h2>
-<p><strong>Scopo:</strong> controllare con gli occhi che i pixel siano nell’ordine giusto: una riga dell’immagine dopo l’altra.</p>
+<p><strong>Scopo:</strong> controllare visivamente che i pixel siano nell’ordine giusto: una riga dell’immagine dopo l’altra.</p>
 <div class="code-with-filename">
 <div class="code-with-filename-file">
 <pre><strong>main.cpp</strong></pre>
@@ -1135,7 +1135,7 @@ pixel accesi nel primo elemento: 166</code></pre>
 <img data-src="images/lab12_quattro.png" class="quarto-figure quarto-figure-center r-stretch" style="width:70.0%"><p>Nella finestra le cifre sono nere su bianco; nei file PNG di <code>save_elem</code> bianche su nero, come nel CSV.</p>
 <ul>
 <li>Le prime tre sono un 5, uno 0 e un 4, come le etichette stampate. La quarta è la croce: <code>add_element</code> chiede anche un’etichetta e il <code>main</code> le dà 0, che qui non conta. Una croce ben dritta conferma la formula riga × 28 + colonna.</li>
-<li>Per una rete densa l’ordine conta poco. Se in tutti gli elementi i pixel sono scambiati allo stesso modo, basta scambiare allo stesso modo le colonne di <span class="math inline">\(\mathbf{W}\)</span> perché <span class="math inline">\(\mathbf{W}\mathbf{x}\)</span> non cambi: la rete impara altrettanto bene (Lezione 15). L’ordine conta invece per le rotazioni del progetto sull’augmentation e per le vostre cifre del Laboratorio 16.</li>
+<li>Per una rete densa l’ordine conta poco. Se in tutti gli elementi i pixel sono scambiati allo stesso modo, basta scambiare allo stesso modo le colonne di <span class="math inline">\(\mathbf{W}\)</span> perché <span class="math inline">\(\mathbf{W}\mathbf{x}\)</span> non cambi: la rete impara altrettanto bene (Lezione 15). L’ordine conta invece per le rotazioni del progetto sull’augmentation e per ogni immagine nuova data alla rete addestrata, che deve avere i pixel nello stesso ordine del CSV.</li>
 </ul>
 </section>
 <section id="task-3-segue-i-comandi-di-opencv" class="slide level2 smaller">
@@ -1149,7 +1149,7 @@ pixel accesi nel primo elemento: 166</code></pre>
 </section>
 <section id="task-4-ingressi-e-bersaglio" class="slide level2 smaller">
 <h2>Task 4: ingressi e bersaglio</h2>
-<p><strong>Scopo:</strong> trasformare un elemento del dataset nella coppia che la rete riceve, gli ingressi normalizzati e il bersaglio.</p>
+<p><strong>Scopo:</strong> trasformare un elemento del dataset nella coppia che la rete riceve, ovvero gli ingressi normalizzati e il bersaglio.</p>
 <div class="code-with-filename">
 <div class="code-with-filename-file">
 <pre><strong>mnist_dataset.hpp</strong></pre>
@@ -1165,8 +1165,8 @@ pixel accesi nel primo elemento: 166</code></pre>
 </div>
 <ul>
 <li>Il batch <code>b</code> parte con ingressi e bersaglio nulli.</li>
-<li><code>dse</code> è la copia dell’elemento da visitare: <code>indices</code> e <code>current_batch_idx</code> sono quelli del Task 5.</li>
-<li><code>next_augmented</code>, codice fornito, applica l’augmentation del progetto sull’augmentation e passa all’elemento successivo. Di default <code>aug_mode</code> è 0: nessuna augmentation.</li>
+<li><code>dse</code> è una copia del prossimo elemento dell’epoca, quello in posizione <code>current_batch_idx</code> nell’ordine <code>indices</code> (Task 5).</li>
+<li><code>next_augmented</code>, codice fornito, passa all’elemento successivo. Serve al progetto sull’augmentation, che trasforma le immagini a caso (piccole rotazioni, traslazioni, cambi di scala) per avere più esempi diversi; di default <code>aug_mode</code> è 0 e nessuna immagine viene trasformata.</li>
 </ul>
 </section>
 <section id="task-4-segue-da-completare" class="slide level2 smaller">
@@ -1183,22 +1183,25 @@ pixel accesi nel primo elemento: 166</code></pre>
 <span id="cb20-148"><a aria-label="148"></a>            <span class="co">// Task 4, da completare: ogni pixel p, da 0 a 255, diventa p / 255 * 0,99 + 0,01;</span></span>
 <span id="cb20-149"><a aria-label="149"></a>            <span class="co">// come nella riga dello z-score, prima cast&lt;ntype&gt;(), poi la divisione per 255.0</span></span>
 <span id="cb20-150"><a aria-label="150"></a>        <span class="op">}</span></span>
-<span id="cb20-151"><a aria-label="151"></a>        <span class="co">// Task 4, da completare: il bersaglio, con setConstant 0,01 in tutte le righe (-0,99 se</span></span>
-<span id="cb20-152"><a aria-label="152"></a>        <span class="co">// targ_pm_one), poi 0,99 nella riga dse.val, cioe' in b.targets(dse.val, 0)</span></span>
-<span id="cb20-153"><a aria-label="153"></a>        <span class="cf">return</span> b<span class="op">;</span></span>
-<span id="cb20-154"><a aria-label="154"></a>    <span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb20-151"><a aria-label="151"></a>        <span class="co">// Task 4, da completare: il bersaglio b.targets, 10 righe, una per cifra:</span></span>
+<span id="cb20-152"><a aria-label="152"></a>        <span class="co">// 1. b.targets.setConstant(v) mette v in tutti gli elementi: v = 0,01, oppure -0,99 se</span></span>
+<span id="cb20-153"><a aria-label="153"></a>        <span class="co">//    targ_pm_one e' true; targ_pm_one e' un attributo gia' scritto, false di default, che</span></span>
+<span id="cb20-154"><a aria-label="154"></a>        <span class="co">//    set_targ_pm_one(true) mette a true per una rete che finisce con una tanh;</span></span>
+<span id="cb20-155"><a aria-label="155"></a>        <span class="co">// 2. poi 0,99 nella riga della cifra, b.targets(dse.val, 0).</span></span>
+<span id="cb20-156"><a aria-label="156"></a>        <span class="cf">return</span> b<span class="op">;</span></span>
+<span id="cb20-157"><a aria-label="157"></a>    <span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><strong>Da scrivere:</strong> le due parti, come nei commenti. Poi togliete <code>//</code> davanti a <code>prova_batch();</code>.</p>
 <ul>
 <li><code>dse.pixels.cast&lt;ntype&gt;()</code> sono i pixel convertiti in <code>ntype</code> dal metodo <code>cast</code> di Eigen. Il <code>cast</code> va prima della divisione: <code>dse.pixels / 255</code> sarebbe una divisione intera (Lezione 04), 0 per ogni pixel sotto 255.</li>
-<li>Con <code>.array()</code> si somma un numero a ogni elemento; <code>b.targets.setConstant(v)</code> mette <code>v</code> in tutte le righe.</li>
+<li>Con <code>.array()</code> si somma un numero a ogni elemento.</li>
 </ul>
 </section>
 <section id="task-4-segue-perché-001-e-099" class="slide level2 smaller">
 <h2>Task 4 (segue): perché 0,01 e 0,99</h2>
 <p><strong>Gli ingressi in [0,01, 1].</strong> Nel Laboratorio 02 la derivata della loss rispetto a un peso era <span class="math inline">\(\partial E/\partial w_1 = \delta_1\, x\)</span>: con un ingresso <span class="math inline">\(x = 0\)</span> il peso non cambia. In MNIST 67 pixel, tutti vicino al bordo, valgono 0 in tutte le 60 000 immagini, e ognuno dei 108 pixel del bordo vale 0 in almeno il 99,5% di esse: con ingressi esattamente nulli, i pesi che li moltiplicano nel primo <code>DenseLayer</code>, una colonna di <span class="math inline">\(\mathbf{W}\)</span> (128 pesi) per pixel, non si aggiornerebbero mai, o quasi mai. Con lo 0,01 del libro di Rashid ogni ingresso è positivo. In alto non si taglia niente: <span class="math inline">\(255/255 \cdot 0{,}99 + 0{,}01 = 1\)</span>.</p>
 <p><strong>I bersagli 0,01 e 0,99.</strong> Nel Laboratorio 02, Task 5, con il bersaglio <span class="math inline">\(y = 1\)</span> i pesi crescevano senza fermarsi, perché la sigmoide vale 1 solo per <span class="math inline">\(z \to \infty\)</span>; con <span class="math inline">\(y = 0{,}8\)</span> convergevano. Per questo il bersaglio è 0,99 nella riga della cifra e 0,01 nelle altre: valori che la sigmoide raggiunge con pesi finiti.</p>
-<p><strong>La tanh.</strong> Una rete che finisce con una <code>TanhLayer</code> dà uscite fra −1 e 1: con <code>set_targ_pm_one(true)</code> i bersagli diventano −0,99 e 0,99, per la stessa ragione.</p>
+<p><strong>La tanh.</strong> Una rete che finisce con una <code>TanhLayer</code> dà uscite fra −1 e 1, e la tanh vale ±1 solo per <span class="math inline">\(z \to \pm\infty\)</span>: per la stessa ragione, i bersagli diventano 0,99 per l’elemento corrispondente all’etichetta e −0,99 altrimenti. Lo si chiede con <code>train.set_targ_pm_one(true)</code>, che mette a <code>true</code> l’attributo <code>targ_pm_one</code>.</p>
 </section>
 <section id="task-4-segue-loutput" class="slide level2 smaller">
 <h2>Task 4 (segue): l’output</h2>
@@ -1218,41 +1221,32 @@ bersaglio: 0.01 0.01 0.01 0.01 0.01 0.99 0.01 0.01 0.01 0.01</code></pre>
 <div class="code-with-filename-file">
 <pre><strong>mnist_dataset.hpp</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22" data-filename="mnist_dataset.hpp" data-startfrom="156"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp" style="counter-reset: source-line 155;"><span id="cb22-156"><a aria-label="156"></a>    <span class="co">// l'inizio di un'epoca: dal primo indice, in un ordine nuovo se shuffle e' true</span></span>
-<span id="cb22-157"><a aria-label="157"></a>    <span class="dt">void</span> reset_and_shuffle<span class="op">(</span><span class="dt">bool</span> shuffle <span class="op">=</span> <span class="kw">true</span><span class="op">)</span> <span class="kw">override</span> <span class="op">{</span></span>
-<span id="cb22-158"><a aria-label="158"></a>        current_batch_idx <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb22-159"><a aria-label="159"></a>        sub_idx <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb22-160"><a aria-label="160"></a>        <span class="co">// Task 5, da completare: se shuffle e' true, il mescolamento di Fisher-Yates di indices:</span></span>
-<span id="cb22-161"><a aria-label="161"></a>        <span class="co">// per i da indices.size() - 1 fino a 1, j = rng.ranf() * (i + 1), convertito in int,</span></span>
-<span id="cb22-162"><a aria-label="162"></a>        <span class="co">// poi std::swap(indices[i], indices[j])</span></span>
-<span id="cb22-163"><a aria-label="163"></a>    <span class="op">}</span></span>
-<span id="cb22-164"><a aria-label="164"></a></span>
-<span id="cb22-165"><a aria-label="165"></a>    <span class="co">// Task 5, da completare: true finche' current_batch_idx e' minore di ds.size(), convertito</span></span>
-<span id="cb22-166"><a aria-label="166"></a>    <span class="co">// con static_cast&lt;int&gt;: senza, -Wall avverte del confronto fra int e size_t</span></span>
-<span id="cb22-167"><a aria-label="167"></a>    <span class="dt">bool</span> has_next_batch<span class="op">()</span> <span class="at">const</span> <span class="kw">override</span> <span class="op">{</span></span>
-<span id="cb22-168"><a aria-label="168"></a>        <span class="cf">return</span> <span class="kw">false</span><span class="op">;</span></span>
-<span id="cb22-169"><a aria-label="169"></a>    <span class="op">}</span></span>
-<span id="cb22-170"><a aria-label="170"></a></span>
-<span id="cb22-171"><a aria-label="171"></a>    <span class="co">// Task 5, da completare: gli elementi in ds, per num_batches_fact (1 senza augmentation)</span></span>
-<span id="cb22-172"><a aria-label="172"></a>    <span class="dt">int</span> get_num_batches<span class="op">()</span> <span class="at">const</span> <span class="kw">override</span> <span class="op">{</span></span>
-<span id="cb22-173"><a aria-label="173"></a>        <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb22-174"><a aria-label="174"></a>    <span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22" data-filename="mnist_dataset.hpp" data-startfrom="159"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp" style="counter-reset: source-line 158;"><span id="cb22-159"><a aria-label="159"></a>    <span class="co">// l'inizio di un'epoca: dal primo indice, in un ordine nuovo se il parametro shuffle e' true</span></span>
+<span id="cb22-160"><a aria-label="160"></a>    <span class="dt">void</span> reset_and_shuffle<span class="op">(</span><span class="dt">bool</span> shuffle <span class="op">=</span> <span class="kw">true</span><span class="op">)</span> <span class="kw">override</span> <span class="op">{</span></span>
+<span id="cb22-161"><a aria-label="161"></a>        current_batch_idx <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb22-162"><a aria-label="162"></a>        sub_idx <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb22-163"><a aria-label="163"></a>        <span class="co">// Task 5, da completare: se shuffle e' true, il mescolamento di Fisher-Yates di indices:</span></span>
+<span id="cb22-164"><a aria-label="164"></a>        <span class="co">// per i da indices.size() - 1 fino a 1, j = rng.ranf() * (i + 1), convertito in int,</span></span>
+<span id="cb22-165"><a aria-label="165"></a>        <span class="co">// poi std::swap(indices[i], indices[j])</span></span>
+<span id="cb22-166"><a aria-label="166"></a>    <span class="op">}</span></span>
+<span id="cb22-167"><a aria-label="167"></a></span>
+<span id="cb22-168"><a aria-label="168"></a>    <span class="co">// Task 5, da completare: true finche' current_batch_idx e' minore di ds.size(), convertito</span></span>
+<span id="cb22-169"><a aria-label="169"></a>    <span class="co">// con static_cast&lt;int&gt;: senza, -Wall avverte del confronto fra int e size_t</span></span>
+<span id="cb22-170"><a aria-label="170"></a>    <span class="dt">bool</span> has_next_batch<span class="op">()</span> <span class="at">const</span> <span class="kw">override</span> <span class="op">{</span></span>
+<span id="cb22-171"><a aria-label="171"></a>        <span class="cf">return</span> <span class="kw">false</span><span class="op">;</span></span>
+<span id="cb22-172"><a aria-label="172"></a>    <span class="op">}</span></span>
+<span id="cb22-173"><a aria-label="173"></a></span>
+<span id="cb22-174"><a aria-label="174"></a>    <span class="co">// Task 5, da completare: gli elementi in ds, per num_batches_fact (1 senza augmentation)</span></span>
+<span id="cb22-175"><a aria-label="175"></a>    <span class="dt">int</span> get_num_batches<span class="op">()</span> <span class="at">const</span> <span class="kw">override</span> <span class="op">{</span></span>
+<span id="cb22-176"><a aria-label="176"></a>        <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb22-177"><a aria-label="177"></a>    <span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><strong>Da scrivere:</strong> i tre corpi, come nei commenti. <code>std::swap(a, b)</code> (da <code>&lt;utility&gt;</code>) scambia i valori di due variabili. Poi togliete <code>//</code> davanti a <code>prova_epoca();</code>.</p>
-</section>
-<section id="task-5-segue-perché-mescolare" class="slide level2 smaller">
-<h2>Task 5 (segue): perché mescolare</h2>
-<p>Il training vuole rendere piccola la loss media su tutto il dataset, <span class="math inline">\(E_{\text{tot}} = \frac{1}{N}\sum_{k} E_k\)</span> (Lezione 03).</p>
-<ul>
-<li>Lo SGD fa un passo con il gradiente di un solo elemento, <span class="math inline">\(\nabla E_k\)</span>: se l’elemento è scelto a caso, quel gradiente è in media <span class="math inline">\(\nabla E_{\text{tot}}\)</span>.</li>
-<li>Mescolando a ogni epoca, ogni passo vede un elemento a caso e nessuna sequenza di elementi simili spinge i pesi a lungo nella stessa direzione. Con l’ordine fisso lo stesso scarto da <span class="math inline">\(\nabla E_{\text{tot}}\)</span> si ripeterebbe a ogni epoca.</li>
-<li>Un caso estremo: 6000 elementi ordinati per cifra e la rete del Task 6 addestrata un’epoca con lo SD (<span class="math inline">\(\eta = 0{,}1\)</span>, Laboratorio 13). Senza shuffle risponde sempre 9, l’ultima cifra vista: 9,6% di risposte giuste su 2000 elementi di prova. Con lo shuffle, 88%. <code>mnist_train.csv</code> è già in ordine misto, ma così l’ordine del file non conta.</li>
-</ul>
+<p><strong>Da scrivere:</strong> i tre corpi, come nei commenti; la slide seguente spiega che cosa contiene <code>indices</code>. <code>std::swap(a, b)</code> (da <code>&lt;utility&gt;</code>) scambia i valori di due variabili. Poi togliete <code>//</code> davanti a <code>prova_epoca();</code>.</p>
 </section>
 <section id="task-5-segue-gli-indici" class="slide level2 smaller">
 <h2>Task 5 (segue): gli indici</h2>
 <ul>
-<li><code>load_csv</code> riempie <code>indices</code> con <code>0, 1, 2, …</code> usando <code>std::iota</code> (Lezione 18). <code>get_next_batch</code> visita <code>ds[indices[current_batch_idx]]</code>: mescolando <code>indices</code> cambia l’ordine delle visite, mentre <code>ds</code> resta nell’ordine del file e <code>getelem(t)</code> dà sempre la riga <code>t</code>.</li>
+<li><code>indices</code> è un <code>std::vector&lt;int&gt;</code> con le posizioni degli elementi in <code>ds</code>, nell’ordine in cui <code>get_next_batch</code> li visita: <code>ds[indices[current_batch_idx]]</code>. <code>load_csv</code> lo riempie con <code>0, 1, 2, …</code>, l’ordine del file, usando <code>std::iota</code> (Lezione 18); dopo uno shuffle può contenere, per esempio, <code>2, 0, 3, 1, …</code>: si visita prima <code>ds[2]</code>, poi <code>ds[0]</code>, e così via. Si mescola solo <code>indices</code>: <code>ds</code> resta nell’ordine del file e <code>getelem(t)</code> dà sempre la riga <code>t</code>.</li>
 <li><strong>Fisher-Yates.</strong> Per <code>i</code> da n − 1 fino a 1, l’indice in posizione <code>i</code> si scambia con uno a caso fra le posizioni da 0 a <code>i</code>: <code>rng.ranf()</code> è in [0, 1), quindi <code>rng.ranf() * (i + 1)</code>, convertito in <code>int</code>, va da 0 a <code>i</code>. Le sequenze di scelte, n · (n − 1) ⋯ 2 = n!, sono equiprobabili e danno ordini tutti diversi: ogni ordine esce con probabilità 1/n!.</li>
 </ul>
 <p><code>prova_epoca</code> stampa le cifre dei primi 10 batch di un’epoca, senza e con lo shuffle:</p>
@@ -1260,6 +1254,15 @@ bersaglio: 0.01 0.01 0.01 0.01 0.01 0.99 0.01 0.01 0.01 0.01</code></pre>
 senza shuffle:  5 0 4 1 9 2 1 3 1 4 ... 1000 batch su 1000
 con lo shuffle: 5 2 9 1 3 8 6 9 8 9 ... 1000 batch su 1000</code></pre>
 <p>Senza shuffle, le cifre del Task 2; con lo shuffle, un altro ordine, e sempre 1000 batch.</p>
+</section>
+<section id="task-5-segue-perché-mescolare" class="slide level2 smaller">
+<h2>Task 5 (segue): perché mescolare</h2>
+<p>Il training vuole rendere piccola la loss media su tutto il dataset, <span class="math inline">\(E_{\text{tot}} = \frac{1}{N}\sum_{k} E_k\)</span> (Lezione 03).</p>
+<ul>
+<li>Lo SGD fa un passo con il gradiente di un solo elemento, <span class="math inline">\(\nabla E_k\)</span>: se l’elemento è scelto a caso, quel gradiente è in media <span class="math inline">\(\nabla E_{\text{tot}}\)</span>.</li>
+<li>Mescolando a ogni epoca, ogni passo vede un elemento a caso e nessuna sequenza di elementi simili spinge i pesi a lungo nella stessa direzione. Con l’ordine fisso lo stesso scarto da <span class="math inline">\(\nabla E_{\text{tot}}\)</span> si ripeterebbe a ogni epoca.</li>
+<li>Un esempio: se il file fosse ordinato per cifra, gli ultimi passi di ogni epoca vedrebbero solo dei 9 e spingerebbero i pesi verso la risposta 9, qualunque sia l’immagine. <code>mnist_train.csv</code> è già in ordine misto, ma con lo shuffle l’ordine del file non conta più.</li>
+</ul>
 </section>
 <section id="task-6-la-rete-su-un-elemento-vero" class="slide level2 smaller">
 <h2>Task 6: la rete su un elemento vero</h2>
@@ -1319,7 +1322,7 @@ bersaglio: 0.01 0.01 0.01 0.01 0.01 0.01 0.99 0.01 0.01 0.01</code></pre>
 media: 0.13066, deviazione standard: 0.308108
 get_mean: 0.1307, get_std: 0.3081</code></pre>
 <ul>
-<li>I due valori di <code>get_mean</code> e <code>get_std</code> sono quelli misurati, arrotondati a quattro cifre. La media è bassa, 0,13 su 1, perché la cifra occupa una parte piccola dell’immagine e il resto è sfondo.</li>
+<li><code>get_mean</code> e <code>get_std</code> non calcolano niente: restituiscono due costanti scritte in <code>mnist_dataset.hpp</code>, i valori di <code>prova_statistiche</code> arrotondati a quattro cifre. Così non serve leggere tutte le 60 000 righe per calcolarle, e gli elementi di prova si normalizzano con le statistiche del training. La media è bassa, 0,13 su 1, perché la cifra occupa una parte piccola dell’immagine e il resto è sfondo.</li>
 <li>Con <code>set_z_score(true)</code> <code>get_next_batch</code> usa questi due numeri: a ogni pixel diviso per 255 toglie la media e divide per la deviazione standard. Sull’intero dataset gli ingressi hanno allora media 0 e deviazione standard 1: è la normalizzazione <strong>z-score</strong>, l’alternativa a quella del Task 4.</li>
 </ul>
 <p><strong>Provate:</strong> in <code>prova_batch</code> chiamate <code>train.set_z_score(true);</code> prima di <code>get_next_batch</code>. Da quanto a quanto vanno gli ingressi?</p>
