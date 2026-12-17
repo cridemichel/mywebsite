@@ -1202,18 +1202,19 @@ tanh'(z):          1 0.0706508 0.0706508</code></pre>
 <span id="cb21-62"><a aria-label="62"></a>    <span class="co">//    come uscita nel forward; un riferimento non potrebbe passare ad altre matrici (passo 3);</span></span>
 <span id="cb21-63"><a aria-label="63"></a>    <span class="co">// 3. per un int i da layers.size() - 2 fino a 0, delta = l'indirizzo di cio' che restituisce</span></span>
 <span id="cb21-64"><a aria-label="64"></a>    <span class="co">//    layers[i]-&gt;backward(*delta);</span></span>
-<span id="cb21-65"><a aria-label="65"></a>    <span class="co">// 4. restituite *delta.</span></span>
-<span id="cb21-66"><a aria-label="66"></a>    Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> backward<span class="op">(</span><span class="at">const</span> Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> d_loss<span class="op">)</span> <span class="kw">override</span> <span class="op">{</span></span>
-<span id="cb21-67"><a aria-label="67"></a>        <span class="cf">return</span> <span class="kw">this</span><span class="op">-&gt;</span>delta_l<span class="op">;</span></span>
-<span id="cb21-68"><a aria-label="68"></a>    <span class="op">}</span></span>
-<span id="cb21-69"><a aria-label="69"></a></span>
-<span id="cb21-70"><a aria-label="70"></a>    <span class="co">// Task 4, da completare: update_parameters(opt) di ogni layer, poi opt-&gt;step(), una volta sola</span></span>
-<span id="cb21-71"><a aria-label="71"></a>    <span class="dt">void</span> update_parameters<span class="op">(</span>Optimizer<span class="op">&lt;</span>ntype<span class="op">&gt;*</span> opt<span class="op">)</span> <span class="kw">override</span> <span class="op">{}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb21-65"><a aria-label="65"></a>    <span class="co">// 4. restituite *delta, il delta_l del primo layer, al posto di this-&gt;delta_l, che qui e'</span></span>
+<span id="cb21-66"><a aria-label="66"></a>    <span class="co">//    solo provvisorio: Sequential non usa il suo delta_l, come non usa il suo outputs.</span></span>
+<span id="cb21-67"><a aria-label="67"></a>    Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> backward<span class="op">(</span><span class="at">const</span> Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> d_loss<span class="op">)</span> <span class="kw">override</span> <span class="op">{</span></span>
+<span id="cb21-68"><a aria-label="68"></a>        <span class="cf">return</span> <span class="kw">this</span><span class="op">-&gt;</span>delta_l<span class="op">;</span></span>
+<span id="cb21-69"><a aria-label="69"></a>    <span class="op">}</span></span>
+<span id="cb21-70"><a aria-label="70"></a></span>
+<span id="cb21-71"><a aria-label="71"></a>    <span class="co">// Task 4, da completare: update_parameters(opt) di ogni layer, poi opt-&gt;step(), una volta sola</span></span>
+<span id="cb21-72"><a aria-label="72"></a>    <span class="dt">void</span> update_parameters<span class="op">(</span>Optimizer<span class="op">&lt;</span>ntype<span class="op">&gt;*</span> opt<span class="op">)</span> <span class="kw">override</span> <span class="op">{}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><strong>Da scrivere:</strong> i due corpi, come nei commenti. Poi togliete <code>//</code> davanti a <code>prova_passi();</code>.</p>
 <ul>
 <li>L’indice è <code>int</code> perché <code>size_t</code> non ha segno: con <code>size_t</code>, <code>i &gt;= 0</code> sarebbe sempre vera.</li>
-<li><code>opt-&gt;step()</code> va una volta per passo, dopo tutti i layer: conta i passi di Adam (Lezione 20).</li>
+<li><code>opt-&gt;step()</code> va una volta sola, dopo tutti i layer: conta i passi di Adam (Lezione 20).</li>
 </ul>
 </section>
 <section id="task-4-segue-la-loss-scende" class="slide level2 smaller">
