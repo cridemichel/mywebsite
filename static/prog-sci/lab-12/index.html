@@ -1261,8 +1261,9 @@ con lo shuffle: 5 2 9 1 3 8 6 9 8 9 ... 1000 batch su 1000</code></pre>
 <ul>
 <li>Lo SGD fa un passo con il gradiente di un solo elemento, <span class="math inline">\(\nabla E_k\)</span>: se l’elemento è scelto a caso, quel gradiente è in media <span class="math inline">\(\nabla E_{\text{tot}}\)</span>.</li>
 <li>Mescolando a ogni epoca, ogni passo vede un elemento a caso e nessuna sequenza di elementi simili spinge i pesi a lungo nella stessa direzione. Con l’ordine fisso lo stesso scarto da <span class="math inline">\(\nabla E_{\text{tot}}\)</span> si ripeterebbe a ogni epoca.</li>
-<li>Un esempio: se il file fosse ordinato per cifra, gli ultimi passi di ogni epoca vedrebbero solo dei 9 e spingerebbero i pesi verso la risposta 9, qualunque sia l’immagine. <code>mnist_train.csv</code> è già in ordine misto, ma con lo shuffle l’ordine del file non conta più.</li>
+<li>Un esempio: se il file fosse ordinato per cifra, gli ultimi passi di ogni epoca vedrebbero solo dei 9 e spingerebbero i pesi verso la risposta 9, qualunque sia l’immagine.</li>
 </ul>
+<p><strong>In breve:</strong> lo shuffle migliora l’apprendimento quando l’ordine dei dati non è casuale, e in ogni caso lo rende indipendente dall’ordine del file. <code>mnist_train.csv</code> è già in ordine misto, e lì il guadagno è piccolo.</p>
 </section>
 <section id="task-6-la-rete-su-un-elemento-vero" class="slide level2 smaller">
 <h2>Task 6: la rete su un elemento vero</h2>
