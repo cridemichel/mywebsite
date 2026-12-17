@@ -1208,13 +1208,13 @@ tanh'(z):          1 0.0706508 0.0706508</code></pre>
 <span id="cb21-68"><a aria-label="68"></a>        <span class="cf">return</span> <span class="kw">this</span><span class="op">-&gt;</span>delta_l<span class="op">;</span></span>
 <span id="cb21-69"><a aria-label="69"></a>    <span class="op">}</span></span>
 <span id="cb21-70"><a aria-label="70"></a></span>
-<span id="cb21-71"><a aria-label="71"></a>    <span class="co">// Task 4, da completare: update_parameters(opt) di ogni layer, poi opt-&gt;step(), una volta sola</span></span>
+<span id="cb21-71"><a aria-label="71"></a>    <span class="co">// Task 4, da completare: update_parameters(opt) di ogni layer, in un ciclo come nel forward</span></span>
 <span id="cb21-72"><a aria-label="72"></a>    <span class="dt">void</span> update_parameters<span class="op">(</span>Optimizer<span class="op">&lt;</span>ntype<span class="op">&gt;*</span> opt<span class="op">)</span> <span class="kw">override</span> <span class="op">{}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><strong>Da scrivere:</strong> i due corpi, come nei commenti. Poi togliete <code>//</code> davanti a <code>prova_passi();</code>.</p>
 <ul>
 <li>L’indice è <code>int</code> perché <code>size_t</code> non ha segno: con <code>size_t</code>, <code>i &gt;= 0</code> sarebbe sempre vera.</li>
-<li><code>opt-&gt;step()</code> va una volta sola, dopo tutti i layer: conta i passi di Adam (Lezione 20).</li>
+<li><code>step()</code> di <code>Optimizer</code> non serve: Adam conta i passi di ogni matrice di pesi (Lezione 20).</li>
 </ul>
 </section>
 <section id="task-4-segue-la-loss-scende" class="slide level2 smaller">

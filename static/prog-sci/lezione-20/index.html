@@ -1460,7 +1460,7 @@ fine</code></pre>
 
 <img data-src="images/ottimizzatori_adam.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"><p>Le due valli differiscono solo per il fondo, dieci volte più piatto nella seconda: lo SD rallenta, il percorso di Adam è identico, perché ogni componente del passo è divisa per il valore assoluto tipico del proprio gradiente. Anche nel tratto piatto, per lo stesso motivo, <span class="math inline">\(|\hat{\mathbf{m}}|/\sqrt{\hat{\mathbf{s}}} \approx 1\)</span> e il passo non si accorcia.</p>
 <p>Con due parametri, chi arriva prima fra Adam e momentum dipende dalla valle: nella prima il momentum, nella seconda Adam. In una rete i gradienti di parametri diversi possono differire di ordini di grandezza, per esempio fra il primo e l’ultimo strato: con Adam lo spostamento di ogni parametro è al più dell’ordine di <span class="math inline">\(\eta\)</span> per passo.</p>
-<p>Adam non è fra le tracce dei progetti finali, ma si aggiunge come il momentum: una classe derivata da <code>Optimizer</code>, con le due medie per ogni matrice di pesi e il numero di passi <span class="math inline">\(t\)</span> (dell’addestramento, non delle chiamate a <code>update</code>), senza toccare né i layer né la rete.</p>
+<p>Adam non è fra le tracce dei progetti finali, ma si aggiunge come il momentum: una classe derivata da <code>Optimizer</code> con, per ogni matrice di pesi, le due medie e il numero di passi <span class="math inline">\(t\)</span>, che cresce a ogni <code>update</code> della matrice, una per passo, senza toccare né i layer né la rete.</p>
 </section>
 <section id="il-minimo-con-i-metodi-del-libro" class="slide level2 smaller">
 <h2>Il minimo con i metodi del libro</h2>
