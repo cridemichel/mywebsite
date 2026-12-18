@@ -941,46 +941,52 @@ bersaglio: 0.01 0.01 0.01 0.01 0.01 0.01 0.99 0.01 0.01 0.01</code></pre>
 <li>Nel framework il passo si divide fra due classi: il prodotto per <span class="math inline">\((W^{(l+1)})^T\)</span> lo fa il <code>DenseLayer</code> <span class="math inline">\(l + 1\)</span>, il prodotto per <span class="math inline">\(f'\)</span> l’attivazione <span class="math inline">\(l\)</span> (slide seguente).</li>
 </ul>
 </section>
+<section id="il-passo-visto-come-un-blocco" class="slide level2 smaller">
+<h2>Il passo visto come un blocco</h2>
+<p>Il passo della slide precedente, da <span class="math inline">\(\boldsymbol{\delta}^{(l+1)}\)</span> a <span class="math inline">\(\boldsymbol{\delta}^{(l)}\)</span>, può essere visto come la backpropagation attraverso un blocco fatto di un’attivazione seguita da un <code>DenseLayer</code>: <span class="math inline">\(\mathbf{z}^{(l+1)} = W^{(l+1)} f(\mathbf{z}^{(l)})\)</span>.</p>
+
+<img data-src="images/blocco.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"><p>Da destra arriva <span class="math inline">\(\boldsymbol{\delta}^{(l+1)}\)</span>. Il <code>DenseLayer</code> calcola il gradiente dei suoi pesi e passa a sinistra <span class="math inline">\(W^{(l+1)T}\boldsymbol{\delta}^{(l+1)} = \partial E/\partial \mathbf{a}^{(l)}\)</span>; l’attivazione lo moltiplica per <span class="math inline">\(f'(\mathbf{z}^{(l)})\)</span>, e a sinistra esce <span class="math inline">\(\boldsymbol{\delta}^{(l)}\)</span>: è la formula della slide precedente.</p>
+</section>
 <section id="il-backward-layer-per-layer" class="slide level2 smaller">
 <h2>Il backward, layer per layer</h2>
-<p>Ogni <code>backward</code> riceve la derivata di <span class="math inline">\(E\)</span> rispetto all’uscita del suo layer e restituisce quella rispetto al suo ingresso:</p>
+<p>Ogni layer del framework è un blocco come quello della slide precedente, con una delle due parti uguale all’identità, e il suo <code>backward</code> applica la stessa formula: riceve il <span class="math inline">\(\boldsymbol{\delta}\)</span> della sua uscita e restituisce quello del suo ingresso.</p>
 <table class="caption-top">
 <colgroup>
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 18%">
-<col style="width: 24%">
-<col style="width: 26%">
+<col style="width: 20%">
+<col style="width: 22%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 30%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>layer</th>
 <th>forward</th>
-<th><code>backward</code> riceve</th>
-<th>calcola</th>
-<th>e restituisce</th>
+<th><span class="math inline">\(f\)</span></th>
+<th><span class="math inline">\(W\)</span></th>
+<th><code>backward</code> restituisce</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>attivazione</td>
 <td><span class="math inline">\(\mathbf{a} = f(\mathbf{z})\)</span></td>
-<td><span class="math inline">\(\partial E/\partial \mathbf{a}\)</span></td>
-<td></td>
-<td><span class="math inline">\(\boldsymbol{\delta} = \partial E/\partial \mathbf{a} \odot f'(\mathbf{z})\)</span></td>
+<td><span class="math inline">\(f\)</span></td>
+<td>identità</td>
+<td><span class="math inline">\(\boldsymbol{\delta}_{\text{in}} = \boldsymbol{\delta}_{\text{out}} \odot f'(\mathbf{z})\)</span></td>
 </tr>
 <tr class="even">
 <td><code>DenseLayer</code></td>
 <td><span class="math inline">\(\mathbf{z} = W \mathbf{a}_{\text{prec}}\)</span></td>
-<td><span class="math inline">\(\boldsymbol{\delta}\)</span></td>
-<td><span class="math inline">\(\partial E/\partial W = \boldsymbol{\delta} \, \mathbf{a}_{\text{prec}}^T\)</span></td>
-<td><span class="math inline">\(W^T \boldsymbol{\delta} = \partial E/\partial \mathbf{a}_{\text{prec}}\)</span></td>
+<td>identità</td>
+<td><span class="math inline">\(W\)</span></td>
+<td><span class="math inline">\(\boldsymbol{\delta}_{\text{in}} = W^T \boldsymbol{\delta}_{\text{out}}\)</span></td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li>Il valore restituito dal <code>DenseLayer</code> non è ancora un delta: diventa <span class="math inline">\(\boldsymbol{\delta}^{(l)}\)</span> quando l’attivazione precedente lo moltiplica per <span class="math inline">\(f'\)</span>.</li>
-<li><code>Sequential::backward</code> passa <code>d_loss</code> alla sigmoide d’uscita, poi al secondo <code>DenseLayer</code>, alla prima sigmoide e al primo <code>DenseLayer</code>, ognuno con ciò che ha restituito il successivo.</li>
+<li>Il <code>DenseLayer</code> calcola anche il gradiente dei suoi pesi, <span class="math inline">\(\partial E/\partial W = \boldsymbol{\delta}_{\text{out}} \, \mathbf{a}_{\text{prec}}^T\)</span>. Il <span class="math inline">\(\boldsymbol{\delta}\)</span> che restituisce è <span class="math inline">\(\partial E/\partial \mathbf{a}_{\text{prec}}\)</span>: l’attivazione precedente lo riceve e lo moltiplica per <span class="math inline">\(f'\)</span>.</li>
+<li><code>Sequential::backward</code> chiama i <code>backward</code> dall’ultimo layer al primo. L’ultimo riceve <code>d_loss</code>, cioè <span class="math inline">\(\partial E/\partial \mathbf{a}\)</span>, la derivata della loss rispetto all’uscita della rete; ognuno degli altri riceve il <span class="math inline">\(\boldsymbol{\delta}\)</span> restituito dal successivo. Nella rete del laboratorio: <code>d_loss</code> → sigmoide d’uscita → secondo <code>DenseLayer</code> → prima sigmoide → primo <code>DenseLayer</code>.</li>
 </ul>
 </section>
 <section id="task-1-i-file-del-laboratorio-13" class="slide level2 smaller scrollable">
