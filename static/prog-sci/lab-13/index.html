@@ -1382,7 +1382,7 @@ coseno: 0.992674</code></pre>
 <section id="approfondimento-le-due-jacobiane" class="slide level2 smaller">
 <h2>Approfondimento: le due jacobiane</h2>
 <ul>
-<li><strong><code>DenseLayer</code></strong>, <span class="math inline">\(y_i = \sum_j W_{ij}\, x_j\)</span>: <span class="math inline">\(\;J = W\)</span> e il <code>backward</code> restituisce <span class="math inline">\(W^T \boldsymbol{\delta}\)</span>. Per i pesi: solo <span class="math inline">\(y_i\)</span> dipende da <span class="math inline">\(W_{ij}\)</span>, con <span class="math inline">\(\partial y_i / \partial W_{ij} = x_j\)</span>, quindi <span class="math inline">\(\partial E/\partial W_{ij} = \delta_i \, x_j\)</span>, cioè <span class="math inline">\(\partial E/\partial W = \boldsymbol{\delta}\, \mathbf{x}^T\)</span>.</li>
+<li><strong><code>DenseLayer</code></strong>, <span class="math inline">\(y_i = \sum_j W_{ij}\, x_j\)</span>: <span class="math inline">\(\;J = W\)</span> e il <code>backward</code> restituisce <span class="math inline">\(W^T \boldsymbol{\delta}\)</span>.</li>
 <li><strong>Attivazione</strong>, <span class="math inline">\(y_i = f(x_i)\)</span>: ogni uscita dipende solo dal suo ingresso, e <span class="math inline">\(J\)</span> è diagonale. Con tre componenti: <span class="math display">\[
 J = \begin{pmatrix} f'(x_1) &amp; 0 &amp; 0 \\ 0 &amp; f'(x_2) &amp; 0 \\ 0 &amp; 0 &amp; f'(x_3) \end{pmatrix},
 \qquad
