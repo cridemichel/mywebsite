@@ -1074,8 +1074,10 @@ bersaglio: 0.01 0.01 0.01 0.01 0.01 0.01 0.99 0.01 0.01 0.01</code></pre>
 <div class="code-with-filename-file">
 <pre><strong>sequential.hpp, nella classe Sequential</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13" data-filename="sequential.hpp, nella classe Sequential"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb13-1"><a aria-label="1"></a>    Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> backward<span class="op">(</span><span class="at">const</span> Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> d_loss<span class="op">)</span> <span class="kw">override</span> <span class="op">{</span> <span class="cf">return</span> <span class="kw">this</span><span class="op">-&gt;</span>delta_l<span class="op">;</span> <span class="op">}</span></span>
-<span id="cb13-2"><a aria-label="2"></a>    <span class="dt">void</span> update_parameters<span class="op">(</span>Optimizer<span class="op">&lt;</span>ntype<span class="op">&gt;*</span> opt<span class="op">)</span> <span class="kw">override</span> <span class="op">{}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13" data-filename="sequential.hpp, nella classe Sequential"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb13-1"><a aria-label="1"></a>    Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> backward<span class="op">(</span><span class="at">const</span> Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> d_loss<span class="op">)</span> <span class="kw">override</span> <span class="op">{</span></span>
+<span id="cb13-2"><a aria-label="2"></a>        <span class="cf">throw</span> <span class="bu">std::</span>runtime_error<span class="op">(</span><span class="st">"[Sequential] backward non ancora scritto (Task 4)"</span><span class="op">);</span></span>
+<span id="cb13-3"><a aria-label="3"></a>    <span class="op">}</span></span>
+<span id="cb13-4"><a aria-label="4"></a>    <span class="dt">void</span> update_parameters<span class="op">(</span>Optimizer<span class="op">&lt;</span>ntype<span class="op">&gt;*</span> opt<span class="op">)</span> <span class="kw">override</span> <span class="op">{}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>I corpi sono provvisori: quelli veri li scrivete nel Task 4.</p>
 <p>Da qui si prosegue come gli altri, dal Task 2.</p>
@@ -1176,7 +1178,7 @@ Wt^T delta: -0.452366 -0.784466   1.15247</code></pre>
 </section>
 <section id="task-3-segue-loutput" class="slide level2 smaller">
 <h2>Task 3 (segue): l’output</h2>
-<p><code>prova_attivazioni</code> fa il forward di <span class="math inline">\(\mathbf{z} = (0, 2, -2)\)</span>, poi il backward con <span class="math inline">\(\partial E/\partial \mathbf{a} = (1, 1, 1)\)</span>: il risultato è proprio <span class="math inline">\(f'(\mathbf{z})\)</span>.</p>
+<p><code>prova_attivazioni</code> fa il forward di <span class="math inline">\(\mathbf{z} = (0, 2, -2)\)</span>, poi il backward con <span class="math inline">\(\partial E/\partial \mathbf{a} = (1, 1, 1)\)</span>, come se fosse <span class="math inline">\(E = a_1 + a_2 + a_3\)</span>. Ogni <span class="math inline">\(a_i = f(z_i)\)</span> dipende solo da <span class="math inline">\(z_i\)</span>, quindi <span class="math inline">\(\partial E/\partial z_i = (\partial E/\partial a_i)\, f'(z_i) = f'(z_i)\)</span>: il risultato è proprio <span class="math inline">\(f'(\mathbf{z})\)</span>.</p>
 <pre><code>sigma'(z):     0.25 0.104994 0.104994
 tanh'(z):          1 0.0706508 0.0706508</code></pre>
 <ul>
@@ -1198,23 +1200,21 @@ tanh'(z):          1 0.0706508 0.0706508</code></pre>
 <span id="cb21-58"><a aria-label="58"></a>    <span class="co">// Task 4, da completare:</span></span>
 <span id="cb21-59"><a aria-label="59"></a>    <span class="co">// 1. se la rete non ha layer, lanciate un std::runtime_error come nel forward qui sopra;</span></span>
 <span id="cb21-60"><a aria-label="60"></a>    <span class="co">// 2. il backward dell'ultimo layer, layers.back()-&gt;backward(d_loss), restituisce un</span></span>
-<span id="cb21-61"><a aria-label="61"></a>    <span class="co">//    riferimento al suo delta_l: mettetene l'indirizzo in un puntatore Matrix&lt;ntype&gt;* delta,</span></span>
-<span id="cb21-62"><a aria-label="62"></a>    <span class="co">//    come uscita nel forward; un riferimento non potrebbe passare ad altre matrici (passo 3);</span></span>
+<span id="cb21-61"><a aria-label="61"></a>    <span class="co">//    riferimento: mettetene l'indirizzo (&amp;) in un puntatore Matrix&lt;ntype&gt;* delta, come</span></span>
+<span id="cb21-62"><a aria-label="62"></a>    <span class="co">//    uscita nel forward; un riferimento non potrebbe passare ad altre matrici (passo 3);</span></span>
 <span id="cb21-63"><a aria-label="63"></a>    <span class="co">// 3. per un int i da layers.size() - 2 fino a 0, delta = l'indirizzo di cio' che restituisce</span></span>
 <span id="cb21-64"><a aria-label="64"></a>    <span class="co">//    layers[i]-&gt;backward(*delta);</span></span>
-<span id="cb21-65"><a aria-label="65"></a>    <span class="co">// 4. restituite *delta, il delta_l del primo layer, al posto di this-&gt;delta_l, che qui e'</span></span>
-<span id="cb21-66"><a aria-label="66"></a>    <span class="co">//    solo provvisorio: Sequential non usa il suo delta_l, come non usa il suo outputs.</span></span>
-<span id="cb21-67"><a aria-label="67"></a>    Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> backward<span class="op">(</span><span class="at">const</span> Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> d_loss<span class="op">)</span> <span class="kw">override</span> <span class="op">{</span></span>
-<span id="cb21-68"><a aria-label="68"></a>        <span class="cf">return</span> <span class="kw">this</span><span class="op">-&gt;</span>delta_l<span class="op">;</span></span>
-<span id="cb21-69"><a aria-label="69"></a>    <span class="op">}</span></span>
-<span id="cb21-70"><a aria-label="70"></a></span>
-<span id="cb21-71"><a aria-label="71"></a>    <span class="co">// Task 4, da completare: update_parameters(opt) di ogni layer, in un ciclo come nel forward</span></span>
-<span id="cb21-72"><a aria-label="72"></a>    <span class="dt">void</span> update_parameters<span class="op">(</span>Optimizer<span class="op">&lt;</span>ntype<span class="op">&gt;*</span> opt<span class="op">)</span> <span class="kw">override</span> <span class="op">{}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb21-65"><a aria-label="65"></a>    <span class="co">// 4. restituite *delta, al posto del throw provvisorio, che serve solo a compilare.</span></span>
+<span id="cb21-66"><a aria-label="66"></a>    Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> backward<span class="op">(</span><span class="at">const</span> Matrix<span class="op">&lt;</span>ntype<span class="op">&gt;&amp;</span> d_loss<span class="op">)</span> <span class="kw">override</span> <span class="op">{</span></span>
+<span id="cb21-67"><a aria-label="67"></a>        <span class="cf">throw</span> <span class="bu">std::</span>runtime_error<span class="op">(</span><span class="st">"[Sequential] backward non ancora scritto (Task 4)"</span><span class="op">);</span></span>
+<span id="cb21-68"><a aria-label="68"></a>    <span class="op">}</span></span>
+<span id="cb21-69"><a aria-label="69"></a></span>
+<span id="cb21-70"><a aria-label="70"></a>    <span class="co">// Task 4, da completare: update_parameters(opt) di ogni layer, in un ciclo come nel forward</span></span>
+<span id="cb21-71"><a aria-label="71"></a>    <span class="dt">void</span> update_parameters<span class="op">(</span>Optimizer<span class="op">&lt;</span>ntype<span class="op">&gt;*</span> opt<span class="op">)</span> <span class="kw">override</span> <span class="op">{}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><strong>Da scrivere:</strong> i due corpi, come nei commenti. Poi togliete <code>//</code> davanti a <code>prova_passi();</code>.</p>
 <ul>
-<li>L’indice è <code>int</code> perché <code>size_t</code> non ha segno: con <code>size_t</code>, <code>i &gt;= 0</code> sarebbe sempre vera.</li>
-<li><code>step()</code> di <code>Optimizer</code> non serve: Adam conta i passi di ogni matrice di pesi (Lezione 20).</li>
+<li><code>layers.size()</code> restituisce un <code>size_t</code>, un intero <strong>senza segno</strong>: non scende sotto 0, e da 0 un <code>i--</code> lo porta al valore più grande, circa <span class="math inline">\(1{,}8 \cdot 10^{19}\)</span>. Con un <code>i</code> di tipo <code>size_t</code>, <code>i &gt;= 0</code> sarebbe sempre vera e il ciclo non finirebbe: per questo <code>i</code> è un <code>int</code>.</li>
 </ul>
 </section>
 <section id="task-4-segue-la-loss-scende" class="slide level2 smaller">
@@ -1242,25 +1242,29 @@ dopo 5 passi: loss 0.105714</code></pre>
 <pre><strong>main.cpp</strong></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23" data-filename="main.cpp" data-startfrom="81"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp" style="counter-reset: source-line 80;"><span id="cb23-81"><a aria-label="81"></a>    rete<span class="op">.</span>backward<span class="op">(</span>loss<span class="op">.</span>backward<span class="op">(</span>rete<span class="op">.</span>forward<span class="op">(</span>b<span class="op">.</span>inputs<span class="op">),</span> b<span class="op">.</span>targets<span class="op">));</span></span>
-<span id="cb23-82"><a aria-label="82"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> strato <span class="op">:</span> <span class="op">{</span><span class="dv">2</span><span class="op">,</span> <span class="dv">0</span><span class="op">})</span> <span class="op">{</span></span>
-<span id="cb23-83"><a aria-label="83"></a>        <span class="kw">auto</span><span class="op">*</span> d <span class="op">=</span> <span class="kw">dynamic_cast</span><span class="op">&lt;</span>DenseLayer<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;*&gt;(</span>rete<span class="op">.</span>get_layer<span class="op">(</span>strato<span class="op">));</span></span>
-<span id="cb23-84"><a aria-label="84"></a>        <span class="dt">double</span> diff2 <span class="op">=</span> <span class="dv">0</span><span class="op">,</span> anal2 <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>   <span class="co">// somme dei quadrati di analitico - numerico e di analitico</span></span>
-<span id="cb23-85"><a aria-label="85"></a>        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> d<span class="op">-&gt;</span>Wt<span class="op">.</span>rows<span class="op">();</span> i<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb23-86"><a aria-label="86"></a>            <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> d<span class="op">-&gt;</span>Wt<span class="op">.</span>cols<span class="op">();</span> j<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb23-87"><a aria-label="87"></a>                <span class="co">// Task 5, da completare (eps = 1e-5: una const double prima dei cicli):</span></span>
-<span id="cb23-88"><a aria-label="88"></a>                <span class="co">// 1. double w0 = d-&gt;Wt(i, j); 2. d-&gt;Wt(i, j) = w0 + eps e la loss in double piu;</span></span>
-<span id="cb23-89"><a aria-label="89"></a>                <span class="co">// 3. d-&gt;Wt(i, j) = w0 - eps e la loss in double meno; 4. d-&gt;Wt(i, j) = w0;</span></span>
-<span id="cb23-90"><a aria-label="90"></a>                <span class="co">// 5. al posto di 0, numerico = (piu - meno) / (2 * eps)</span></span>
-<span id="cb23-91"><a aria-label="91"></a>                <span class="dt">double</span> numerico <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb23-92"><a aria-label="92"></a>                diff2 <span class="op">+=</span> <span class="op">(</span>d<span class="op">-&gt;</span>dWt<span class="op">(</span>i<span class="op">,</span> j<span class="op">)</span> <span class="op">-</span> numerico<span class="op">)</span> <span class="op">*</span> <span class="op">(</span>d<span class="op">-&gt;</span>dWt<span class="op">(</span>i<span class="op">,</span> j<span class="op">)</span> <span class="op">-</span> numerico<span class="op">);</span></span>
-<span id="cb23-93"><a aria-label="93"></a>                anal2 <span class="op">+=</span> d<span class="op">-&gt;</span>dWt<span class="op">(</span>i<span class="op">,</span> j<span class="op">)</span> <span class="op">*</span> d<span class="op">-&gt;</span>dWt<span class="op">(</span>i<span class="op">,</span> j<span class="op">);</span></span>
-<span id="cb23-94"><a aria-label="94"></a>            <span class="op">}</span></span>
-<span id="cb23-95"><a aria-label="95"></a>        <span class="op">}</span></span>
-<span id="cb23-96"><a aria-label="96"></a>        <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"layer "</span> <span class="op">&lt;&lt;</span> strato <span class="op">&lt;&lt;</span> <span class="st">": scarto relativo "</span> <span class="op">&lt;&lt;</span> <span class="bu">std::</span>sqrt<span class="op">(</span>diff2 <span class="op">/</span> anal2<span class="op">)</span></span>
-<span id="cb23-97"><a aria-label="97"></a>                  <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl<span class="op">;</span></span>
-<span id="cb23-98"><a aria-label="98"></a>    <span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb23-82"><a aria-label="82"></a>    <span class="co">// Task 5, da completare: qui, prima dei cicli, const double eps = 1e-5, lo spostamento del peso</span></span>
+<span id="cb23-83"><a aria-label="83"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> strato <span class="op">:</span> <span class="op">{</span><span class="dv">2</span><span class="op">,</span> <span class="dv">0</span><span class="op">})</span> <span class="op">{</span>   <span class="co">// i due DenseLayer della rete: 0 e 2 (1 e 3 sono le sigmoidi)</span></span>
+<span id="cb23-84"><a aria-label="84"></a>        <span class="kw">auto</span><span class="op">*</span> d <span class="op">=</span> <span class="kw">dynamic_cast</span><span class="op">&lt;</span>DenseLayer<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;*&gt;(</span>rete<span class="op">.</span>get_layer<span class="op">(</span>strato<span class="op">));</span></span>
+<span id="cb23-85"><a aria-label="85"></a>        <span class="dt">double</span> diff2 <span class="op">=</span> <span class="dv">0</span><span class="op">,</span> anal2 <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>   <span class="co">// somme dei quadrati di analitico - numerico e di analitico</span></span>
+<span id="cb23-86"><a aria-label="86"></a>        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> d<span class="op">-&gt;</span>Wt<span class="op">.</span>rows<span class="op">();</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb23-87"><a aria-label="87"></a>            <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> d<span class="op">-&gt;</span>Wt<span class="op">.</span>cols<span class="op">();</span> j<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb23-88"><a aria-label="88"></a>                <span class="co">// Task 5, da completare: la derivata numerica della loss rispetto al peso Wt(i, j)</span></span>
+<span id="cb23-89"><a aria-label="89"></a>                <span class="co">// 1. salvate il peso: double w0 = d-&gt;Wt(i, j);</span></span>
+<span id="cb23-90"><a aria-label="90"></a>                <span class="co">// 2. spostatelo in avanti, d-&gt;Wt(i, j) = w0 + eps, e salvate la loss:</span></span>
+<span id="cb23-91"><a aria-label="91"></a>                <span class="co">//    double Ep = loss.forward(rete.forward(b.inputs), b.targets);</span></span>
+<span id="cb23-92"><a aria-label="92"></a>                <span class="co">// 3. spostatelo indietro, d-&gt;Wt(i, j) = w0 - eps, e allo stesso modo double Em;</span></span>
+<span id="cb23-93"><a aria-label="93"></a>                <span class="co">// 4. rimettete d-&gt;Wt(i, j) = w0: dWt e' stato calcolato con i pesi di partenza;</span></span>
+<span id="cb23-94"><a aria-label="94"></a>                <span class="co">// 5. al posto di 0, numerico = (Ep - Em) / (2 * eps).</span></span>
+<span id="cb23-95"><a aria-label="95"></a>                <span class="dt">double</span> numerico <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb23-96"><a aria-label="96"></a>                diff2 <span class="op">+=</span> <span class="op">(</span>d<span class="op">-&gt;</span>dWt<span class="op">(</span>i<span class="op">,</span> j<span class="op">)</span> <span class="op">-</span> numerico<span class="op">)</span> <span class="op">*</span> <span class="op">(</span>d<span class="op">-&gt;</span>dWt<span class="op">(</span>i<span class="op">,</span> j<span class="op">)</span> <span class="op">-</span> numerico<span class="op">);</span></span>
+<span id="cb23-97"><a aria-label="97"></a>                anal2 <span class="op">+=</span> d<span class="op">-&gt;</span>dWt<span class="op">(</span>i<span class="op">,</span> j<span class="op">)</span> <span class="op">*</span> d<span class="op">-&gt;</span>dWt<span class="op">(</span>i<span class="op">,</span> j<span class="op">);</span></span>
+<span id="cb23-98"><a aria-label="98"></a>            <span class="op">}</span></span>
+<span id="cb23-99"><a aria-label="99"></a>        <span class="op">}</span></span>
+<span id="cb23-100"><a aria-label="100"></a>        <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"layer "</span> <span class="op">&lt;&lt;</span> strato <span class="op">&lt;&lt;</span> <span class="st">": scarto relativo "</span> <span class="op">&lt;&lt;</span> <span class="bu">std::</span>sqrt<span class="op">(</span>diff2 <span class="op">/</span> anal2<span class="op">)</span></span>
+<span id="cb23-101"><a aria-label="101"></a>                  <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl<span class="op">;</span></span>
+<span id="cb23-102"><a aria-label="102"></a>    <span class="op">}</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><strong>Da scrivere:</strong> le righe del commento; la loss è <code>loss.forward(rete.forward(b.inputs), b.targets)</code>. Poi togliete <code>//</code> davanti a <code>prova_gradiente();</code>.</p>
+<p><strong>Da scrivere:</strong> <code>eps</code> e le righe del commento. Poi togliete <code>//</code> davanti a <code>prova_gradiente();</code>.</p>
 </section>
 <section id="task-5-segue-loutput" class="slide level2 smaller">
 <h2>Task 5 (segue): l’output</h2>
@@ -1268,32 +1272,73 @@ dopo 5 passi: loss 0.105714</code></pre>
 <pre><code>[MnistDataset] lette 10 righe da 'mnist_train.csv'
 layer 2: scarto relativo 1.06302e-10
 layer 0: scarto relativo 2.64648e-09</code></pre>
-<p>Lo scarto relativo è <span class="math inline">\(\|\text{analitico} - \text{numerico}\| / \|\text{analitico}\|\)</span>, su tutti i pesi del layer: 1280 nel layer 2, 100&nbsp;352 nel layer 0. Con un <code>backward</code> sbagliato sarebbe dell’ordine di 1: con il meno del Task 4 in <code>dWt</code> è 2, perché l’analitico è l’opposto del numerico.</p>
+<p>Le ultime cifre cambiano con il computer e il compilatore: conta l’ordine di grandezza.</p>
+<p>Lo scarto relativo si calcola su tutti i pesi del layer, 1280 nel layer 2 e 100 352 nel layer 0:</p>
+<p><span class="math display">\[ \text{scarto relativo} = \sqrt{\frac{\sum_{i,j} \left( g_{ij} - \tilde g_{ij} \right)^2}{\sum_{i,j} g_{ij}^2}} , \]</span></p>
+<p>con <span class="math inline">\(g_{ij}\)</span> = <code>dWt(i, j)</code> il gradiente analitico e <span class="math inline">\(\tilde g_{ij} = (E_p - E_m) / 2\varepsilon\)</span> quello numerico; le due somme sono <code>diff2</code> e <code>anal2</code>. Con un <code>backward</code> sbagliato sarebbe dell’ordine di 1: con il meno del Task 4 in <code>dWt</code> è 2, perché l’analitico è l’opposto del numerico.</p>
+</section>
+<section id="task-5-segue-la-scelta-di-eps" class="slide level2 smaller">
+<h2>Task 5 (segue): la scelta di eps</h2>
 <p><strong>Provate:</strong> rifatelo con <code>eps</code> uguale a <code>1e-3</code>, <code>1e-7</code> e <code>1e-9</code>, poi rimettete <code>1e-5</code>. Dove è più piccolo lo scarto?</p>
-<p><span class="fragment">Con <span class="math inline">\(10^{-5}\)</span>. Con <span class="math inline">\(10^{-3}\)</span>, <span class="math inline">\(3{,}2 \cdot 10^{-8}\)</span> e <span class="math inline">\(6{,}2 \cdot 10^{-8}\)</span>: l’errore della formula della derivata cresce con <span class="math inline">\(\varepsilon\)</span>. Con <span class="math inline">\(10^{-7}\)</span>, <span class="math inline">\(1{,}0 \cdot 10^{-8}\)</span> e <span class="math inline">\(2{,}5 \cdot 10^{-7}\)</span>; con <span class="math inline">\(10^{-9}\)</span>, <span class="math inline">\(1{,}3 \cdot 10^{-6}\)</span> e <span class="math inline">\(2{,}5 \cdot 10^{-5}\)</span>: la differenza di due loss quasi uguali perde cifre. È la curva del Laboratorio 03.</span></p>
+<div class="fragment">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><code>eps</code></th>
+<th style="text-align: center;">layer 2</th>
+<th style="text-align: center;">layer 0</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><code>1e-3</code></td>
+<td style="text-align: center;"><span class="math inline">\(3{,}2 \cdot 10^{-8}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(6{,}2 \cdot 10^{-8}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><code>1e-5</code></td>
+<td style="text-align: center;"><span class="math inline">\(1{,}1 \cdot 10^{-10}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(2{,}6 \cdot 10^{-9}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><code>1e-7</code></td>
+<td style="text-align: center;"><span class="math inline">\(1{,}0 \cdot 10^{-8}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(2{,}5 \cdot 10^{-7}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><code>1e-9</code></td>
+<td style="text-align: center;"><span class="math inline">\(1{,}3 \cdot 10^{-6}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(2{,}5 \cdot 10^{-5}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Il più piccolo è con <code>1e-5</code>. Con <code>eps</code> più grande pesa l’errore della formula, che trascura termini di ordine <span class="math inline">\(\varepsilon^2\)</span>. Con <code>eps</code> più piccolo <span class="math inline">\(E_p\)</span> ed <span class="math inline">\(E_m\)</span> sono quasi uguali e la loro differenza perde cifre: l’errore di arrotondamento, diviso per <span class="math inline">\(2\varepsilon\)</span>, cresce come <span class="math inline">\(1/\varepsilon\)</span>, e infatti lo scarto cresce di 100 volte da <code>1e-5</code> a <code>1e-7</code> e di nuovo da <code>1e-7</code> a <code>1e-9</code>. È la curva del Laboratorio 03.</p>
+</div>
 </section>
 <section id="task-6-facoltativo-il-libro" class="slide level2 smaller">
 <h2>Task 6 (facoltativo): il libro</h2>
-<p><strong>Scopo:</strong> confrontare il gradiente del primo layer con quello del libro di Rashid, che propaga all’indietro l’errore dell’uscita senza moltiplicarlo per il <span class="math inline">\(\sigma'\)</span> dell’ultimo layer.</p>
+<p><strong>Scopo:</strong> vedere come cambia il gradiente del primo layer se, come nel libro di Rashid, il backward salta la sigmoide d’uscita, cioè non moltiplica l’errore dell’uscita per il suo <span class="math inline">\(\sigma'\)</span>.</p>
 <div class="code-with-filename">
 <div class="code-with-filename-file">
 <pre><strong>main.cpp</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25" data-filename="main.cpp" data-startfrom="109"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp" style="counter-reset: source-line 108;"><span id="cb25-109"><a aria-label="109"></a>    <span class="at">const</span> Matrix<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;&amp;</span> d_loss <span class="op">=</span> loss<span class="op">.</span>backward<span class="op">(</span>rete<span class="op">.</span>forward<span class="op">(</span>b<span class="op">.</span>inputs<span class="op">),</span> b<span class="op">.</span>targets<span class="op">);</span></span>
-<span id="cb25-110"><a aria-label="110"></a>    rete<span class="op">.</span>backward<span class="op">(</span>d_loss<span class="op">);</span></span>
-<span id="cb25-111"><a aria-label="111"></a>    <span class="kw">auto</span><span class="op">*</span> d0 <span class="op">=</span> <span class="kw">dynamic_cast</span><span class="op">&lt;</span>DenseLayer<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;*&gt;(</span>rete<span class="op">.</span>get_layer<span class="op">(</span><span class="dv">0</span><span class="op">));</span></span>
-<span id="cb25-112"><a aria-label="112"></a>    Matrix<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;</span> esatto <span class="op">=</span> d0<span class="op">-&gt;</span>dWt<span class="op">;</span></span>
-<span id="cb25-113"><a aria-label="113"></a>    <span class="co">// Task 6, da completare:</span></span>
-<span id="cb25-114"><a aria-label="114"></a>    <span class="co">// 1. rete.get_layer(2)-&gt;backward(d_loss): il libro salta la sigmoide d'uscita, il layer 3;</span></span>
-<span id="cb25-115"><a aria-label="115"></a>    <span class="co">// 2. il risultato al backward del layer 1, e il suo al backward del layer 0, che riscrive dWt;</span></span>
-<span id="cb25-116"><a aria-label="116"></a>    <span class="co">// 3. dopo la riga di libro, al posto di 0, coseno = la somma dei prodotti elemento per</span></span>
-<span id="cb25-117"><a aria-label="117"></a>    <span class="co">//    elemento di esatto e libro, diviso il prodotto delle loro norme.</span></span>
-<span id="cb25-118"><a aria-label="118"></a>    Matrix<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;</span> libro <span class="op">=</span> d0<span class="op">-&gt;</span>dWt<span class="op">;</span></span>
-<span id="cb25-119"><a aria-label="119"></a>    <span class="dt">double</span> coseno <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb25-120"><a aria-label="120"></a>    <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"rapporto delle norme: "</span> <span class="op">&lt;&lt;</span> libro<span class="op">.</span>norm<span class="op">()</span> <span class="op">/</span> esatto<span class="op">.</span>norm<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span></span>
-<span id="cb25-121"><a aria-label="121"></a>              <span class="op">&lt;&lt;</span> <span class="st">"coseno: "</span> <span class="op">&lt;&lt;</span> coseno <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl<span class="op">;</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25" data-filename="main.cpp" data-startfrom="113"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp" style="counter-reset: source-line 112;"><span id="cb25-113"><a aria-label="113"></a>    <span class="at">const</span> Matrix<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;&amp;</span> d_loss <span class="op">=</span> loss<span class="op">.</span>backward<span class="op">(</span>rete<span class="op">.</span>forward<span class="op">(</span>b<span class="op">.</span>inputs<span class="op">),</span> b<span class="op">.</span>targets<span class="op">);</span></span>
+<span id="cb25-114"><a aria-label="114"></a>    rete<span class="op">.</span>backward<span class="op">(</span>d_loss<span class="op">);</span></span>
+<span id="cb25-115"><a aria-label="115"></a>    <span class="kw">auto</span><span class="op">*</span> d0 <span class="op">=</span> <span class="kw">dynamic_cast</span><span class="op">&lt;</span>DenseLayer<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;*&gt;(</span>rete<span class="op">.</span>get_layer<span class="op">(</span><span class="dv">0</span><span class="op">));</span></span>
+<span id="cb25-116"><a aria-label="116"></a>    Matrix<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;</span> esatto <span class="op">=</span> d0<span class="op">-&gt;</span>dWt<span class="op">;</span></span>
+<span id="cb25-117"><a aria-label="117"></a>    <span class="co">// Task 6, da completare: il gradiente del layer 0 calcolato come nel libro, che salta il</span></span>
+<span id="cb25-118"><a aria-label="118"></a>    <span class="co">// backward della sigmoide d'uscita (il layer 3) e manda d_loss direttamente al layer 2:</span></span>
+<span id="cb25-119"><a aria-label="119"></a>    <span class="co">// 1. Matrix&lt;double&gt;&amp; da = rete.get_layer(2)-&gt;backward(d_loss);</span></span>
+<span id="cb25-120"><a aria-label="120"></a>    <span class="co">// 2. rete.get_layer(0)-&gt;backward(rete.get_layer(1)-&gt;backward(da)): il backward del</span></span>
+<span id="cb25-121"><a aria-label="121"></a>    <span class="co">//    layer 0 riscrive d0-&gt;dWt, che la riga qui sotto copia in libro;</span></span>
+<span id="cb25-122"><a aria-label="122"></a>    <span class="co">// 3. dopo quella riga, al posto di 0, il coseno dell'angolo fra esatto e libro: la somma</span></span>
+<span id="cb25-123"><a aria-label="123"></a>    <span class="co">//    dei prodotti elemento per elemento, diviso il prodotto delle due norme.</span></span>
+<span id="cb25-124"><a aria-label="124"></a>    Matrix<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;</span> libro <span class="op">=</span> d0<span class="op">-&gt;</span>dWt<span class="op">;</span></span>
+<span id="cb25-125"><a aria-label="125"></a>    <span class="dt">double</span> coseno <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb25-126"><a aria-label="126"></a>    <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"rapporto delle norme: "</span> <span class="op">&lt;&lt;</span> libro<span class="op">.</span>norm<span class="op">()</span> <span class="op">/</span> esatto<span class="op">.</span>norm<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span></span>
+<span id="cb25-127"><a aria-label="127"></a>              <span class="op">&lt;&lt;</span> <span class="st">"coseno: "</span> <span class="op">&lt;&lt;</span> coseno <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl<span class="op">;</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><strong>Da scrivere:</strong> le tre chiamate di <code>backward</code>, con <code>rete.get_layer(k)-&gt;backward(...)</code>, e il coseno. Il prodotto elemento per elemento è <code>esatto.array() * libro.array()</code>, la somma <code>.sum()</code>, la norma <code>.norm()</code>. Poi togliete <code>//</code> davanti a <code>prova_libro();</code>.</p>
+<p><strong>Da scrivere:</strong> le due righe di <code>backward</code> e il coseno, come nei commenti: <span class="math inline">\(\cos\theta = \sum_{ij} e_{ij}\, l_{ij} / (\|e\|\,\|l\|)\)</span>, con <span class="math inline">\(e\)</span> = <code>esatto</code> ed <span class="math inline">\(l\)</span> = <code>libro</code>, vale 1 se i due gradienti puntano nella stessa direzione, anche con lunghezze diverse; servono <code>.array()</code>, <code>.sum()</code> e <code>.norm()</code>. Poi togliete <code>//</code> davanti a <code>prova_libro();</code>.</p>
 </section>
 <section id="task-6-segue-loutput" class="slide level2 smaller">
 <h2>Task 6 (segue): l’output</h2>
