@@ -938,7 +938,7 @@ bersaglio: 0.01 0.01 0.01 0.01 0.01 0.01 0.99 0.01 0.01 0.01</code></pre>
 <ul>
 <li><span class="math inline">\(\odot\)</span> è il prodotto elemento per elemento. All’ultimo layer, al posto di <span class="math inline">\((W^{(l+1)})^T \boldsymbol{\delta}^{(l+1)}\)</span> c’è <span class="math inline">\(\partial E / \partial \mathbf{a}\)</span>, la derivata della loss: <code>MSELoss::backward</code> del Laboratorio 10.</li>
 <li><span class="math inline">\((W^{(l+1)})^T\)</span> non è un’inversa: viene dalla regola della catena, perché ogni ingresso del layer <span class="math inline">\(l + 1\)</span> entra in tutte le sue uscite con i pesi di una colonna di <span class="math inline">\(W^{(l+1)}\)</span>.</li>
-<li>Nel framework il passo si divide fra due classi: il prodotto per <span class="math inline">\((W^{(l+1)})^T\)</span> lo fa il <code>DenseLayer</code> <span class="math inline">\(l + 1\)</span>, il prodotto per <span class="math inline">\(f'\)</span> l’attivazione <span class="math inline">\(l\)</span> (slide seguente).</li>
+<li>Nel framework il passo si divide fra due classi: il prodotto per <span class="math inline">\((W^{(l+1)})^T\)</span> lo fa il <code>DenseLayer</code> <span class="math inline">\(l + 1\)</span>, il prodotto per <span class="math inline">\(f'\)</span> l’attivazione <span class="math inline">\(l\)</span> (slide seguenti). La regola generale, con la jacobiana, è negli approfondimenti in fondo.</li>
 </ul>
 </section>
 <section id="il-passo-visto-come-un-blocco" class="slide level2 smaller">
@@ -1369,10 +1369,34 @@ coseno: 0.992674</code></pre>
 </ul>
 <p><strong>La soluzione verrà discussa all’inizio del prossimo laboratorio.</strong></p>
 </section>
+<section id="approfondimento-la-jacobiana" class="slide level2 smaller">
+<h2>Approfondimento: la jacobiana</h2>
+<p>La rete è una catena di funzioni, una per layer del framework: <span class="math inline">\(\mathbf{y}^{(k)} = g_k(\mathbf{y}^{(k-1)})\)</span>, con <span class="math inline">\(\mathbf{y}^{(0)}\)</span> l’ingresso e <span class="math inline">\(E\)</span> funzione dell’ultima uscita. Con <span class="math inline">\(\boldsymbol{\delta}^{(k)} = \partial E/\partial \mathbf{y}^{(k)}\)</span>, la regola della catena dà</p>
+<p><span class="math display">\[
+\delta^{(k-1)}_j = \sum_i \delta^{(k)}_i \, \frac{\partial y^{(k)}_i}{\partial y^{(k-1)}_j}
+\qquad\Longrightarrow\qquad
+\boldsymbol{\delta}^{(k-1)} = \big(J^{(k)}\big)^T \boldsymbol{\delta}^{(k)}, \quad J^{(k)}_{ij} = \frac{\partial y^{(k)}_i}{\partial y^{(k-1)}_j} ,
+\]</span></p>
+<p>con la jacobiana <span class="math inline">\(J^{(k)}\)</span> calcolata nell’ingresso del layer, <span class="math inline">\(\mathbf{y}^{(k-1)}\)</span>. La trasposta viene dalla somma su <span class="math inline">\(i\)</span>: la colonna <span class="math inline">\(j\)</span> di <span class="math inline">\(J\)</span> dice quanto ogni uscita dipende da <span class="math inline">\(y_j\)</span>. È la regola che applica il <code>backward</code> di ogni layer, e l’unica: un layer nuovo richiede solo la sua jacobiana. Così fanno anche PyTorch e gli altri framework: ogni operazione ha un <code>backward</code> che moltiplica per la trasposta della sua jacobiana.</p>
+</section>
+<section id="approfondimento-le-due-jacobiane" class="slide level2 smaller">
+<h2>Approfondimento: le due jacobiane</h2>
+<ul>
+<li><strong><code>DenseLayer</code></strong>, <span class="math inline">\(y_i = \sum_j W_{ij}\, x_j\)</span>: <span class="math inline">\(\;J = W\)</span> e il <code>backward</code> restituisce <span class="math inline">\(W^T \boldsymbol{\delta}\)</span>. Per i pesi: solo <span class="math inline">\(y_i\)</span> dipende da <span class="math inline">\(W_{ij}\)</span>, con <span class="math inline">\(\partial y_i / \partial W_{ij} = x_j\)</span>, quindi <span class="math inline">\(\partial E/\partial W_{ij} = \delta_i \, x_j\)</span>, cioè <span class="math inline">\(\partial E/\partial W = \boldsymbol{\delta}\, \mathbf{x}^T\)</span>.</li>
+<li><strong>Attivazione</strong>, <span class="math inline">\(y_i = f(x_i)\)</span>: ogni uscita dipende solo dal suo ingresso, e <span class="math inline">\(J\)</span> è diagonale. Con tre componenti: <span class="math display">\[
+J = \begin{pmatrix} f'(x_1) &amp; 0 &amp; 0 \\ 0 &amp; f'(x_2) &amp; 0 \\ 0 &amp; 0 &amp; f'(x_3) \end{pmatrix},
+\qquad
+J^T \boldsymbol{\delta} = \begin{pmatrix} f'(x_1)\,\delta_1 \\ f'(x_2)\,\delta_2 \\ f'(x_3)\,\delta_3 \end{pmatrix} = \boldsymbol{\delta} \odot f'(\mathbf{x}) .
+\]</span> Il codice non costruisce la matrice: fa il prodotto elemento per elemento, con <code>.array()</code>.</li>
+<li>All’indietro, il <code>DenseLayer</code> <span class="math inline">\(l+1\)</span> e l’attivazione <span class="math inline">\(l\)</span>, il blocco visto all’inizio, danno <span class="math inline">\(\boldsymbol{\delta}^{(l)} = \big(W^{(l+1)T}\boldsymbol{\delta}^{(l+1)}\big) \odot f'(\mathbf{z}^{(l)})\)</span>, la formula della Lezione 03.</li>
+</ul>
+</section>
 <section id="per-saperne-di-più" class="slide level2 smaller">
 <h2>Per saperne di più</h2>
 <ul>
 <li>T. Rashid, <em>Make Your Own Neural Network</em>, CreateSpace Independent Publishing, 2016: il testo di riferimento del corso (Lezione 01). Propaga all’indietro l’errore delle uscite con i pesi trasposti, senza la derivata dell’attivazione d’uscita: la formula del Task 6.</li>
+<li>M. Nielsen, <em>Neural Networks and Deep Learning</em>, Determination Press, 2015, cap. 2, online su <a href="http://neuralnetworksanddeeplearning.com">neuralnetworksanddeeplearning.com</a>: le quattro equazioni della backpropagation, nella forma della Lezione 03.</li>
+<li>I. Goodfellow, Y. Bengio, A. Courville, <em>Deep Learning</em>, MIT Press, 2016, §6.5, online su <a href="https://www.deeplearningbook.org">deeplearningbook.org</a>: la backpropagation su un grafo di calcolo qualsiasi, con le jacobiane, come negli approfondimenti.</li>
 </ul>
 
 
